@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>스피킹 래더 — 오픽 IH·AL &amp; 영어 면접 3초 어순 확장 드릴</title>
+  <meta name="description" content="한국인이 가장 막히는 영어 어순을 3단계 문장 사다리로 체화하는 오픽 IH·AL 및 외국계 영어 면접 집중 훈련 웹 앱. 10문장 무료 체험 가능." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f7b6c" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #0f7b6c;
+      --accent-dark: #0a5e52;
+      --accent-soft: #e6f5f2;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1118;
+        --surface: #131c26;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --line: #233040;
+        --accent: #2dd4bf;
+        --accent-dark: #14b8a6;
+        --accent-soft: #112e2b;
+        --blue: #60a5fa;
+        --blue-soft: #17253a;
+        --amber: #fbbf24;
+        --amber-soft: #2e210e;
+        --danger: #f87171;
+        --danger-soft: #2c1518;
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px 128px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pro-pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.15s;
+    }
+    .pro-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .pro-pill:hover { border-color: var(--accent); }
+
+    /* Progress Strip */
+    .progress-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .progress-row strong { color: var(--ink); }
+    .bar-bg {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+      width: 0%;
+    }
+
+    /* Segmented Tabs */
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--line);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg button {
+      font: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      border: 0;
+      border-radius: 9px;
+      padding: 9px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg button.on {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Unit Horizontal Selector */
+    .units-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .unit-chip {
+      flex: 0 0 auto;
+      min-width: 158px;
+      max-width: 190px;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--ink);
+      font: inherit;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .unit-chip:hover { border-color: var(--accent); }
+    .unit-chip.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .unit-chip.locked { opacity: 0.78; }
+    .chip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .badge-free {
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+    }
+    .badge-pro {
+      background: var(--amber-soft);
+      color: var(--amber);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+    }
+    .chip-title {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chip-track {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Main Drill Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .meta-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .controls-mini {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+    .btn.pri {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .btn.pri:hover { background: var(--accent-dark); }
+
+    /* Target Korean Sentence */
+    .ko-target {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+    }
+
+    /* 3-Step Ladder */
+    .ladder {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+    }
+    .step-item {
+      border-radius: 10px;
+      padding: 8px 11px;
+      background: var(--bg);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-item.current {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue);
+    }
+    .step-item.done {
+      background: var(--accent-soft);
+    }
+    .step-ko { font-weight: 600; font-size: 13px; color: var(--muted); }
+    .step-item.current .step-ko { color: var(--blue); }
+    .step-en { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 14px; color: var(--ink); margin-top: 2px; }
+
+    /* Active Recall Ring */
+    .think {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 3px solid var(--amber);
+      display: grid;
+      place-items: center;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Built Answer Zone */
+    .built {
+      min-height: 58px;
+      border: 1.5px dashed var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      background: var(--bg);
+    }
+    .built.ok { border-color: var(--accent); border-style: solid; background: var(--accent-soft); }
+    .built.err { border-color: var(--danger); border-style: solid; background: var(--danger-soft); }
+    .built-placeholder { font-size: 13px; color: var(--muted); }
+
+    /* Word Tiles */
+    .tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tile {
+      font-family: "Outfit", "IBM Plex Sans KR", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      transition: transform 0.08s, border-color 0.12s;
+    }
+    .tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .tile.used { opacity: 0.28; pointer-events: none; }
+    .tile.in-built { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+
+    /* Feedback & Speaking Point */
+    .msg { font-size: 14px; font-weight: 700; min-height: 20px; }
+    .msg.ok { color: var(--accent); }
+    .msg.err { color: var(--danger); }
+    .point {
+      border-radius: 12px;
+      background: var(--accent-soft);
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .point strong { color: var(--accent); display: block; margin-bottom: 3px; }
+
+    /* Review List */
+    .rev-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rev-en {
+      font-family: "Outfit", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .rev-en.masked {
+      background: var(--line);
+      color: transparent;
+      border-radius: 6px;
+      user-select: none;
+      cursor: pointer;
+    }
+    .rev-ko { font-size: 14px; color: var(--muted); }
+    .rev-pt { font-size: 12px; color: var(--accent); font-weight: 600; }
+
+    /* Bottom Dock */
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+    .dock-in {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 48px 1fr 1fr 1.5fr;
+      gap: 8px;
+    }
+
+    /* PRO Paywall Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal h2 { margin: 0; font-size: 19px; font-weight: 800; }
+    .modal p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .modal ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .code-row {
+      display: flex;
+      gap: 8px;
+    }
+    .code-row input {
+      flex: 1;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+    .buy-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Header -->
+    <header class="top">
+      <div class="brand">
+        <div class="brand-icon">SL</div>
+        <div>
+          <div class="brand-title">스피킹 래더</div>
+          <div class="brand-sub">오픽 IH·AL &amp; 영어 면접 3초 어순 확장 드릴</div>
+        </div>
+      </div>
+      <button id="proBtn" class="pro-pill" type="button">🔒 PRO 해제</button>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-box">
+      <div class="progress-row">
+        <span>전체 훈련 진도</span>
+        <span><strong id="doneCount">0</strong> / <span id="totalCount">50</span> 문장 완료</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+
+    <!-- Mode Tabs -->
+    <div class="seg" role="tablist">
+      <button id="tabDrill" class="on" type="button">3단계 문장 쌓기 훈련</button>
+      <button id="tabReview" type="button">패턴 복습 · 영어 가리기</button>
+    </div>
+
+    <!-- Unit Picker -->
+    <div class="units-scroll" id="unitList"></div>
+
+    <!-- DRILL SECTION -->
+    <section id="drillSec" class="card">
+      <div class="card-meta">
+        <span class="meta-tag" id="unitBadge">UNIT 01 · 오픽 필수</span>
+        <div class="controls-mini">
+          <button id="timerToggle" class="btn sm" type="button">3초 생각: 켜짐</button>
+          <button id="speakBtn" class="btn sm" type="button">🔊 듣기</button>
+          <span id="sentCounter" style="font-size:12px;font-weight:700;color:var(--muted);">1 / 5</span>
+        </div>
+      </div>
+
+      <div class="ko-target" id="koTarget"></div>
+
+      <!-- 3-Step Ladder -->
+      <div class="ladder" id="ladder"></div>
+
+      <!-- Active Recall Countdown -->
+      <div class="think" id="thinkBox" hidden>
+        <div class="ring" id="thinkSec">3</div>
+        <div style="flex:1;">
+          블록 없이 먼저 입으로 말해보세요!
+        </div>
+        <button id="skipThink" class="btn sm" type="button">바로 보기</button>
+      </div>
+
+      <!-- Answer Builder -->
+      <div class="built" id="built"></div>
+
+      <!-- Word Tiles -->
+      <div class="tiles" id="tiles"></div>
+
+      <!-- Feedback -->
+      <div class="msg" id="msg"></div>
+      <div class="point" id="pointBox" hidden></div>
+    </section>
+
+    <!-- REVIEW SECTION -->
+    <section id="reviewSec" hidden style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span style="font-size:13px;color:var(--muted);" id="revDesc">현재 유닛의 핵심 5문장을 빠르게 복습하세요.</span>
+        <button id="maskBtn" class="btn sm" type="button">영어 가리기: 꺼짐</button>
+      </div>
+      <div id="revList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+  </div>
+
+  <!-- Bottom Action Dock -->
+  <div class="dock" id="dock">
+    <div class="dock-in">
+      <button class="btn" id="prevBtn" type="button" aria-label="이전 문장">◀</button>
+      <button class="btn" id="undoBtn" type="button">지우기</button>
+      <button class="btn" id="hintBtn" type="button">힌트</button>
+      <button class="btn pri" id="checkBtn" type="button">확인</button>
+    </div>
+  </div>
+
+  <!-- PRO Unlock Modal -->
+  <div class="modal-bg" id="proModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="proModalTitle">스피킹 래더 PRO 전체 해제</h2>
+        <button id="closeModal" class="btn sm" type="button">닫기</button>
+      </div>
+      <p>
+        무료 체험(Unit 01~02 · 10문장)으로 3단계 어순 확장 훈련의 효과를 직접 느껴보셨나요?
+        PRO 이용권으로 <strong>오픽 IH·AL &amp; 외국계 면접 전체 50문장(10유닛)</strong>을 평생 무제한으로 해제하세요.
+      </p>
+      <ul>
+        <li><strong>오픽 서베이·돌발·롤플레이 25문장</strong> (집·취미·여행·돌발 해결·전화 문의)</li>
+        <li><strong>외국계 영어 면접 &amp; 실무 회의 15문장</strong> (STAR 성과·약점 대처·갈등·회의)</li>
+        <li><strong>전 문장 원어민 TTS 음성 + 감점 방지 스피킹 포인트</strong> 무제한 복습</li>
+      </ul>
+
+      <a id="buyLink" href="#" target="_blank" rel="noopener noreferrer" class="buy-link">
+        평생 이용권 구매하기 (19,000원) →
+      </a>
+
+      <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <label for="codeInput" style="font-size:12px;font-weight:700;color:var(--muted);">
+          이미 이용권 코드를 받으셨나요?
+        </label>
+        <div class="code-row">
+          <input id="codeInput" type="text" placeholder="예: OPIC-PRO-2026" autocomplete="off" />
+          <button id="unlockBtn" class="btn pri" type="button">해제</button>
+        </div>
+        <div id="codeMsg" class="msg" style="font-size:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="voice.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.SPEAKING_LADDER_DATA;
+      const STORAGE_DONE = "sl_done_v1";
+      const STORAGE_PRO = "sl_pro_v1";
+
+      let isPro = localStorage.getItem(STORAGE_PRO) === "1";
+      let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || "[]"));
+
+      let mode = "drill"; // 'drill' | 'review'
+      let unitIdx = 0;
+      let sentIdx = 0;
+      let stepIdx = 0;
+      let useTimer = true;
+      let maskEn = false;
+      let thinkHandle = null;
+
+      let targetWords = [];
+      let poolWords = [];
+      let pickedIndices = [];
+      let stepSolved = false;
+
+      const $ = (id) => document.getElementById(id);
+
+      function tokenize(en) {
+        return en.trim().split(/\s+/);
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function currentUnit() { return DATA.units[unitIdx]; }
+      function currentSent() { return currentUnit().sentences[sentIdx]; }
+      function sentKey(u, s) { return `${u.id}_${s.no}`; }
+
+      function updateProgress() {
+        const total = DATA.units.reduce((acc, u) => acc + u.sentences.length, 0);
+        $("doneCount").textContent = String(doneSet.size);
+        $("totalCount").textContent = String(total);
+        $("barFill").style.width = `${Math.round((doneSet.size / total) * 100)}%`;
+
+        const pb = $("proBtn");
+        if (isPro) {
+          pb.textContent = "✓ PRO 활성화됨";
+          pb.classList.add("active");
+        } else {
+          pb.textContent = "🔒 PRO 해제";
+          pb.classList.remove("active");
+        }
+      }
+
+      function renderUnits() {
+        const box = $("unitList");
+        box.innerHTML = "";
+        DATA.units.forEach((u, idx) => {
+          const locked = !u.free && !isPro;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `unit-chip${idx === unitIdx ? " on" : ""}${locked ? " locked" : ""}`;
+          btn.innerHTML = `
+            <div class="chip-top">
+              <span>${u.code}</span>
+              ${u.free ? '<span class="badge-free">무료</span>' : locked ? '<span class="badge-pro">🔒 PRO</span>' : '<span class="badge-free">PRO</span>'}
+            </div>
+            <div class="chip-title">${u.title}</div>
+            <div class="chip-track">${u.track} · ${u.level}</div>
+          `;
+          btn.onclick = () => {
+            if (locked) {
+              openModal();
+              return;
+            }
+            unitIdx = idx;
+            sentIdx = 0;
+            stepIdx = 0;
+            renderAll();
+          };
+          box.appendChild(btn);
+        });
+      }
+
+      function clearThink() {
+        if (thinkHandle) {
+          clearInterval(thinkHandle);
+          thinkHandle = null;
+        }
+        $("thinkBox").hidden = true;
+      }
+
+      function renderDrill() {
+        clearThink();
+        const u = currentUnit();
+        const s = currentSent();
+        const st = s.steps[stepIdx];
+
+        $("unitBadge").textContent = `${u.code} · ${u.track} (${u.level})`;
+        $("sentCounter").textContent = `${sentIdx + 1} / ${u.sentences.length}`;
+        $("koTarget").textContent = s.ko;
+
+        // Render 3-Step Ladder
+        const lad = $("ladder");
+        lad.innerHTML = "";
+        s.steps.forEach((item, idx) => {
+          const div = document.createElement("div");
+          const isCur = idx === stepIdx;
+          const isDone = idx < stepIdx || (idx === stepIdx && stepSolved);
+          div.className = `step-item${isCur ? " current" : ""}${isDone ? " done" : ""}`;
+          div.innerHTML = `
+            <div>
+              <div class="step-ko">STEP ${idx + 1}. ${item.ko}</div>
+              ${isDone ? `<div class="step-en">${item.en}</div>` : ""}
+            </div>
+            ${isDone ? `<button class="btn sm" type="button" data-say="${idx}">🔊</button>` : ""}
+          `;
+          const sb = div.querySelector("[data-say]");
+          if (sb) sb.onclick = () => window.speakEnglish(item.en);
+          lad.appendChild(div);
+        });
+
+        // Setup Tiles for current step
+        targetWords = tokenize(st.en);
+        poolWords = shuffle(targetWords.map((w, i) => ({ w, id: i })));
+        pickedIndices = [];
+        stepSolved = false;
+
+        $("msg").textContent = "";
+        $("msg").className = "msg";
+        $("pointBox").hidden = true;
+        $("checkBtn").textContent = "확인";
+
+        renderBuilder();
+
+        if (useTimer) {
+          $("tiles").hidden = true;
+          $("thinkBox").hidden = false;
+          let left = 3;
+          $("thinkSec").textContent = String(left);
+          thinkHandle = setInterval(() => {
+            left -= 1;
+            if (left <= 0) {
+              clearThink();
+              $("tiles").hidden = false;
+            } else {
+              $("thinkSec").textContent = String(left);
+            }
+          }, 1000);
+        } else {
+          $("tiles").hidden = false;
+        }
+      }
+
+      function renderBuilder() {
+        const built = $("built");
+        built.className = "built";
+        built.innerHTML = "";
+        if (pickedIndices.length === 0) {
+          built.innerHTML = '<span class="built-placeholder">아래 단어 블록을 순서대로 눌러 문장을 조립하세요.</span>';
+        } else {
+          pickedIndices.forEach((poolIdx, pos) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "tile in-built";
+            b.textContent = poolWords[poolIdx].w;
+            b.onclick = () => {
+              if (stepSolved) return;
+              pickedIndices.splice(pos, 1);
+              renderBuilder();
+            };
+            built.appendChild(b);
+          });
+        }
+
+        const tiles = $("tiles");
+        tiles.innerHTML = "";
+        poolWords.forEach((item, poolIdx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `tile${pickedIndices.includes(poolIdx) ? " used" : ""}`;
+          b.textContent = item.w;
+          b.onclick = () => {
+            if (stepSolved) return;
+            pickedIndices.push(poolIdx);
+            renderBuilder();
+          };
+          tiles.appendChild(b);
+        });
+      }
+
+      function handleCheck() {
+        const u = currentUnit();
+        const s = currentSent();
+        const st = s.steps[stepIdx];
+
+        if (stepSolved) {
+          if (stepIdx < s.steps.length - 1) {
+            stepIdx += 1;
+            renderDrill();
+          } else if (sentIdx < u.sentences.length - 1) {
+            sentIdx += 1;
+            stepIdx = 0;
+            renderDrill();
+          } else {
+            // Next unit if unlocked
+            const nextU = DATA.units[unitIdx + 1];
+            if (nextU && (nextU.free || isPro)) {
+              unitIdx += 1;
+              sentIdx = 0;
+              stepIdx = 0;
+              renderAll();
+            } else if (nextU && !isPro) {
+              openModal();
+            } else {
+              sentIdx = 0;
+              stepIdx = 0;
+              renderDrill();
+            }
+          }
+          return;
+        }
+
+        clearThink();
+        $("tiles").hidden = false;
+
+        const userSentence = pickedIndices.map((idx) => poolWords[idx].w).join(" ");
+        if (userSentence === targetWords.join(" ")) {
+          stepSolved = true;
+          $("built").classList.add("ok");
+          $("msg").className = "msg ok";
+          const isFinalStep = stepIdx === s.steps.length - 1;
+          $("msg").textContent = isFinalStep
+            ? "완벽합니다! 완성 문장을 소리 내어 따라 읽어보세요."
+            : "정답! 다음 확장 단계로 넘어갑니다.";
+          window.speakEnglish(st.en);
+
+          if (isFinalStep) {
+            doneSet.add(sentKey(u, s));
+            localStorage.setItem(STORAGE_DONE, JSON.stringify([...doneSet]));
+            updateProgress();
+            $("pointBox").innerHTML = `<strong>🎯 고득점 스피킹 포인트</strong>${s.point}`;
+            $("pointBox").hidden = false;
+            $("checkBtn").textContent = sentIdx < u.sentences.length - 1 ? "다음 문장 →" : "다음 유닛 →";
+          } else {
+            $("checkBtn").textContent = `STEP ${stepIdx + 2} 확장하기 →`;
+          }
+
+          // Re-render ladder to reveal solved step
+          const ladItems = $("ladder").children;
+          if (ladItems[stepIdx]) {
+            ladItems[stepIdx].classList.add("done");
+            if (!ladItems[stepIdx].querySelector(".step-en")) {
+              const enDiv = document.createElement("div");
+              enDiv.className = "step-en";
+              enDiv.textContent = st.en;
+              ladItems[stepIdx].firstElementChild.appendChild(enDiv);
+            }
+          }
+        } else {
+          $("built").classList.add("err");
+          $("msg").className = "msg err";
+          $("msg").textContent = "어순을 다시 확인해 보세요! (힌트 버튼을 누르면 다음 단어가 채워집니다)";
+        }
+      }
+
+      function handleHint() {
+        if (stepSolved) return;
+        clearThink();
+        $("tiles").hidden = false;
+
+        // Keep correct prefix, remove wrong suffix, then add next correct word
+        let validLen = 0;
+        while (
+          validLen < pickedIndices.length &&
+          poolWords[pickedIndices[validLen]].w === targetWords[validLen]
+        ) {
+          validLen++;
+        }
+        pickedIndices = pickedIndices.slice(0, validLen);
+        if (validLen < targetWords.length) {
+          const needed = targetWords[validLen];
+          const matchIdx = poolWords.findIndex(
+            (item, idx) => item.w === needed && !pickedIndices.includes(idx)
+          );
+          if (matchIdx !== -1) pickedIndices.push(matchIdx);
+        }
+        renderBuilder();
+      }
+
+      function renderReview() {
+        const u = currentUnit();
+        $("revDesc").textContent = `${u.code} ${u.title} (${u.sentences.length}문장)`;
+        const list = $("revList");
+        list.innerHTML = "";
+        u.sentences.forEach((s) => {
+          const div = document.createElement("div");
+          div.className = "rev-item";
+          div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div class="rev-en${maskEn ? " masked" : ""}">${s.en}</div>
+              <button class="btn sm" type="button">🔊</button>
+            </div>
+            <div class="rev-ko">${s.ko}</div>
+            <div class="rev-pt">💡 ${s.point}</div>
+          `;
+          const enEl = div.querySelector(".rev-en");
+          enEl.onclick = () => enEl.classList.toggle("masked");
+          div.querySelector("button").onclick = () => window.speakEnglish(s.en);
+          list.appendChild(div);
+        });
+      }
+
+      function renderAll() {
+        updateProgress();
+        renderUnits();
+        if (mode === "drill") {
+          $("drillSec").hidden = false;
+          $("reviewSec").hidden = true;
+          $("dock").hidden = false;
+          renderDrill();
+        } else {
+          clearThink();
+          $("drillSec").hidden = true;
+          $("reviewSec").hidden = false;
+          $("dock").hidden = true;
+          renderReview();
+        }
+      }
+
+      function openModal() {
+        $("buyLink").href = DATA.purchaseUrl;
+        $("codeMsg").textContent = "";
+        $("codeInput").value = "";
+        $("proModal").hidden = false;
+      }
+
+      // Bindings
+      $("tabDrill").onclick = () => {
+        mode = "drill";
+        $("tabDrill").classList.add("on");
+        $("tabReview").classList.remove("on");
+        renderAll();
+      };
+      $("tabReview").onclick = () => {
+        mode = "review";
+        $("tabReview").classList.add("on");
+        $("tabDrill").classList.remove("on");
+        renderAll();
+      };
+      $("timerToggle").onclick = () => {
+        useTimer = !useTimer;
+        $("timerToggle").textContent = `3초 생각: ${useTimer ? "켜짐" : "꺼짐"}`;
+        if (!useTimer) {
+          clearThink();
+          $("tiles").hidden = false;
+        }
+      };
+      $("skipThink").onclick = () => {
+        clearThink();
+        $("tiles").hidden = false;
+      };
+      $("speakBtn").onclick = () => window.speakEnglish(currentSent().steps[stepIdx].en);
+      $("prevBtn").onclick = () => {
+        if (sentIdx > 0) {
+          sentIdx -= 1;
+          stepIdx = 0;
+          renderDrill();
+        }
+      };
+      $("undoBtn").onclick = () => {
+        if (stepSolved) return;
+        pickedIndices.pop();
+        renderBuilder();
+      };
+      $("hintBtn").onclick = handleHint;
+      $("checkBtn").onclick = handleCheck;
+      $("maskBtn").onclick = () => {
+        maskEn = !maskEn;
+        $("maskBtn").textContent = `영어 가리기: ${maskEn ? "켜짐" : "꺼짐"}`;
+        renderReview();
+      };
+      $("proBtn").onclick = openModal;
+      $("closeModal").onclick = () => { $("proModal").hidden = true; };
+      $("proModal").onclick = (e) => { if (e.target === $("proModal")) $("proModal").hidden = true; };
+      $("unlockBtn").onclick = () => {
+        const val = $("codeInput").value.trim().toUpperCase();
+        if (DATA.validCodes.includes(val)) {
+          isPro = true;
+          localStorage.setItem(STORAGE_PRO, "1");
+          $("proModal").hidden = true;
+          renderAll();
+        } else {
+          $("codeMsg").className = "msg err";
+          $("codeMsg").textContent = "유효하지 않은 코드입니다. 구매 시 발급된 코드를 정확히 입력해 주세요.";
+        }
+      };
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

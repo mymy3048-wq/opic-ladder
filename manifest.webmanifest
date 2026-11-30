@@ -1,0 +1,15 @@
+{
+  "name": "스피킹 래더 — 오픽 IH·AL & 영어 면접 어순 확장 드릴",
+  "short_name": "스피킹 래더",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f7b6c",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
