@@ -1162,7 +1162,9 @@
         const mb = $("micBtn");
         if (mb) {
           mb.classList.remove("listening");
-          mb.textContent = "🎙️ 눌러서 영어로 말하기";
+          const s = currentSent();
+          const isFinalPractice = stepSolved && s && stepIdx === s.steps.length - 1;
+          mb.textContent = isFinalPractice ? "🎙️ 완성 문장 전체 말해보기" : "🎙️ 눌러서 영어로 말하기";
         }
       }
 
@@ -1239,6 +1241,25 @@
         const st = s.steps[stepIdx];
         const fullEn = stepFullEn(s, stepIdx);
         const spokenWords = normalizeSpeech(transcript);
+
+        // Final completed full-sentence speaking check!
+        if (stepSolved && stepIdx === s.steps.length - 1) {
+          const fullExpected = normalizeSpeech(s.en);
+          const fullRes = scoreWordMatch(spokenWords, fullExpected);
+          if (fullRes.ratio >= 0.78) {
+            $("voiceBox").className = "voice-box ok";
+            $("heardBox").innerHTML = `<span class="word-ok">✓ “${transcript}”</span>`;
+            $("msg").className = "msg ok";
+            $("msg").textContent = "완벽합니다! 완성된 전체 문장을 자연스럽게 말했어요! 🎉";
+          } else {
+            $("voiceBox").className = "voice-box err";
+            $("heardBox").innerHTML = `인식됨: <strong>“${transcript}”</strong><div class="heard-hint" style="margin-top:4px;">위 완성 문장을 처음부터 끝까지 이어서 한 번 더 말해보세요!</div>`;
+            $("msg").className = "msg err";
+            $("msg").textContent = "조금 달라요! 다시 말해보거나 아래 버튼으로 다음 문장으로 넘어가도 됩니다.";
+          }
+          return;
+        }
+
         const chunkExpected = normalizeSpeech(st.add);
         const fullExpected = normalizeSpeech(fullEn);
 
@@ -1260,7 +1281,9 @@
       }
 
       function startListening() {
-        if (stepSolved) return;
+        const s = currentSent();
+        const isFinalPractice = stepSolved && s && stepIdx === s.steps.length - 1;
+        if (stepSolved && !isFinalPractice) return;
         if (!SpeechRec) {
           $("heardBox").innerHTML = `<span class="word-miss">이 브라우저는 음성 인식을 지원하지 않습니다.</span><div class="heard-hint">Chrome·Edge·Safari를 사용하거나 ‘블록 조립’ 모드로 훈련하세요.</div>`;
           return;
@@ -1282,9 +1305,13 @@
 
         $("voiceBox").className = "voice-box";
         $("micBtn").classList.add("listening");
-        $("micBtn").textContent = "⏹ 듣는 중... 영어로 말하세요";
-        $("heardBox").innerHTML = `<span class="heard-hint">듣고 있습니다...</span>`;
-        $("msg").textContent = "";
+        $("micBtn").textContent = isFinalPractice
+          ? "⏹ 듣는 중... 전체 문장을 말하세요"
+          : "⏹ 듣는 중... 영어로 말하세요";
+        $("heardBox").innerHTML = `<span class="heard-hint">${
+          isFinalPractice ? "완성된 전체 영어 문장을 듣고 있습니다..." : "듣고 있습니다..."
+        }</span>`;
+        if (!isFinalPractice) $("msg").textContent = "";
 
         let latestTranscript = "";
         rec.onresult = (ev) => {
@@ -1427,6 +1454,7 @@
           $("voicePrefix").hidden = true;
         }
         $("heardBox").innerHTML = `<span class="heard-hint">버튼을 누르고 위 단계를 영어로 소리 내어 말해보세요.</span>`;
+        $("voiceCandsWrap").hidden = false;
         const vc = $("voiceCands");
         vc.innerHTML = "";
         poolWords.forEach((item) => {
@@ -1538,6 +1566,13 @@
           $("pointBox").innerHTML = `<strong>🎯 고득점 스피킹 포인트</strong>${s.point}`;
           $("pointBox").hidden = false;
           $("checkBtn").textContent = sentIdx < u.sentences.length - 1 ? "다음 문장 →" : "다음 유닛 →";
+          if (inputMode === "voice") {
+            $("voicePrefix").textContent = s.en;
+            $("voicePrefix").hidden = false;
+            $("voiceCandsWrap").hidden = true;
+            $("micBtn").textContent = "🎙️ 완성 문장 전체 말해보기";
+            $("heardBox").innerHTML = `<span class="heard-hint">원어민 음성을 듣고 완성된 전체 문장을 한 번에 말해보세요!</span>`;
+          }
         } else {
           $("checkBtn").textContent = `STEP ${stepIdx + 2} 이어 붙이기 →`;
         }
