@@ -307,6 +307,21 @@
       font-weight: 700;
       line-height: 1.45;
       letter-spacing: -0.02em;
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      padding: 4px 2px;
+      transition: background 0.2s ease, border-color 0.2s ease, padding 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ko-target.focusing {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      padding: 12px 14px;
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      .ko-target.focusing {
+        box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18);
+      }
     }
 
     /* 3-Step Ladder */
@@ -316,6 +331,10 @@
       gap: 7px;
       border-left: 3px solid var(--accent);
       padding-left: 12px;
+      transition: opacity 0.2s ease;
+    }
+    .ladder.dimmed {
+      opacity: 0.42;
     }
     .step-item {
       border-radius: 10px;
@@ -349,12 +368,17 @@
       color: var(--amber);
       font-size: 13px;
       font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .think.reading {
+      background: var(--blue-soft);
+      color: var(--blue);
     }
     .ring {
       width: 34px;
       height: 34px;
       border-radius: 999px;
-      border: 3px solid var(--amber);
+      border: 3px solid currentColor;
       display: grid;
       place-items: center;
       font-family: "Outfit", sans-serif;
@@ -580,7 +604,7 @@
       <!-- Active Recall Countdown -->
       <div class="think" id="thinkBox" hidden>
         <div class="ring" id="thinkSec">3</div>
-        <div style="flex:1;">
+        <div id="thinkText" style="flex:1;">
           블록 없이 먼저 입으로 말해보세요!
         </div>
         <button id="skipThink" class="btn sm" type="button">바로 보기</button>
@@ -651,7 +675,7 @@
     </div>
   </div>
 
-  <script src="voice.js?v=4"></script>
+  <script src="voice.js?v=5"></script>
   <script src="data.js?v=4"></script>
   <script>
     (function () {
@@ -669,6 +693,7 @@
       let useTimer = true;
       let maskEn = false;
       let thinkHandle = null;
+      let isReadingIntro = false;
 
       let targetWords = [];
       let prefixText = "";
@@ -835,12 +860,47 @@
         });
       }
 
+      function setFocusPhase(isReading) {
+        const koEl = $("koTarget");
+        const lad = $("ladder");
+        koEl.classList.toggle("focusing", isReading);
+        lad.classList.toggle("dimmed", isReading);
+        Array.from(lad.children).forEach((el, idx) => {
+          el.classList.toggle("current", !isReading && idx === stepIdx);
+        });
+      }
+
       function clearThink() {
         if (thinkHandle) {
           clearInterval(thinkHandle);
           thinkHandle = null;
         }
+        if (isReadingIntro) {
+          isReadingIntro = false;
+          if (window.stopSpeaking) window.stopSpeaking();
+        }
+        setFocusPhase(false);
+        $("thinkBox").classList.remove("reading");
         $("thinkBox").hidden = true;
+      }
+
+      function startCountdown() {
+        setFocusPhase(false);
+        $("tiles").hidden = true;
+        $("thinkBox").classList.remove("reading");
+        $("thinkBox").hidden = false;
+        $("thinkText").textContent = "블록 없이 먼저 입으로 말해보세요!";
+        let left = 3;
+        $("thinkSec").textContent = String(left);
+        thinkHandle = setInterval(() => {
+          left -= 1;
+          if (left <= 0) {
+            clearThink();
+            $("tiles").hidden = false;
+          } else {
+            $("thinkSec").textContent = String(left);
+          }
+        }, 1000);
       }
 
       function renderDrill() {
@@ -850,6 +910,7 @@
         const u = currentUnit();
         const s = currentSent();
         const st = s.steps[stepIdx];
+        const shouldReadKoIntro = useTimer && stepIdx === 0;
 
         $("unitBadge").textContent = `${u.code} · ${u.track} (${u.level})`;
         $("sentCounter").textContent = `${sentIdx + 1} / ${u.sentences.length}`;
@@ -860,7 +921,7 @@
         lad.innerHTML = "";
         s.steps.forEach((item, idx) => {
           const div = document.createElement("div");
-          const isCur = idx === stepIdx;
+          const isCur = !shouldReadKoIntro && idx === stepIdx;
           const isDone = idx < stepIdx;
           const fullEn = stepFullEn(s, idx);
           div.className = `step-item${isCur ? " current" : ""}${isDone ? " done" : ""}`;
@@ -893,21 +954,23 @@
 
         renderBuilder();
 
-        if (useTimer) {
+        if (shouldReadKoIntro) {
+          isReadingIntro = true;
+          setFocusPhase(true);
           $("tiles").hidden = true;
+          $("thinkBox").classList.add("reading");
           $("thinkBox").hidden = false;
-          let left = 3;
-          $("thinkSec").textContent = String(left);
-          thinkHandle = setInterval(() => {
-            left -= 1;
-            if (left <= 0) {
-              clearThink();
-              $("tiles").hidden = false;
-            } else {
-              $("thinkSec").textContent = String(left);
-            }
-          }, 1000);
+          $("thinkSec").textContent = "🔊";
+          $("thinkText").textContent = "전체 문장을 한국어로 먼저 들어보세요...";
+          window.speakKorean(s.ko, () => {
+            if (!isReadingIntro) return;
+            isReadingIntro = false;
+            startCountdown();
+          });
+        } else if (useTimer) {
+          startCountdown();
         } else {
+          setFocusPhase(false);
           $("tiles").hidden = false;
         }
       }
