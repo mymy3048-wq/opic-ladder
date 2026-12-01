@@ -18,56 +18,56 @@ window.SPEAKING_LADDER_DATA = {
       sentences: [
         {
           no: 1,
-          ko: "저는 IT 회사에서 3년째 일해 오고 있어요.",
-          en: "I have been working at an IT company for three years.",
+          ko: "저는 IT 회사에서 3년째 일해 왔어요.",
+          en: "I've worked at an IT firm for three years.",
           steps: [
-            { ko: "저는 일해 오고 있어요", add: "I have been working" },
-            { ko: "+ IT 회사에서", add: "at an IT company" },
-            { ko: "+ 3년째", add: "for three years." }
+            { ko: "저는 일해 왔어요 (동사+시제)", add: "I've worked" },
+            { ko: "+ IT 회사에서", add: "at an IT firm" },
+            { ko: "+ 3년 동안", add: "for three years." }
           ],
-          point: "have been working + for 기간 = 오픽 자기소개 IH/AL 필수 현재완료진행형"
+          point: "I've worked + for 기간 = 오픽 자기소개 IH/AL 필수 현재완료"
         },
         {
           no: 2,
-          ko: "저는 주로 데이터를 분석해서 팀 결정을 도와요.",
-          en: "I mainly analyze data to help my team decide.",
+          ko: "저는 매일 데이터를 분석해 팀을 도와요.",
+          en: "I analyze data daily to help my team.",
           steps: [
-            { ko: "저는 주로 분석해요", add: "I mainly analyze" },
-            { ko: "+ 데이터를", add: "data to help" },
-            { ko: "+ 팀이 결정하도록", add: "my team decide." }
+            { ko: "저는 분석해요 (핵심 동사)", add: "I analyze" },
+            { ko: "+ 매일 데이터를", add: "data daily" },
+            { ko: "+ 우리 팀을 돕기 위해", add: "to help my team." }
           ],
-          point: "analyze data + help + 목적어 + 동사원형 = 직무 설명 핵심 동사 패턴"
+          point: "analyze + 목적어 + to help = 직무 설명 가장 간결한 동사 패턴"
         },
         {
           no: 3,
-          ko: "일이 꽤 바쁘지만 동료들이 친절해서 좋아요.",
-          en: "My job gets busy, but my coworkers are friendly.",
+          ko: "일이 바빠지지만 우리 팀은 정말 친절해요.",
+          en: "Work gets busy, but my team is super kind.",
           steps: [
-            { ko: "내 일이 바빠져요", add: "My job gets busy," },
-            { ko: "+ 하지만 내 동료들은", add: "but my coworkers" },
-            { ko: "+ 정말 친절해요", add: "are friendly." }
+            { ko: "일이 바빠져요 (동사)", add: "Work gets busy," },
+            { ko: "+ 하지만 우리 팀은", add: "but my team" },
+            { ko: "+ 정말 친절해요", add: "is super kind." }
           ],
           point: "get busy = is busy보다 자연스러운 구어체 상태 변화 동사"
         },
         {
           no: 4,
-          ko: "저는 커리어를 위해 퇴근 후 영어를 연습해요.",
-          en: "I practice speaking English after work for my career.",
+          ko: "저는 퇴근 후에 영어 말하기를 연습해요.",
+          en: "I practice speaking English after work.",
           steps: [
-            { ko: "저는 말하기를 연습해요", add: "I practice speaking" },
-            { ko: "+ 영어를 퇴근 후에", add: "English after work" },
-            { ko: "+ 제 커리어를 위해", add: "for my career." }
+            { ko: "저는 연습해요 (핵심 동사)", add: "I practice" },
+            { ko: "+ 영어 말하기를", add: "speaking English" },
+            { ko: "+ 퇴근 후에", add: "after work." }
           ],
           point: "practice + -ing = practice to speak(X), 반드시 speaking으로 연결"
         },
         {
           no: 5,
-          ko: "저는 지금 제 커리어 방향에 꽤 만족해요.",
-          en: "I feel pretty satisfied with my career path now.",
+          ko: "저는 지금 제 커리어에 만족해요.",
+          en: "I feel satisfied with my career right now.",
           steps: [
-            { ko: "저는 꽤 만족감을 느껴요", add: "I feel pretty satisfied" },
-            { ko: "+ 제 커리어 방향에", add: "with my career path" },
-            { ko: "+ 지금 현재", add: "now." }
+            { ko: "저는 만족감을 느껴요", add: "I feel satisfied" },
+            { ko: "+ 제 커리어에", add: "with my career" },
+            { ko: "+ 지금 현재", add: "right now." }
           ],
           point: "feel satisfied with ~ = be동사 대신 feel을 쓰면 훨씬 자연스러움"
         }
@@ -83,11 +83,11 @@ window.SPEAKING_LADDER_DATA = {
       sentences: [
         {
           no: 1,
-          ko: "오늘 면접 기회를 주셔서 정말 감사합니다.",
-          en: "Thank you for having me for this interview today.",
+          ko: "오늘 면접에 초대해 주셔서 감사합니다.",
+          en: "Thank you for having me today.",
           steps: [
-            { ko: "초대해 주셔서 감사합니다", add: "Thank you for having me" },
-            { ko: "+ 이 면접 자리에", add: "for this interview" },
+            { ko: "감사합니다 (오프닝)", add: "Thank you" },
+            { ko: "+ 저를 초대해 주셔서", add: "for having me" },
             { ko: "+ 오늘", add: "today." }
           ],
           point: "Thank you for having me = 원어민 면접 첫인사 1위 표현"
@@ -95,46 +95,46 @@ window.SPEAKING_LADDER_DATA = {
         {
           no: 2,
           ko: "저는 복잡한 문제를 단순한 해결책으로 바꿉니다.",
-          en: "I turn complex problems into simple solutions.",
+          en: "I turn complex issues into simple fixes.",
           steps: [
             { ko: "저는 바꿔요 (핵심 동사)", add: "I turn" },
-            { ko: "+ 복잡한 문제들을", add: "complex problems" },
-            { ko: "+ 단순한 해결책으로", add: "into simple solutions." }
+            { ko: "+ 복잡한 문제들을", add: "complex issues" },
+            { ko: "+ 단순한 해결책으로", add: "into simple fixes." }
           ],
           point: "turn A into B = 강점 질문에서 임팩트 있는 핵심 동사"
         },
         {
           no: 3,
-          ko: "저는 반복 업무를 자동화해 매주 5시간을 아꼈습니다.",
-          en: "I automated repetitive tasks and saved five hours weekly.",
+          ko: "저는 반복 업무를 자동화해 매주 5시간 아꼈습니다.",
+          en: "I automated tasks and saved five hours weekly.",
           steps: [
-            { ko: "저는 자동화했어요", add: "I automated" },
-            { ko: "+ 반복적인 업무들을", add: "repetitive tasks" },
+            { ko: "저는 자동화했어요 (동사)", add: "I automated" },
+            { ko: "+ 반복 업무들을", add: "tasks" },
             { ko: "+ 그리고 매주 5시간 아꼈어요", add: "and saved five hours weekly." }
           ],
           point: "automate + save + 숫자 = 면접관이 좋아하는 정량 성과 동사 조합"
         },
         {
           no: 4,
-          ko: "저는 빠르게 배우고 낯선 환경에서도 주도적으로 일합니다.",
-          en: "I learn quickly and take initiative in new environments.",
+          ko: "저는 빠르게 배우고 주도적으로 일합니다.",
+          en: "I learn fast and take initiative at work.",
           steps: [
-            { ko: "저는 빠르게 배워요", add: "I learn quickly" },
+            { ko: "저는 빠르게 배워요", add: "I learn fast" },
             { ko: "+ 그리고 주도적으로 나서요", add: "and take initiative" },
-            { ko: "+ 새로운 환경에서", add: "in new environments." }
+            { ko: "+ 직장에서", add: "at work." }
           ],
           point: "take initiative = '주도적으로 일하다', 외국계 면접 필수 동사구"
         },
         {
           no: 5,
-          ko: "저는 제 실무 경험으로 귀사 팀 성장에 기여하고 싶습니다.",
-          en: "I want to contribute my skills to your team's growth.",
+          ko: "제 역량으로 귀사 팀 성장에 기여하고 싶습니다.",
+          en: "I want to contribute to your team's growth.",
           steps: [
             { ko: "저는 기여하고 싶어요", add: "I want to contribute" },
-            { ko: "+ 제 역량을", add: "my skills" },
-            { ko: "+ 귀사 팀 성장에", add: "to your team's growth." }
+            { ko: "+ 귀사 팀의", add: "to your team's" },
+            { ko: "+ 성장에", add: "growth." }
           ],
-          point: "contribute A to B = 자기소개 마무리 정석 동사"
+          point: "contribute to ~ = 자기소개 마무리 정석 동사"
         }
       ]
     },
