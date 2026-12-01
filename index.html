@@ -159,6 +159,41 @@
     }
 
     /* Segmented Tabs */
+    .edition-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .edition-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .edition-btn:hover { border-color: var(--accent); }
+    .edition-btn.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+    .edition-btn span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .edition-btn.on span { color: var(--accent); font-weight: 600; }
+
     .seg {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -654,12 +689,24 @@
       <div class="brand">
         <div class="brand-icon">SL</div>
         <div>
-          <div class="brand-title">스피킹 래더</div>
-          <div class="brand-sub">오픽 IH·AL &amp; 영어 면접 · 전자책 전용 3초 스피킹 훈련기</div>
+          <div class="brand-title" id="brandTitle">스피킹 래더 · 오픽 IH·AL</div>
+          <div class="brand-sub" id="brandSub">Q1 자기소개 → 서베이·돌발 3콤보 → Q11~13 롤플레이 → Q14~15 AL 비교</div>
         </div>
       </div>
       <button id="proBtn" class="pro-pill" type="button">📘 전자책 인증</button>
     </header>
+
+    <!-- Edition Switcher (Main: OPIc / Second: Foreign Interview) -->
+    <div class="edition-bar" role="tablist" aria-label="버전 선택">
+      <button id="edOpicBtn" class="edition-btn on" type="button">
+        <strong>🎯 오픽 IH·AL 실전 콤보</strong>
+        <span>메인 · Q1~Q15 출제 구조 (55문장)</span>
+      </button>
+      <button id="edIntBtn" class="edition-btn" type="button">
+        <strong>💼 외국계 영어 면접·실무</strong>
+        <span>별도 버전 · STAR·압박·회의 (45문장)</span>
+      </button>
+    </div>
 
     <!-- Progress -->
     <div class="progress-box">
@@ -788,7 +835,7 @@
   </div>
 
   <script src="voice.js?v=6"></script>
-  <script src="data.js?v=5"></script>
+  <script src="data.js?v=6"></script>
   <script>
     (function () {
       const DATA = window.SPEAKING_LADDER_DATA;
@@ -800,6 +847,8 @@
       let isPro = localStorage.getItem(STORAGE_PRO) === "1";
       let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || "[]"));
 
+      const urlTrack = new URLSearchParams(window.location.search).get("track");
+      let activeEdition = urlTrack === "interview" ? "interview" : "opic";
       let mode = "drill"; // 'drill' | 'review'
       let inputMode = localStorage.getItem(STORAGE_INPUT_MODE) === "voice" ? "voice" : "tiles";
       let unitIdx = 0;
@@ -928,16 +977,29 @@
         return a;
       }
 
-      function currentUnit() { return DATA.units[unitIdx]; }
+      function editionUnits() { return DATA.units.filter((u) => u.edition === activeEdition); }
+      function currentEdition() { return DATA.editions[activeEdition]; }
+      function currentUnit() { return editionUnits()[unitIdx]; }
       function currentSent() { return currentUnit().sentences[sentIdx]; }
       function sentKey(u, s) { return `${u.id}_${s.no}`; }
       function audioPath(u, s, tag) { return `audio/${u.id}_${s.no}_${tag}.mp3?v=2`; }
 
       function updateProgress() {
-        const total = DATA.units.reduce((acc, u) => acc + u.sentences.length, 0);
-        $("doneCount").textContent = String(doneSet.size);
+        const units = editionUnits();
+        const ed = currentEdition();
+        $("brandTitle").textContent = `스피킹 래더 · ${ed.shortName.replace(/^[^\s]+\s/, "")}`;
+        $("brandSub").textContent = ed.subtitle;
+        $("edOpicBtn").classList.toggle("on", activeEdition === "opic");
+        $("edIntBtn").classList.toggle("on", activeEdition === "interview");
+
+        const total = units.reduce((acc, u) => acc + u.sentences.length, 0);
+        const doneInEd = units.reduce(
+          (acc, u) => acc + u.sentences.filter((s) => doneSet.has(sentKey(u, s))).length,
+          0
+        );
+        $("doneCount").textContent = String(doneInEd);
         $("totalCount").textContent = String(total);
-        $("barFill").style.width = `${Math.round((doneSet.size / total) * 100)}%`;
+        $("barFill").style.width = `${total ? Math.round((doneInEd / total) * 100) : 0}%`;
 
         const pb = $("proBtn");
         if (isPro) {
@@ -952,14 +1014,14 @@
       function renderUnits() {
         const box = $("unitList");
         box.innerHTML = "";
-        DATA.units.forEach((u, idx) => {
+        editionUnits().forEach((u, idx) => {
           const locked = !u.free && !isPro;
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = `unit-chip${idx === unitIdx ? " on" : ""}${locked ? " locked" : ""}`;
           btn.innerHTML = `
             <div class="chip-top">
-              <span>${u.code}</span>
+              <span>${u.code} · ${u.examSlot || u.track}</span>
               ${u.free ? '<span class="badge-free">무료</span>' : locked ? '<span class="badge-pro">📘 전자책</span>' : '<span class="badge-free">열림</span>'}
             </div>
             <div class="chip-title">${u.title}</div>
@@ -1208,7 +1270,7 @@
         const st = s.steps[stepIdx];
         const shouldReadKoIntro = useTimer && stepIdx === 0;
 
-        $("unitBadge").textContent = `${u.code} · ${u.track} (${u.level})`;
+        $("unitBadge").textContent = `${u.code} · ${u.examSlot || u.track} (${u.level})`;
         $("sentCounter").textContent = `${sentIdx + 1} / ${u.sentences.length}`;
         $("koTarget").textContent = s.ko;
 
@@ -1386,7 +1448,7 @@
             renderDrill();
           } else {
             // Next unit if unlocked
-            const nextU = DATA.units[unitIdx + 1];
+            const nextU = editionUnits()[unitIdx + 1];
             if (nextU && (nextU.free || isPro)) {
               unitIdx += 1;
               sentIdx = 0;
@@ -1495,13 +1557,31 @@
       }
 
       function openModal() {
-        $("buyLink").href = DATA.purchaseUrl;
+        const ed = currentEdition();
+        $("proModalTitle").textContent = `${ed.name} · 전자책 인증`;
+        $("buyLink").href = ed.purchaseUrl || DATA.purchaseUrl;
+        $("buyLink").textContent = `${ed.ebookTitle} PDF + 전용 웹앱 보기 (${ed.priceLabel}) →`;
         $("codeMsg").textContent = "";
         $("codeInput").value = "";
         $("proModal").hidden = false;
       }
 
+      function switchEdition(edId) {
+        if (activeEdition === edId) return;
+        activeEdition = edId;
+        unitIdx = 0;
+        sentIdx = 0;
+        stepIdx = 0;
+        const url = new URL(window.location.href);
+        if (edId === "interview") url.searchParams.set("track", "interview");
+        else url.searchParams.delete("track");
+        window.history.replaceState({}, "", url.toString());
+        renderAll();
+      }
+
       // Bindings
+      $("edOpicBtn").onclick = () => switchEdition("opic");
+      $("edIntBtn").onclick = () => switchEdition("interview");
       $("tabDrill").onclick = () => {
         mode = "drill";
         $("tabDrill").classList.add("on");

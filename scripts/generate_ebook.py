@@ -1,8 +1,6 @@
-"""Generate a commercial-grade printable A4 PDF ebook from data.js.
-
-Outputs:
-  ebook/speaking-ladder-100.html
-  ebook/스피킹래더_오픽_영어면접_100문장.pdf
+"""Generate TWO separate commercial-grade A4 PDF ebooks from data.js:
+  1. ebook/스피킹래더_오픽_IH_AL_15문제_실전콤보.pdf  (Main: OPIc 11 units / 55 sentences)
+  2. ebook/스피킹래더_외국계_영어면접_실무.pdf         (Second: Interview 9 units / 45 sentences)
 
 Usage:
   python scripts/generate_ebook.py
@@ -16,10 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EBOOK_DIR = ROOT / "ebook"
-HTML_OUT = EBOOK_DIR / "speaking-ladder-100.html"
-PDF_OUT = EBOOK_DIR / "스피킹래더_오픽_영어면접_100문장.pdf"
 
-WEB_APP_URL = "https://opic-ladder.pages.dev"
 BUYER_CODE = "OPIC-PRO-2026"
 
 CHROME_CANDIDATES = [
@@ -27,6 +22,53 @@ CHROME_CANDIDATES = [
     Path(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
     Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
     Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
+]
+
+EDITION_SPECS = [
+    {
+        "id": "opic",
+        "filename": "스피킹래더_오픽_IH_AL_15문제_실전콤보",
+        "cover_gradient": "linear-gradient(155deg, #0b4f46 0%, #0f7b6c 55%, #134e4a 100%)",
+        "accent": "#0f7b6c",
+        "accent_dark": "#0b4f46",
+        "accent_soft": "#e6f5f2",
+        "en_kicker": "SPEAKING LADDER · OPIC IH / AL EDITION",
+        "title_html": "오픽 IH·AL 15문제<br/>실전 콤보 3초 어순 확장",
+        "subtitle_html": (
+            "Q1 자기소개 → 서베이 3콤보 → 돌발 3콤보 → Q11~13 롤플레이 → Q14~15 AL 비교.<br/>"
+            "실제 오픽 출제 번호 순서 그대로, PDF로 뼈대를 익히고 전용 웹앱으로 3초 체화하세요."
+        ),
+        "web_url": "https://opic-ladder.pages.dev",
+        "guide_title": "1. 오픽(5-5 / 6-6) 15문제 실전 출제 공식 & 서베이 전략",
+        "guides": [
+            ("Q1~Q7 · 자기소개 + 서베이 3콤보", "서베이 추천 조합(집·동네 / 카페 / 운동·취미 / 여행)으로 묘사 → 루틴 → 최근 경험 3콤보를 대비합니다."),
+            ("Q8~Q13 · 돌발 3콤보 + 롤플레이", "스마트폰·날씨·교통 돌발과 Q11 질문하기 · Q12 문제+대안 · Q13 과거 유사 경험 틀을 그대로 씁니다."),
+            ("Q14~Q15 · IH·AL 결정타 비교·이슈", "과거 vs 현재 비교(used to / far more)와 사회 트렌드 의견 표현으로 AL 등급을 확정합니다."),
+        ],
+        "routine": "1주 완성 권장 루틴: 하루 2유닛 (PDF 5분 + 전용 웹앱 🎙️ 직접 말하기 10분)",
+    },
+    {
+        "id": "interview",
+        "filename": "스피킹래더_외국계_영어면접_실무",
+        "cover_gradient": "linear-gradient(155deg, #1e3a8a 0%, #1d4ed8 55%, #1e40af 100%)",
+        "accent": "#1d4ed8",
+        "accent_dark": "#1e3a8a",
+        "accent_soft": "#eff6ff",
+        "en_kicker": "SPEAKING LADDER · ENGLISH INTERVIEW EDITION",
+        "title_html": "외국계 영어 면접 &amp; 실무<br/>3초 어순 확장 45문장",
+        "subtitle_html": (
+            "1분 자기소개 → 지원 동기 → STAR 정량 성과 → 리더십·약점·연봉 협상 → 영어 회의·이메일.<br/>"
+            "외국계 면접관이 실제로 듣고 싶어 하는 핵심 동사 뼈대를 전용 웹앱 음성인식으로 체화하세요."
+        ),
+        "web_url": "https://opic-ladder.pages.dev/?track=interview",
+        "guide_title": "1. 외국계 영어 면접 합격 공식 (3초 어순 + STAR 구조)",
+        "guides": [
+            ("1~2단계 · 오프닝 & 지원 동기", "장황한 배경 대신 핵심 동사(turn / automate / align)로 첫 30초 안에 직무 적합성을 각인합니다."),
+            ("3~6단계 · STAR 성과 · 협업 · 실패", "수치 성과(cut / saved)와 갈등·실패 극복(flagged early / built consensus)을 3단계로 압축합니다."),
+            ("7~9단계 · 연봉 협상 & 실무 회의", "시장 기준 보상 패키지 협상부터 입사 후 영어 회의·이메일·클라이언트 대응까지 한 번에 끝냅니다."),
+        ],
+        "routine": "면접 직전 5일 완성 루틴: 하루 2유닛 (PDF 구조 암기 + 전용 웹앱 🎙️ 직접 말하기 반복)",
+    },
 ]
 
 
@@ -44,8 +86,7 @@ def esc(text):
     return html.escape(str(text))
 
 
-def build_html(data):
-    units = data["units"]
+def build_html(spec, units):
     total_sent = sum(len(u["sentences"]) for u in units)
 
     toc_rows = []
@@ -53,9 +94,18 @@ def build_html(data):
         toc_rows.append(
             f"""<div class="toc-item">
               <span class="toc-code">{esc(u['code'])}</span>
-              <span class="toc-track">{esc(u['track'])}</span>
+              <span class="toc-slot">{esc(u.get('examSlot') or u['track'])}</span>
               <span class="toc-title">{esc(u['title'])}</span>
               <span class="toc-lvl">{esc(u['level'])}</span>
+            </div>"""
+        )
+
+    guide_cards = []
+    for g_title, g_body in spec["guides"]:
+        guide_cards.append(
+            f"""<div class="guide-card">
+              <strong>{esc(g_title)}</strong>
+              <p>{esc(g_body)}</p>
             </div>"""
         )
 
@@ -84,36 +134,38 @@ def build_html(data):
                   <div class="sent-pt"><strong>POINT</strong> {esc(s['point'])}</div>
                 </div>"""
             )
+        slot = u.get("examSlot") or u["track"]
         unit_pages.append(
             f"""<section class="page unit-page">
               <header class="unit-head">
                 <div>
-                  <div class="unit-kicker">{esc(u['code'])} · {esc(u['track'])} · {esc(u['level'])}</div>
+                  <div class="unit-kicker">{esc(u['code'])} · {esc(slot)} · {esc(u['level'])}</div>
                   <h2 class="unit-title">{esc(u['title'])}</h2>
                 </div>
                 <div class="unit-num">{idx:02d} / {len(units):02d}</div>
               </header>
               <div class="cards">{''.join(cards)}</div>
               <footer class="page-foot">
-                <span>스피킹 래더 100 — 오픽 IH·AL &amp; 외국계 영어 면접</span>
-                <span>전용 훈련 웹앱: {WEB_APP_URL}</span>
+                <span>스피킹 래더 — {esc(spec['filename'].replace('_', ' '))}</span>
+                <span>전용 웹앱: {esc(spec['web_url'])}</span>
               </footer>
             </section>"""
         )
+
+    accent = spec["accent"]
+    accent_dark = spec["accent_dark"]
+    accent_soft = spec["accent_soft"]
 
     return f"""<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
-  <title>스피킹 래더 100 — 오픽 IH·AL &amp; 외국계 영어 면접 3초 어순 확장</title>
+  <title>{esc(spec['filename'])}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" />
   <style>
-    @page {{
-      size: A4 portrait;
-      margin: 0;
-    }}
+    @page {{ size: A4 portrait; margin: 0; }}
     * {{ box-sizing: border-box; }}
     body {{
       margin: 0;
@@ -134,10 +186,8 @@ def build_html(data):
       overflow: hidden;
     }}
     .page:last-child {{ page-break-after: auto; }}
-
-    /* Cover */
     .cover {{
-      background: linear-gradient(155deg, #0b4f46 0%, #0f7b6c 55%, #134e4a 100%);
+      background: {spec['cover_gradient']};
       color: #ffffff;
       justify-content: space-between;
       padding: 24mm 20mm 22mm;
@@ -150,32 +200,29 @@ def build_html(data):
       padding: 6px 16px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.04em;
     }}
-    .cover-main {{
-      margin-top: 18mm;
-    }}
+    .cover-main {{ margin-top: 18mm; }}
     .cover-en {{
       font-family: "Outfit", sans-serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.16em;
-      color: #99f6e4;
+      letter-spacing: 0.14em;
+      color: #bfdbfe;
       margin-bottom: 10px;
     }}
     .cover h1 {{
       margin: 0;
-      font-size: 40px;
-      line-height: 1.2;
+      font-size: 38px;
+      line-height: 1.22;
       font-weight: 800;
       letter-spacing: -0.03em;
     }}
     .cover-sub {{
       margin-top: 16px;
-      font-size: 17px;
-      line-height: 1.6;
-      color: #e2f5f2;
-      max-width: 155mm;
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.9);
+      max-width: 158mm;
     }}
     .cover-box {{
       margin-top: 22mm;
@@ -190,14 +237,11 @@ def build_html(data):
     .cover-stat strong {{
       display: block;
       font-family: "Outfit", sans-serif;
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 800;
-      color: #5eead4;
+      color: #99f6e4;
     }}
-    .cover-stat span {{
-      font-size: 12px;
-      color: #e2f5f2;
-    }}
+    .cover-stat span {{ font-size: 12px; color: rgba(255,255,255,0.88); }}
     .cover-foot {{
       display: flex;
       justify-content: space-between;
@@ -205,14 +249,12 @@ def build_html(data):
       border-top: 1px solid rgba(255,255,255,0.24);
       padding-top: 14px;
       font-size: 12px;
-      color: #ccfbf1;
+      color: rgba(255,255,255,0.88);
     }}
-
-    /* Guide & TOC Page */
     .sec-title {{
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
-      color: #0f7b6c;
+      color: {accent};
       margin: 0 0 10px;
       letter-spacing: -0.02em;
     }}
@@ -220,133 +262,85 @@ def build_html(data):
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }}
     .guide-card {{
-      background: #f4f7f6;
-      border: 1px solid #d9e6e3;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 11px 12px;
     }}
     .guide-card strong {{
       display: block;
-      font-size: 12.5px;
-      color: #0f7b6c;
+      font-size: 12px;
+      color: {accent};
       margin-bottom: 4px;
     }}
-    .guide-card p {{
-      margin: 0;
-      font-size: 11px;
-      line-height: 1.5;
-      color: #334155;
-    }}
-    .toc-grid {{
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 12px;
-    }}
+    .guide-card p {{ margin: 0; font-size: 11px; line-height: 1.55; color: #334155; }}
+    .toc-list {{ display: flex; flex-direction: column; gap: 5px; }}
     .toc-item {{
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 5.5px 8px;
+      gap: 8px;
+      padding: 7px 10px;
       border-bottom: 1px solid #e2e8f0;
-      font-size: 11px;
+      font-size: 12px;
     }}
     .toc-code {{
       font-family: "Outfit", sans-serif;
       font-weight: 800;
-      color: #0f7b6c;
-      width: 48px;
+      color: {accent};
+      width: 54px;
       flex-shrink: 0;
     }}
-    .toc-track {{
-      background: #e6f5f2;
-      color: #0f7b6c;
+    .toc-slot {{
+      background: {accent_soft};
+      color: {accent};
       font-weight: 700;
-      font-size: 9.5px;
-      padding: 1px 5px;
-      border-radius: 4px;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      width: 118px;
+      text-align: center;
       flex-shrink: 0;
     }}
-    .toc-title {{
-      flex: 1;
-      font-weight: 600;
-      color: #0f172a;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }}
-    .toc-lvl {{
-      font-size: 9.5px;
-      color: #64748b;
-      flex-shrink: 0;
-    }}
-
-    /* Unit Pages */
+    .toc-title {{ flex: 1; font-weight: 600; color: #0f172a; }}
+    .toc-lvl {{ font-size: 10.5px; color: #64748b; flex-shrink: 0; }}
     .unit-head {{
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      border-bottom: 2.5px solid #0f7b6c;
+      border-bottom: 2.5px solid {accent};
       padding-bottom: 7px;
       margin-bottom: 10px;
     }}
-    .unit-kicker {{
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #0f7b6c;
-      letter-spacing: 0.02em;
-    }}
-    .unit-title {{
-      margin: 2px 0 0;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }}
-    .unit-num {{
-      font-family: "Outfit", sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      color: #64748b;
-    }}
-    .cards {{
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }}
+    .unit-kicker {{ font-size: 10.5px; font-weight: 700; color: {accent}; }}
+    .unit-title {{ margin: 2px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }}
+    .unit-num {{ font-family: "Outfit", sans-serif; font-size: 13px; font-weight: 800; color: #64748b; }}
+    .cards {{ display: flex; flex-direction: column; gap: 8px; flex: 1; }}
     .sent-card {{
       border: 1px solid #dce5e3;
       border-radius: 10px;
       padding: 8.5px 11px;
       background: #fbfdfc;
     }}
-    .sent-head {{
-      display: flex;
-      align-items: baseline;
-      gap: 7px;
-    }}
+    .sent-head {{ display: flex; align-items: baseline; gap: 7px; }}
     .sent-no {{
       font-family: "Outfit", sans-serif;
       font-size: 11px;
       font-weight: 800;
       color: #ffffff;
-      background: #0f7b6c;
+      background: {accent};
       padding: 1px 6px;
       border-radius: 5px;
       flex-shrink: 0;
     }}
-    .sent-ko {{
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #1e293b;
-    }}
+    .sent-ko {{ font-size: 12.5px; font-weight: 700; color: #1e293b; }}
     .sent-en {{
       font-family: "Outfit", sans-serif;
       font-size: 14px;
       font-weight: 700;
-      color: #0b4f46;
+      color: {accent_dark};
       margin: 4px 0 6px;
     }}
     .ladder-grid {{
@@ -363,34 +357,17 @@ def build_html(data):
       flex-direction: column;
       gap: 1px;
     }}
-    .st-num {{
-      font-family: "Outfit", sans-serif;
-      font-size: 8.5px;
-      font-weight: 800;
-      color: #1d4ed8;
-    }}
-    .st-ko {{
-      font-size: 9.5px;
-      color: #475569;
-    }}
-    .st-en {{
-      font-family: "Outfit", sans-serif;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #0f172a;
-    }}
+    .st-num {{ font-family: "Outfit", sans-serif; font-size: 8.5px; font-weight: 800; color: {accent}; }}
+    .st-ko {{ font-size: 9.5px; color: #475569; }}
+    .st-en {{ font-family: "Outfit", sans-serif; font-size: 10.5px; font-weight: 700; color: #0f172a; }}
     .sent-pt {{
       font-size: 10px;
       color: #334155;
-      background: #e6f5f2;
+      background: {accent_soft};
       border-radius: 5px;
       padding: 3.5px 7px;
     }}
-    .sent-pt strong {{
-      font-family: "Outfit", sans-serif;
-      color: #0f7b6c;
-      margin-right: 4px;
-    }}
+    .sent-pt strong {{ font-family: "Outfit", sans-serif; color: {accent}; margin-right: 4px; }}
     .page-foot {{
       margin-top: auto;
       padding-top: 7px;
@@ -400,11 +377,7 @@ def build_html(data):
       font-size: 9.5px;
       color: #64748b;
     }}
-
-    /* Back Cover / Companion Web App Guide */
-    .webapp-page {{
-      justify-content: space-between;
-    }}
+    .webapp-page {{ justify-content: space-between; }}
     .code-card {{
       background: #0f172a;
       color: #ffffff;
@@ -413,11 +386,7 @@ def build_html(data):
       margin: 14px 0;
       text-align: center;
     }}
-    .code-card .label {{
-      font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 6px;
-    }}
+    .code-card .label {{ font-size: 12px; color: #94a3b8; margin-bottom: 6px; }}
     .code-card .code {{
       font-family: "Outfit", sans-serif;
       font-size: 32px;
@@ -426,17 +395,8 @@ def build_html(data):
       color: #5eead4;
       margin: 4px 0 8px;
     }}
-    .code-card .url {{
-      font-family: "Outfit", sans-serif;
-      font-size: 15px;
-      color: #e2e8f0;
-    }}
-    .step-list {{
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 12px 0;
-    }}
+    .code-card .url {{ font-family: "Outfit", sans-serif; font-size: 14.5px; color: #e2e8f0; }}
+    .step-list {{ display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }}
     .step-row {{
       display: flex;
       gap: 12px;
@@ -450,7 +410,7 @@ def build_html(data):
       width: 26px;
       height: 26px;
       border-radius: 999px;
-      background: #0f7b6c;
+      background: {accent};
       color: #fff;
       font-family: "Outfit", sans-serif;
       font-weight: 800;
@@ -459,17 +419,8 @@ def build_html(data):
       place-items: center;
       flex-shrink: 0;
     }}
-    .step-row strong {{
-      display: block;
-      font-size: 13px;
-      margin-bottom: 2px;
-    }}
-    .step-row p {{
-      margin: 0;
-      font-size: 11.5px;
-      color: #475569;
-      line-height: 1.5;
-    }}
+    .step-row strong {{ display: block; font-size: 13px; margin-bottom: 2px; }}
+    .step-row p {{ margin: 0; font-size: 11.5px; color: #475569; line-height: 1.5; }}
     .copyright {{
       font-size: 10px;
       color: #64748b;
@@ -481,107 +432,80 @@ def build_html(data):
   </style>
 </head>
 <body>
-  <!-- COVER -->
   <section class="page cover">
     <div>
-      <span class="cover-badge">전용 3초 스피킹 훈련 웹앱 평생 이용권 포함</span>
+      <span class="cover-badge">전용 3초 스피킹 훈련 웹앱(원어민 음성 + 음성인식) 평생 포함</span>
       <div class="cover-main">
-        <div class="cover-en">SPEAKING LADDER 100</div>
-        <h1>오픽 IH·AL &amp; 외국계 면접<br/>3초 어순 확장 100문장</h1>
-        <p class="cover-sub">
-          머릿속 한국어를 3초 안에 원어민 어순으로 꺼내는 3단계 문장 사다리 훈련서.<br/>
-          PDF로 뼈대를 이해하고, 전용 웹앱의 원어민 음성과 음성인식 모드로 입에 바로 붙이세요.
-        </p>
+        <div class="cover-en">{esc(spec['en_kicker'])}</div>
+        <h1>{spec['title_html']}</h1>
+        <p class="cover-sub">{spec['subtitle_html']}</p>
         <div class="cover-box">
-          <div class="cover-stat"><strong>100문장</strong><span>오픽 50 + 면접·실무 50</span></div>
+          <div class="cover-stat"><strong>{total_sent}문장</strong><span>{len(units)}개 실전 핵심 유닛</span></div>
           <div class="cover-stat"><strong>3단계 사다리</strong><span>동사 핵심 → 뒤로 확장</span></div>
-          <div class="cover-stat"><strong>전용 웹앱</strong><span>원어민 음성 + 직접 말하기</span></div>
+          <div class="cover-stat"><strong>직접 말하기</strong><span>원어민 음성 + 음성인식</span></div>
         </div>
       </div>
     </div>
     <div class="cover-foot">
       <div>100% 자체 제작 오리지널 예문 · 2026 개정판</div>
-      <div style="font-family:'Outfit',sans-serif;font-weight:700;">{WEB_APP_URL}</div>
+      <div style="font-family:'Outfit',sans-serif;font-weight:700;">{esc(spec['web_url'])}</div>
     </div>
   </section>
 
-  <!-- GUIDE & TOC -->
   <section class="page">
-    <h2 class="sec-title">1. 왜 3단계 어순 확장 사다리인가?</h2>
-    <div class="guide-grid">
-      <div class="guide-card">
-        <strong>STEP 1 · 핵심 동사 먼저</strong>
-        <p>한국인은 주어 뒤에 수식어를 붙이다 말문이 막힙니다. 2~3단어 동사 뼈대(I've worked / I analyze)부터 1초 만에 꺼냅니다.</p>
-      </div>
-      <div class="guide-card">
-        <strong>STEP 2~3 · 뒤로 이어 붙이기</strong>
-        <p>앞 문장은 고정한 채 장소·대상·이유·시간을 왼쪽에서 오른쪽으로만 덧붙여, 긴 문장도 끊기지 않고 말하게 만듭니다.</p>
-      </div>
-      <div class="guide-card">
-        <strong>전용 웹앱 · 3초 음성인식 체화</strong>
-        <p>눈으로만 읽으면 시험장에서 안 나옵니다. 전용 웹앱의 3초 카운트다운 + 🎙️ 직접 말하기 모드로 입 근육을 훈련하세요.</p>
-      </div>
-    </div>
-
-    <h2 class="sec-title" style="margin-top:4px;">2. 전체 목차 (20유닛 · {total_sent}문장)</h2>
-    <div class="toc-grid">
-      {''.join(toc_rows)}
-    </div>
-
+    <h2 class="sec-title">{esc(spec['guide_title'])}</h2>
+    <div class="guide-grid">{''.join(guide_cards)}</div>
+    <h2 class="sec-title">2. 전체 목차 ({len(units)}유닛 · {total_sent}문장)</h2>
+    <div class="toc-list">{''.join(toc_rows)}</div>
     <footer class="page-foot">
-      <span>스피킹 래더 100 — 2주 완성 권장 루틴: 하루 2유닛 (PDF 5분 + 전용 웹앱 말하기 10분)</span>
+      <span>{esc(spec['routine'])}</span>
       <span>p. 2</span>
     </footer>
   </section>
 
-  <!-- 20 UNIT PAGES -->
   {''.join(unit_pages)}
 
-  <!-- COMPANION WEB APP ACCESS -->
   <section class="page webapp-page">
     <div>
       <h2 class="sec-title" style="font-size:23px;">구매자 전용 3초 스피킹 훈련 웹앱 이용 안내</h2>
       <p style="font-size:13px;color:#334155;line-height:1.65;margin:0 0 12px;">
-        이 전자책을 구매하신 분께는 책에 수록된 <strong>100문장 전체의 원어민 Neural 음성(한국어·미국 영어)</strong>과
+        이 전자책을 구매하신 분께는 책에 수록된 <strong>{total_sent}문장 전체의 원어민 Neural 음성</strong>과
         <strong>블록 조립 / 🎙️ 직접 말하기(음성인식)</strong> 훈련을 평생 무제한으로 사용할 수 있는 전용 웹앱이 함께 제공됩니다.
       </p>
-
       <div class="code-card">
         <div class="label">전용 훈련 웹앱 접속 주소</div>
-        <div class="url">{WEB_APP_URL}</div>
+        <div class="url">{esc(spec['web_url'])}</div>
         <div class="label" style="margin-top:14px;">구매자 전용 전체 해제 인증 코드</div>
         <div class="code">{BUYER_CODE}</div>
         <div class="label" style="margin-bottom:0;">PC · 아이폰 · 안드로이드 별도 설치 없이 브라우저에서 바로 실행</div>
       </div>
-
       <div class="step-list">
         <div class="step-row">
           <div class="step-circle">1</div>
           <div>
-            <strong>웹앱 접속 후 우측 상단 [📘 전자책 인증] 클릭</strong>
-            <p>크롬(Chrome), 엣지(Edge), 사파리(Safari)에서 위 주소로 접속해 우측 상단의 인증 버튼을 누릅니다.</p>
+            <strong>위 전용 주소로 접속 후 우측 상단 [📘 전자책 인증] 클릭</strong>
+            <p>크롬(Chrome), 엣지(Edge), 사파리(Safari)에서 바로 열리며 별도 회원가입이 필요 없습니다.</p>
           </div>
         </div>
         <div class="step-row">
           <div class="step-circle">2</div>
           <div>
-            <strong>인증 코드 입력 → 20유닛(100문장) 즉시 평생 해제</strong>
-            <p>위 인증 코드를 입력하면 기기에 자동 저장되어 다음 방문 시에도 로그인 없이 바로 이어서 훈련할 수 있습니다.</p>
+            <strong>인증 코드 입력 → 전체 {len(units)}유닛({total_sent}문장) 즉시 평생 해제</strong>
+            <p>입력한 인증은 기기에 자동 저장되어 다음 방문 시에도 바로 이어서 훈련할 수 있습니다.</p>
           </div>
         </div>
         <div class="step-row">
           <div class="step-circle">3</div>
           <div>
             <strong>1회독은 [🧩 블록 조립], 2회독은 [🎙️ 직접 말하기] 추천</strong>
-            <p>처음에는 함정 단어를 피하며 어순을 익히고, 익숙해지면 [🎙️ 직접 말하기] 모드로 전환해 3초 안에 입으로 뱉어보세요.</p>
+            <p>처음에는 함정 단어를 피하며 어순을 익히고, 익숙해지면 [🎙️ 직접 말하기] 모드로 3초 안에 입으로 뱉어보세요.</p>
           </div>
         </div>
       </div>
     </div>
-
     <div class="copyright">
       <strong>저작권 및 이용 안내</strong><br/>
-      본 전자책에 수록된 100문장과 해설, 전용 웹앱의 모든 콘텐츠는 저작권법의 보호를 받는 오리지널 저작물입니다.
+      본 전자책에 수록된 문장과 해설, 전용 웹앱의 모든 콘텐츠는 저작권법의 보호를 받는 오리지널 저작물입니다.
       구매자 개인의 학습 목적으로만 이용해 주시고, PDF 파일 및 인증 코드의 무단 공유·재배포·상업적 도용을 금지합니다.
     </div>
   </section>
@@ -600,25 +524,27 @@ def find_browser():
 def main():
     EBOOK_DIR.mkdir(parents=True, exist_ok=True)
     data = load_data()
-    HTML_OUT.write_text(build_html(data), encoding="utf-8")
-    print(f"Wrote HTML: {HTML_OUT}")
-
     browser = find_browser()
     if not browser:
         print("Chrome/Edge not found for PDF rendering.", file=sys.stderr)
         sys.exit(1)
 
-    cmd = [
-        str(browser),
-        "--headless=new",
-        "--disable-gpu",
-        "--no-pdf-header-footer",
-        f"--print-to-pdf={PDF_OUT}",
-        HTML_OUT.resolve().as_uri(),
-    ]
-    subprocess.check_call(cmd)
-    kb = PDF_OUT.stat().st_size / 1024
-    print(f"Generated PDF: {PDF_OUT} ({kb:.1f} KB)")
+    for spec in EDITION_SPECS:
+        units = [u for u in data["units"] if u.get("edition") == spec["id"]]
+        html_out = EBOOK_DIR / f"{spec['filename']}.html"
+        pdf_out = EBOOK_DIR / f"{spec['filename']}.pdf"
+        html_out.write_text(build_html(spec, units), encoding="utf-8")
+        cmd = [
+            str(browser),
+            "--headless=new",
+            "--disable-gpu",
+            "--no-pdf-header-footer",
+            f"--print-to-pdf={pdf_out}",
+            html_out.resolve().as_uri(),
+        ]
+        subprocess.check_call(cmd)
+        kb = pdf_out.stat().st_size / 1024
+        print(f"Generated [{spec['id']}]: {pdf_out.name} ({len(units)} units, {kb:.1f} KB)")
 
 
 if __name__ == "__main__":
