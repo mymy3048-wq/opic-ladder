@@ -401,6 +401,15 @@
     .tile:hover { border-color: var(--accent); transform: translateY(-1px); }
     .tile.used { opacity: 0.28; pointer-events: none; }
     .tile.in-built { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+    .tile.locked-prefix {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+      cursor: default;
+      font-weight: 700;
+      box-shadow: none;
+    }
+    .tile.locked-prefix:hover { transform: none; border-color: transparent; }
 
     /* Feedback & Speaking Point */
     .msg { font-size: 14px; font-weight: 700; min-height: 20px; }
@@ -662,6 +671,7 @@
       let thinkHandle = null;
 
       let targetWords = [];
+      let prefixText = "";
       let poolWords = [];
       let pickedIndices = [];
       let stepSolved = false;
@@ -670,6 +680,15 @@
 
       function tokenize(en) {
         return en.trim().split(/\s+/);
+      }
+
+      function stepFullEn(sent, idx) {
+        return sent.steps.slice(0, idx + 1).map((x) => x.add).join(" ");
+      }
+
+      function stepPrefixEn(sent, idx) {
+        if (idx <= 0) return "";
+        return sent.steps.slice(0, idx).map((x) => x.add).join(" ");
       }
 
       function shuffle(arr) {
@@ -756,21 +775,23 @@
           const div = document.createElement("div");
           const isCur = idx === stepIdx;
           const isDone = idx < stepIdx || (idx === stepIdx && stepSolved);
+          const fullEn = stepFullEn(s, idx);
           div.className = `step-item${isCur ? " current" : ""}${isDone ? " done" : ""}`;
           div.innerHTML = `
             <div>
               <div class="step-ko">STEP ${idx + 1}. ${item.ko}</div>
-              ${isDone ? `<div class="step-en">${item.en}</div>` : ""}
+              ${isDone ? `<div class="step-en">${idx === 0 ? item.add : "+ " + item.add}</div>` : ""}
             </div>
             ${isDone ? `<button class="btn sm" type="button" data-say="${idx}">🔊</button>` : ""}
           `;
           const sb = div.querySelector("[data-say]");
-          if (sb) sb.onclick = () => window.speakEnglish(item.en);
+          if (sb) sb.onclick = () => window.speakEnglish(fullEn);
           lad.appendChild(div);
         });
 
-        // Setup Tiles for current step
-        targetWords = tokenize(st.en);
+        // Setup Tiles ONLY for the newly added chunk of current step!
+        prefixText = stepPrefixEn(s, stepIdx);
+        targetWords = tokenize(st.add);
         poolWords = shuffle(targetWords.map((w, i) => ({ w, id: i })));
         pickedIndices = [];
         stepSolved = false;
@@ -805,8 +826,22 @@
         const built = $("built");
         built.className = "built";
         built.innerHTML = "";
+
+        // Show locked solved prefix automatically on Step 2 & Step 3
+        if (prefixText) {
+          const pre = document.createElement("span");
+          pre.className = "tile locked-prefix";
+          pre.textContent = prefixText;
+          built.appendChild(pre);
+        }
+
         if (pickedIndices.length === 0) {
-          built.innerHTML = '<span class="built-placeholder">아래 단어 블록을 순서대로 눌러 문장을 조립하세요.</span>';
+          const ph = document.createElement("span");
+          ph.className = "built-placeholder";
+          ph.textContent = prefixText
+            ? "뒤에 이어질 블록만 순서대로 눌러 추가하세요."
+            : "핵심 동사부터 아래 블록을 순서대로 누르세요.";
+          built.appendChild(ph);
         } else {
           pickedIndices.forEach((poolIdx, pos) => {
             const b = document.createElement("button");
@@ -873,16 +908,17 @@
         clearThink();
         $("tiles").hidden = false;
 
-        const userSentence = pickedIndices.map((idx) => poolWords[idx].w).join(" ");
-        if (userSentence === targetWords.join(" ")) {
+        const userChunk = pickedIndices.map((idx) => poolWords[idx].w).join(" ");
+        const fullEn = stepFullEn(s, stepIdx);
+        if (userChunk === targetWords.join(" ")) {
           stepSolved = true;
           $("built").classList.add("ok");
           $("msg").className = "msg ok";
           const isFinalStep = stepIdx === s.steps.length - 1;
           $("msg").textContent = isFinalStep
             ? "완벽합니다! 완성 문장을 소리 내어 따라 읽어보세요."
-            : "정답! 다음 확장 단계로 넘어갑니다.";
-          window.speakEnglish(st.en);
+            : "정답! 방금 문장 뒤에 다음 조각만 이어 붙여보세요.";
+          window.speakEnglish(fullEn);
 
           if (isFinalStep) {
             doneSet.add(sentKey(u, s));
@@ -892,7 +928,7 @@
             $("pointBox").hidden = false;
             $("checkBtn").textContent = sentIdx < u.sentences.length - 1 ? "다음 문장 →" : "다음 유닛 →";
           } else {
-            $("checkBtn").textContent = `STEP ${stepIdx + 2} 확장하기 →`;
+            $("checkBtn").textContent = `STEP ${stepIdx + 2} 이어 붙이기 →`;
           }
 
           // Re-render ladder to reveal solved step
@@ -902,7 +938,7 @@
             if (!ladItems[stepIdx].querySelector(".step-en")) {
               const enDiv = document.createElement("div");
               enDiv.className = "step-en";
-              enDiv.textContent = st.en;
+              enDiv.textContent = stepIdx === 0 ? st.add : "+ " + st.add;
               ladItems[stepIdx].firstElementChild.appendChild(enDiv);
             }
           }
@@ -1009,7 +1045,7 @@
         clearThink();
         $("tiles").hidden = false;
       };
-      $("speakBtn").onclick = () => window.speakEnglish(currentSent().steps[stepIdx].en);
+      $("speakBtn").onclick = () => window.speakEnglish(stepFullEn(currentSent(), stepIdx));
       $("prevBtn").onclick = () => {
         if (sentIdx > 0) {
           sentIdx -= 1;

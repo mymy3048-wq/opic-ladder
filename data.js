@@ -1,5 +1,8 @@
-// 100% Original OPIc IH/AL & English Job Interview 3-Step Sentence Ladder Dataset
-// Total: 10 Units x 5 Sentences = 50 Sentences (Units 1-2 Free Preview, Units 3-10 PRO)
+// 100% Original OPIc IH/AL & English Job Interview 3-Step Additive Sentence Ladder
+// Every sentence is strictly left-to-right additive:
+//   Step 1: Short 3~5 word core (Subject + Verb focus)
+//   Step 2: Append only the middle chunk
+//   Step 3: Append only the final chunk
 
 window.SPEAKING_LADDER_DATA = {
   purchaseUrl: "https://kmong.com", // 추후 본인 크몽/스마트스토어 상품 URL로 교체
@@ -15,58 +18,58 @@ window.SPEAKING_LADDER_DATA = {
       sentences: [
         {
           no: 1,
-          ko: "저는 서울에 있는 IT 회사에서 3년째 일하고 있어요.",
-          en: "I have been working at an IT company in Seoul for three years.",
+          ko: "저는 IT 회사에서 3년째 일해 오고 있어요.",
+          en: "I have been working at an IT company for three years.",
           steps: [
-            { ko: "저는 IT 회사에서 일해 오고 있어요.", en: "I have been working at an IT company." },
-            { ko: "+ 서울에 있는", en: "I have been working at an IT company in Seoul." },
-            { ko: "+ 3년째 (for + 기간)", en: "I have been working at an IT company in Seoul for three years." }
+            { ko: "저는 일해 오고 있어요", add: "I have been working" },
+            { ko: "+ IT 회사에서", add: "at an IT company" },
+            { ko: "+ 3년째", add: "for three years." }
           ],
-          point: "현재완료진행형(have been -ing) + for 기간 = 오픽 자기소개 IH/AL 필수 시제"
+          point: "have been working + for 기간 = 오픽 자기소개 IH/AL 필수 현재완료진행형"
         },
         {
           no: 2,
-          ko: "주로 데이터를 분석해서 팀이 더 나은 결정을 내리도록 돕습니다.",
-          en: "I mainly analyze data to help my team make better decisions.",
+          ko: "저는 주로 데이터를 분석해서 팀 결정을 도와요.",
+          en: "I mainly analyze data to help my team decide.",
           steps: [
-            { ko: "저는 주로 데이터를 분석해요.", en: "I mainly analyze data." },
-            { ko: "+ 우리 팀을 돕기 위해", en: "I mainly analyze data to help my team." },
-            { ko: "+ 더 나은 결정을 내리도록", en: "I mainly analyze data to help my team make better decisions." }
+            { ko: "저는 주로 분석해요", add: "I mainly analyze" },
+            { ko: "+ 데이터를", add: "data to help" },
+            { ko: "+ 팀이 결정하도록", add: "my team decide." }
           ],
-          point: "help + 목적어 + 동사원형(make) = 직무 설명할 때 가장 자연스러운 고급 구문"
+          point: "analyze data + help + 목적어 + 동사원형 = 직무 설명 핵심 동사 패턴"
         },
         {
           no: 3,
-          ko: "업무가 꽤 바쁘지만 동료들이 친절해서 즐겁게 일하고 있어요.",
-          en: "Even though my job is pretty busy, I enjoy it because my coworkers are friendly.",
+          ko: "일이 꽤 바쁘지만 동료들이 친절해서 좋아요.",
+          en: "My job gets busy, but my coworkers are friendly.",
           steps: [
-            { ko: "내 일이 꽤 바쁘지만", en: "Even though my job is pretty busy," },
-            { ko: "+ 저는 그 일을 즐겨요.", en: "Even though my job is pretty busy, I enjoy it." },
-            { ko: "+ 동료들이 친절해서", en: "Even though my job is pretty busy, I enjoy it because my coworkers are friendly." }
+            { ko: "내 일이 바빠져요", add: "My job gets busy," },
+            { ko: "+ 하지만 내 동료들은", add: "but my coworkers" },
+            { ko: "+ 정말 친절해요", add: "are friendly." }
           ],
-          point: "Even though ~, ... because ~ = 양보절+이유절 복문으로 AL 문장 길이 확보"
+          point: "get busy = is busy보다 자연스러운 구어체 상태 변화 동사"
         },
         {
           no: 4,
-          ko: "요즘은 커리어 성장을 위해 퇴근 후에 영어 회화를 연습하고 있어요.",
-          en: "These days, I practice speaking English after work to grow my career.",
+          ko: "저는 커리어를 위해 퇴근 후 영어를 연습해요.",
+          en: "I practice speaking English after work for my career.",
           steps: [
-            { ko: "요즘 저는 영어 말하기를 연습해요.", en: "These days, I practice speaking English." },
-            { ko: "+ 퇴근 후에", en: "These days, I practice speaking English after work." },
-            { ko: "+ 커리어 성장을 위해", en: "These days, I practice speaking English after work to grow my career." }
+            { ko: "저는 말하기를 연습해요", add: "I practice speaking" },
+            { ko: "+ 영어를 퇴근 후에", add: "English after work" },
+            { ko: "+ 제 커리어를 위해", add: "for my career." }
           ],
-          point: "practice + 동명사(-ing) = practice to speak(X), 반드시 speaking으로 연결"
+          point: "practice + -ing = practice to speak(X), 반드시 speaking으로 연결"
         },
         {
           no: 5,
-          ko: "전반적으로 지금 제 커리어 방향에 꽤 만족하고 있습니다.",
-          en: "Overall, I am pretty satisfied with the direction of my career right now.",
+          ko: "저는 지금 제 커리어 방향에 꽤 만족해요.",
+          en: "I feel pretty satisfied with my career path now.",
           steps: [
-            { ko: "전반적으로 저는 꽤 만족해요.", en: "Overall, I am pretty satisfied." },
-            { ko: "+ 내 커리어 방향에", en: "Overall, I am pretty satisfied with the direction of my career." },
-            { ko: "+ 지금 현재", en: "Overall, I am pretty satisfied with the direction of my career right now." }
+            { ko: "저는 꽤 만족감을 느껴요", add: "I feel pretty satisfied" },
+            { ko: "+ 제 커리어 방향에", add: "with my career path" },
+            { ko: "+ 지금 현재", add: "now." }
           ],
-          point: "Overall, ~ = 오픽 답변 마무리 시 문단을 깔끔하게 닫아주는 만능 필러"
+          point: "feel satisfied with ~ = be동사 대신 feel을 쓰면 훨씬 자연스러움"
         }
       ]
     },
@@ -80,58 +83,58 @@ window.SPEAKING_LADDER_DATA = {
       sentences: [
         {
           no: 1,
-          ko: "오늘 이 포지션으로 면접 볼 기회를 주셔서 감사합니다.",
-          en: "Thank you for giving me the opportunity to interview for this role today.",
+          ko: "오늘 면접 기회를 주셔서 정말 감사합니다.",
+          en: "Thank you for having me for this interview today.",
           steps: [
-            { ko: "기회를 주셔서 감사합니다.", en: "Thank you for giving me the opportunity." },
-            { ko: "+ 면접을 볼", en: "Thank you for giving me the opportunity to interview." },
-            { ko: "+ 오늘 이 포지션으로", en: "Thank you for giving me the opportunity to interview for this role today." }
+            { ko: "초대해 주셔서 감사합니다", add: "Thank you for having me" },
+            { ko: "+ 이 면접 자리에", add: "for this interview" },
+            { ko: "+ 오늘", add: "today." }
           ],
-          point: "Thank you for + -ing = 면접 첫인사에서 전문성을 보여주는 정석 오프닝"
+          point: "Thank you for having me = 원어민 면접 첫인사 1위 표현"
         },
         {
           no: 2,
-          ko: "제 가장 큰 강점은 복잡한 문제를 단순한 해결책으로 바꾸는 것입니다.",
-          en: "My biggest strength is turning complex problems into simple solutions.",
+          ko: "저는 복잡한 문제를 단순한 해결책으로 바꿉니다.",
+          en: "I turn complex problems into simple solutions.",
           steps: [
-            { ko: "제 가장 큰 강점은 바꾸는 것입니다.", en: "My biggest strength is turning." },
-            { ko: "+ 복잡한 문제들을", en: "My biggest strength is turning complex problems." },
-            { ko: "+ 단순한 해결책으로", en: "My biggest strength is turning complex problems into simple solutions." }
+            { ko: "저는 바꿔요 (핵심 동사)", add: "I turn" },
+            { ko: "+ 복잡한 문제들을", add: "complex problems" },
+            { ko: "+ 단순한 해결책으로", add: "into simple solutions." }
           ],
-          point: "turn A into B = 강점 질문에서 추상적인 형용사보다 훨씬 설득력 있는 동사 표현"
+          point: "turn A into B = 강점 질문에서 임팩트 있는 핵심 동사"
         },
         {
           no: 3,
-          ko: "지난 직장에서 반복 업무를 자동화해 매주 5시간을 절약했습니다.",
-          en: "At my previous job, I automated repetitive tasks and saved five hours every week.",
+          ko: "저는 반복 업무를 자동화해 매주 5시간을 아꼈습니다.",
+          en: "I automated repetitive tasks and saved five hours weekly.",
           steps: [
-            { ko: "지난 직장에서 저는 자동화했어요.", en: "At my previous job, I automated." },
-            { ko: "+ 반복적인 업무들을", en: "At my previous job, I automated repetitive tasks." },
-            { ko: "+ 그리고 매주 5시간을 절약했어요.", en: "At my previous job, I automated repetitive tasks and saved five hours every week." }
+            { ko: "저는 자동화했어요", add: "I automated" },
+            { ko: "+ 반복적인 업무들을", add: "repetitive tasks" },
+            { ko: "+ 그리고 매주 5시간 아꼈어요", add: "and saved five hours weekly." }
           ],
-          point: "구체적 숫자(five hours every week) = 외국계 면접관이 가장 선호하는 정량 성과 표현"
+          point: "automate + save + 숫자 = 면접관이 좋아하는 정량 성과 동사 조합"
         },
         {
           no: 4,
-          ko: "저는 빠르게 배우고 낯선 환경에서도 주도적으로 일하는 편입니다.",
-          en: "I learn quickly and take initiative even in unfamiliar environments.",
+          ko: "저는 빠르게 배우고 낯선 환경에서도 주도적으로 일합니다.",
+          en: "I learn quickly and take initiative in new environments.",
           steps: [
-            { ko: "저는 빠르게 배웁니다.", en: "I learn quickly." },
-            { ko: "+ 그리고 주도적으로 일합니다.", en: "I learn quickly and take initiative." },
-            { ko: "+ 낯선 환경에서도", en: "I learn quickly and take initiative even in unfamiliar environments." }
+            { ko: "저는 빠르게 배워요", add: "I learn quickly" },
+            { ko: "+ 그리고 주도적으로 나서요", add: "and take initiative" },
+            { ko: "+ 새로운 환경에서", add: "in new environments." }
           ],
-          point: "take initiative = '주도적으로 나서다', 외국계 면접 핵심 키워드"
+          point: "take initiative = '주도적으로 일하다', 외국계 면접 필수 동사구"
         },
         {
           no: 5,
-          ko: "제 실무 경험을 귀사 팀의 성장에 바로 기여하고 싶습니다.",
-          en: "I want to bring my hands-on experience to help your team grow.",
+          ko: "저는 제 실무 경험으로 귀사 팀 성장에 기여하고 싶습니다.",
+          en: "I want to contribute my skills to your team's growth.",
           steps: [
-            { ko: "저는 제 실무 경험을 가져오고 싶어요.", en: "I want to bring my hands-on experience." },
-            { ko: "+ 귀사 팀을 돕기 위해", en: "I want to bring my hands-on experience to help your team." },
-            { ko: "+ 성장하도록", en: "I want to bring my hands-on experience to help your team grow." }
+            { ko: "저는 기여하고 싶어요", add: "I want to contribute" },
+            { ko: "+ 제 역량을", add: "my skills" },
+            { ko: "+ 귀사 팀 성장에", add: "to your team's growth." }
           ],
-          point: "hands-on experience = 이론이 아닌 '직접 해본 실무 경험'"
+          point: "contribute A to B = 자기소개 마무리 정석 동사"
         }
       ]
     },
@@ -145,56 +148,58 @@ window.SPEAKING_LADDER_DATA = {
       sentences: [
         {
           no: 1,
-          ko: "저는 지하철역에서 걸어서 5분 거리에 있는 아늑한 아파트에 살아요.",
-          en: "I live in a cozy apartment just five minutes away from the subway station.",
+          ko: "저는 지하철역에서 5분 거리 아파트에 살아요.",
+          en: "I live in an apartment five minutes from the subway.",
           steps: [
-            { ko: "저는 아늑한 아파트에 살아요.", en: "I live in a cozy apartment." },
-            { ko: "+ 겨우 5분 거리에 있는", en: "I live in a cozy apartment just five minutes away." },
-            { ko: "+ 지하철역에서", en: "I live in a cozy apartment just five minutes away from the subway station." }
+            { ko: "저는 아파트에 살아요", add: "I live in an apartment" },
+            { ko: "+ 5분 거리에 있는", add: "five minutes" },
+            { ko: "+ 지하철역에서", add: "from the subway." }
           ],
-          point: "숫자 + minutes away from ~ = 집·장소 묘사에서 거리감을 자연스럽게 표현"
+          point: "live in ~ + 거리 + from ~ = 집 묘사 기본 어순"
         },
         {
           no: 2,
-          ko: "우리 집에서 제가 제일 좋아하는 공간은 햇빛이 잘 드는 거실이에요.",
-          en: "My favorite spot in my house is the living room because it gets plenty of sunlight.",
+          ko: "우리 집 거실은 하루 종일 햇빛이 잘 들어요.",
+          en: "My living room gets plenty of sunlight all day.",
           steps: [
-            { ko: "우리 집에서 제일 좋아하는 공간은 거실이에요.", en: "My favorite spot in my house is the living room." },
-            { ko: "+ 왜냐하면 햇빛이 많이 들어오거든요.", en: "My favorite spot in my house is the living room because it gets plenty of sunlight." }
+            { ko: "우리 거실은 받아요 (동사)", add: "My living room gets" },
+            { ko: "+ 풍부한 햇빛을", add: "plenty of sunlight" },
+            { ko: "+ 하루 종일", add: "all day." }
           ],
-          point: "get plenty of sunlight = 채광이 좋다 (원어민이 집 묘사할 때 자주 쓰는 표현)"
+          point: "get plenty of sunlight = 채광이 좋다 (무생물 주어 + get)"
         },
         {
           no: 3,
-          ko: "주말마다 동네 조용한 카페에 가서 노트북으로 공부를 해요.",
-          en: "Every weekend, I go to a quiet local cafe to study on my laptop.",
+          ko: "저는 주말마다 동네 카페에 가서 공부를 해요.",
+          en: "I visit a local cafe to study every weekend.",
           steps: [
-            { ko: "주말마다 저는 조용한 동네 카페에 가요.", en: "Every weekend, I go to a quiet local cafe." },
-            { ko: "+ 공부하러", en: "Every weekend, I go to a quiet local cafe to study." },
-            { ko: "+ 제 노트북으로", en: "Every weekend, I go to a quiet local cafe to study on my laptop." }
+            { ko: "저는 동네 카페에 가요", add: "I visit a local cafe" },
+            { ko: "+ 공부하러", add: "to study" },
+            { ko: "+ 매주 주말마다", add: "every weekend." }
           ],
-          point: "on my laptop = 노트북으로 (with보다 on을 쓰는 것이 자연스러움)"
+          point: "visit + 장소 + to 동사원형 + 빈도 = 간결한 오픽 루틴 어순"
         },
         {
           no: 4,
-          ko: "그 카페는 커피 맛도 훌륭하지만 편안한 분위기 때문에 계속 찾게 돼요.",
-          en: "Not only is the coffee great, but the cozy atmosphere keeps me coming back.",
+          ko: "편안한 분위기 덕분에 그 카페에 계속 가게 돼요.",
+          en: "The cozy vibe keeps me coming back to that cafe.",
           steps: [
-            { ko: "커피가 훌륭할 뿐만 아니라", en: "Not only is the coffee great," },
-            { ko: "+ 편안한 분위기가", en: "Not only is the coffee great, but the cozy atmosphere" },
-            { ko: "+ 저를 계속 다시 오게 만들어요.", en: "Not only is the coffee great, but the cozy atmosphere keeps me coming back." }
+            { ko: "편안한 분위기가 만들어요", add: "The cozy vibe keeps me" },
+            { ko: "+ 계속 다시 오도록", add: "coming back" },
+            { ko: "+ 그 카페에", add: "to that cafe." }
           ],
-          point: "Not only + 도치, but ~ / keep me coming back = 오픽 AL 고득점 도치+관용 표현"
+          point: "keep me coming back = 오픽 AL 고득점 관용 동사구"
         },
         {
           no: 5,
-          ko: "편의점과 공원이 가까워서 우리 동네는 살기 정말 편리해요.",
-          en: "My neighborhood is super convenient to live in since parks and stores are nearby.",
+          ko: "우리 동네는 공원과 가게가 가까워 살기 편해요.",
+          en: "My neighborhood feels convenient with parks and stores nearby.",
           steps: [
-            { ko: "우리 동네는 살기 정말 편리해요.", en: "My neighborhood is super convenient to live in." },
-            { ko: "+ 공원과 가게들이 가까이 있어서", en: "My neighborhood is super convenient to live in since parks and stores are nearby." }
+            { ko: "우리 동네는 편하게 느껴져요", add: "My neighborhood feels convenient" },
+            { ko: "+ 공원과 가게들이 있어서", add: "with parks and stores" },
+            { ko: "+ 바로 근처에", add: "nearby." }
           ],
-          point: "convenient to live in (전치사 in 필수!) + since(~때문에)"
+          point: "with + 명사 + nearby = 부대상황으로 문장을 간결하게 확장"
         }
       ]
     },
@@ -208,56 +213,58 @@ window.SPEAKING_LADDER_DATA = {
       sentences: [
         {
           no: 1,
-          ko: "스트레스를 풀려고 일주일에 세 번 정도 헬스장에 갑니다.",
-          en: "I hit the gym about three times a week to relieve stress.",
+          ko: "저는 스트레스를 풀려고 주 3회 헬스장에 가요.",
+          en: "I hit the gym three times a week to unwind.",
           steps: [
-            { ko: "저는 헬스장에 가요.", en: "I hit the gym." },
-            { ko: "+ 일주일에 세 번 정도", en: "I hit the gym about three times a week." },
-            { ko: "+ 스트레스를 풀기 위해", en: "I hit the gym about three times a week to relieve stress." }
+            { ko: "저는 헬스장에 가요", add: "I hit the gym" },
+            { ko: "+ 일주일에 세 번", add: "three times a week" },
+            { ko: "+ 긴장·스트레스를 풀려고", add: "to unwind." }
           ],
-          point: "hit the gym = go to the gym보다 훨씬 원어민스러운 구어체"
+          point: "hit the gym + unwind(긴장을 풀다) = 원어민 일상 구어체"
         },
         {
           no: 2,
-          ko: "처음에는 힘들었지만 지금은 운동이 제 일상에서 빠질 수 없는 부분이 됐어요.",
-          en: "It was tough at first, but now working out has become a huge part of my routine.",
+          ko: "운동은 이제 제 일상에서 큰 부분이 되었어요.",
+          en: "Working out has become a big part of my routine.",
           steps: [
-            { ko: "처음에는 힘들었지만", en: "It was tough at first," },
-            { ko: "+ 지금은 운동하는 것이 됐어요.", en: "It was tough at first, but now working out has become" },
-            { ko: "+ 제 일상의 큰 부분이", en: "It was tough at first, but now working out has become a huge part of my routine." }
+            { ko: "운동하는 것이 되었어요", add: "Working out has become" },
+            { ko: "+ 큰 부분이", add: "a big part" },
+            { ko: "+ 제 일상의", add: "of my routine." }
           ],
-          point: "과거(was) → 현재완료(has become) 시제 전환 = 오픽 과거·현재 비교 단골 구조"
+          point: "동명사 주어(Working out) + has become = 습관 변화 표현"
         },
         {
           no: 3,
-          ko: "운동을 마치고 나면 머리가 맑아지고 에너지가 다시 차오르는 기분이에요.",
-          en: "After a good workout, my mind feels clear and I feel completely recharged.",
+          ko: "운동하고 나면 완전히 재충전된 기분이 들어요.",
+          en: "I feel completely recharged right after a good workout.",
           steps: [
-            { ko: "운동 후에 제 머리가 맑아져요.", en: "After a good workout, my mind feels clear." },
-            { ko: "+ 그리고 완전히 재충전된 기분이에요.", en: "After a good workout, my mind feels clear and I feel completely recharged." }
+            { ko: "저는 완전히 재충전돼요", add: "I feel completely recharged" },
+            { ko: "+ 바로 직후에", add: "right after" },
+            { ko: "+ 개운한 운동", add: "a good workout." }
           ],
-          point: "feel completely recharged = 기분·감정 묘사(오픽 AL 채점 핵심 항목)"
+          point: "feel completely recharged = 감정 묘사 핵심 표현"
         },
         {
           no: 4,
-          ko: "날씨가 좋은 주말에는 이어폰을 끼고 한강을 따라 조깅하곤 해요.",
-          en: "On nice weekends, I like to put in my earbuds and jog along the Han River.",
+          ko: "저는 주말에 이어폰을 끼고 한강을 따라 뛰어요.",
+          en: "I jog along the Han River with my earbuds in.",
           steps: [
-            { ko: "날씨 좋은 주말에는 이어폰을 끼고", en: "On nice weekends, I like to put in my earbuds" },
-            { ko: "+ 한강을 따라 조깅하곤 해요.", en: "On nice weekends, I like to put in my earbuds and jog along the Han River." }
+            { ko: "저는 따라 뛰어요", add: "I jog along" },
+            { ko: "+ 한강을", add: "the Han River" },
+            { ko: "+ 이어폰을 낀 채로", add: "with my earbuds in." }
           ],
-          point: "jog along ~ = ~을 따라 뛰다 (시각적으로 생생한 묘사)"
+          point: "jog along ~ + with my earbuds in = 생생한 묘사"
         },
         {
           no: 5,
-          ko: "집에서 쉬고 싶을 때는 소파에 누워 넷플릭스 다큐멘터리를 정주행해요.",
-          en: "When I feel like staying home, I lie on the couch and binge-watch documentaries.",
+          ko: "저는 쉬고 싶을 때 소파에서 다큐를 정주행해요.",
+          en: "I binge-watch documentaries on the couch to relax.",
           steps: [
-            { ko: "집에 있고 싶을 때는", en: "When I feel like staying home," },
-            { ko: "+ 소파에 누워서", en: "When I feel like staying home, I lie on the couch" },
-            { ko: "+ 다큐멘터리를 정주행해요.", en: "When I feel like staying home, I lie on the couch and binge-watch documentaries." }
+            { ko: "저는 정주행해요", add: "I binge-watch" },
+            { ko: "+ 다큐멘터리를 소파에서", add: "documentaries on the couch" },
+            { ko: "+ 편히 쉬려고", add: "to relax." }
           ],
-          point: "feel like -ing (~하고 싶다) + binge-watch (정주행하다)"
+          point: "binge-watch = 넷플릭스·유튜브 정주행 필수 동사"
         }
       ]
     },
@@ -271,56 +278,58 @@ window.SPEAKING_LADDER_DATA = {
       sentences: [
         {
           no: 1,
-          ko: "작년 가을에 친구들과 3박 4일로 제주도에 다녀왔어요.",
-          en: "Last fall, I went to Jeju Island with my friends for four days.",
+          ko: "저는 작년 가을에 친구들과 제주도에 다녀왔어요.",
+          en: "I went to Jeju Island with friends last fall.",
           steps: [
-            { ko: "작년 가을에 저는 제주도에 갔어요.", en: "Last fall, I went to Jeju Island." },
-            { ko: "+ 제 친구들과 함께", en: "Last fall, I went to Jeju Island with my friends." },
-            { ko: "+ 4일 동안", en: "Last fall, I went to Jeju Island with my friends for four days." }
+            { ko: "저는 제주도에 갔어요", add: "I went to Jeju Island" },
+            { ko: "+ 친구들과 함께", add: "with friends" },
+            { ko: "+ 작년 가을에", add: "last fall." }
           ],
-          point: "시간(Last fall) + 동사(went) + 동반자 + 기간 = 스토리텔링 도입 정석 어순"
+          point: "went to + 장소 + 동반자 + 시간 = 영어 기본 어순 체화"
         },
         {
           no: 2,
-          ko: "차를 렌트해서 해안도로를 따라 드라이브한 게 가장 기억에 남아요.",
-          en: "What I remember most is renting a car and driving along the coastal road.",
+          ko: "우리는 차를 렌트해서 해안도로를 달렸어요.",
+          en: "We rented a car and drove along the coast.",
           steps: [
-            { ko: "가장 기억에 남는 것은", en: "What I remember most is" },
-            { ko: "+ 차를 렌트해서", en: "What I remember most is renting a car" },
-            { ko: "+ 해안도로를 따라 드라이브한 거예요.", en: "What I remember most is renting a car and driving along the coastal road." }
+            { ko: "우리는 차를 렌트했어요", add: "We rented a car" },
+            { ko: "+ 그리고 운전했어요", add: "and drove" },
+            { ko: "+ 해안가를 따라", add: "along the coast." }
           ],
-          point: "What I remember most is -ing = 기억에 남는 경험 질문 만능 시작 구문"
+          point: "rented ~ and drove ~ = 과거 동사 2개를 and로 자연스럽게 연결"
         },
         {
           no: 3,
-          ko: "현지 해산물 식당에 우연히 들어갔는데 기대 이상으로 맛있었어요.",
-          en: "We randomly walked into a local seafood restaurant and it was way better than expected.",
+          ko: "우리는 우연히 들어간 해산물 식당에 반했어요.",
+          en: "We randomly tried a seafood place and loved it.",
           steps: [
-            { ko: "우리는 현지 해산물 식당에 우연히 들어갔어요.", en: "We randomly walked into a local seafood restaurant." },
-            { ko: "+ 그런데 기대보다 훨씬 맛있었어요.", en: "We randomly walked into a local seafood restaurant and it was way better than expected." }
+            { ko: "우리는 우연히 가봤어요", add: "We randomly tried" },
+            { ko: "+ 한 해산물 식당에", add: "a seafood place" },
+            { ko: "+ 그리고 정말 마음에 들었어요", add: "and loved it." }
           ],
-          point: "way better than expected = 기대보다 훨씬 좋았다 (비교급 강조 way)"
+          point: "try a place = 식당에 가보다 / 먹어보다 (원어민 단골 동사)"
         },
         {
           no: 4,
-          ko: "바다 위로 지는 노을을 보면서 그동안 쌓였던 피로가 싹 사라졌어요.",
-          en: "Watching the sunset over the ocean made all my fatigue disappear.",
+          ko: "바다 노을을 보자 제 피로가 싹 사라졌어요.",
+          en: "Watching the ocean sunset made all my fatigue vanish.",
           steps: [
-            { ko: "바다 위 노을을 보는 것이", en: "Watching the sunset over the ocean" },
-            { ko: "+ 제 모든 피로를 사라지게 만들었어요.", en: "Watching the sunset over the ocean made all my fatigue disappear." }
+            { ko: "바다 노을을 보는 것이", add: "Watching the ocean sunset" },
+            { ko: "+ 제 피로를 만들었어요", add: "made all my fatigue" },
+            { ko: "+ 싹 사라지게", add: "vanish." }
           ],
-          point: "사역동사 make + 목적어 + 동사원형(disappear) = 감동 표현 고급 패턴"
+          point: "make + 목적어 + vanish(사라지다) = 감동 표현 사역동사"
         },
         {
           no: 5,
-          ko: "기회가 된다면 내년 봄에는 가족들과 꼭 다시 가고 싶어요.",
-          en: "If I get the chance, I would love to go back with my family next spring.",
+          ko: "저는 내년 봄에 가족들과 꼭 다시 가고 싶어요.",
+          en: "I would love to go back with family next spring.",
           steps: [
-            { ko: "기회가 된다면", en: "If I get the chance," },
-            { ko: "+ 저는 꼭 다시 가고 싶어요.", en: "If I get the chance, I would love to go back." },
-            { ko: "+ 내년 봄에 가족들과 함께", en: "If I get the chance, I would love to go back with my family next spring." }
+            { ko: "저는 꼭 다시 가고 싶어요", add: "I would love to go back" },
+            { ko: "+ 가족들과 함께", add: "with family" },
+            { ko: "+ 내년 봄에", add: "next spring." }
           ],
-          point: "If I get the chance, I would love to ~ = 여행·경험 마무리 만능 문장"
+          point: "would love to go back = 여행 마무리 만능 동사구"
         }
       ]
     },
@@ -334,54 +343,58 @@ window.SPEAKING_LADDER_DATA = {
       sentences: [
         {
           no: 1,
-          ko: "공항에 도착하자마자 여권을 집에 두고 왔다는 걸 깨달았어요.",
-          en: "As soon as I arrived at the airport, I realized I had left my passport at home.",
+          ko: "저는 공항에서 여권을 집에 둔 걸 깨달았어요.",
+          en: "I realized I had left my passport at home.",
           steps: [
-            { ko: "공항에 도착하자마자", en: "As soon as I arrived at the airport," },
-            { ko: "+ 저는 깨달았어요.", en: "As soon as I arrived at the airport, I realized" },
-            { ko: "+ 여권을 집에 두고 왔다는 걸.", en: "As soon as I arrived at the airport, I realized I had left my passport at home." }
+            { ko: "저는 깨달았어요", add: "I realized" },
+            { ko: "+ 제 여권을 두고 왔다는 걸", add: "I had left my passport" },
+            { ko: "+ 집에", add: "at home." }
           ],
-          point: "과거(realized) + 대과거(had left) = 돌발 사건 서술에서 AL을 가르는 정확한 시제"
+          point: "realized + had left = 과거보다 앞선 실수를 표현하는 AL 대과거"
         },
         {
           no: 2,
-          ko: "그 순간 머리가 하얘졌지만 일단 침착하게 해결책을 찾으려 했어요.",
-          en: "My mind went blank for a second, but I tried to stay calm and find a solution.",
+          ko: "잠시 머리가 하얘졌지만 침착하게 해결책을 찾았어요.",
+          en: "My mind went blank, so I tried to stay calm.",
           steps: [
-            { ko: "잠시 머리가 하얘졌지만", en: "My mind went blank for a second," },
-            { ko: "+ 침착하게 해결책을 찾으려 했어요.", en: "My mind went blank for a second, but I tried to stay calm and find a solution." }
+            { ko: "제 머리가 하얘졌어요", add: "My mind went blank," },
+            { ko: "+ 그래서 노력했어요", add: "so I tried" },
+            { ko: "+ 침착함을 유지하려고", add: "to stay calm." }
           ],
-          point: "My mind went blank = 당황했던 감정 표현 만능 구문 (돌발 문제 100% 재활용)"
+          point: "My mind went blank = 돌발 위기 감정 표현 1순위"
         },
         {
           no: 3,
-          ko: "다행히 친절한 직원분이 다음 비행기로 무료 변경을 도와주셨어요.",
-          en: "Thankfully, a kind staff member helped me switch to the next flight for free.",
+          ko: "다행히 직원분이 다음 비행기로 무료 변경해 주셨어요.",
+          en: "A kind staff member switched my flight for free.",
           steps: [
-            { ko: "다행히 친절한 직원분이 도와주셨어요.", en: "Thankfully, a kind staff member helped me." },
-            { ko: "+ 다음 비행기로 바꾸도록 무료로", en: "Thankfully, a kind staff member helped me switch to the next flight for free." }
+            { ko: "친절한 직원이 바꿔줬어요", add: "A kind staff member switched" },
+            { ko: "+ 제 비행편을", add: "my flight" },
+            { ko: "+ 무료로", add: "for free." }
           ],
-          point: "Thankfully, ~ = 위기에서 반전·해결로 넘어가는 자연스러운 연결 부사"
+          point: "switch my flight for free = 간결하고 정확한 문제 해결 동사"
         },
         {
           no: 4,
-          ko: "그 일 이후로 저는 중요한 일정 전날에는 항상 체크리스트를 확인해요.",
-          en: "Ever since that day, I always double-check my checklist the night before.",
+          ko: "저는 이제 중요한 날 전날 밤 항상 체크리스트를 확인해요.",
+          en: "I always double-check my list the night before.",
           steps: [
-            { ko: "그날 이후로 저는 항상 재확인해요.", en: "Ever since that day, I always double-check" },
-            { ko: "+ 제 체크리스트를 전날 밤에", en: "Ever since that day, I always double-check my checklist the night before." }
+            { ko: "저는 항상 재확인해요", add: "I always double-check" },
+            { ko: "+ 제 체크리스트를", add: "my list" },
+            { ko: "+ 전날 밤에", add: "the night before." }
           ],
-          point: "Ever since that day, ~ = 교훈·습관 변화로 사건을 완벽히 닫아주는 AL 공식"
+          point: "double-check = 실수 이후 습관 변화 마무리 핵심 동사"
         },
         {
           no: 5,
-          ko: "당시에는 정말 아찔했지만 지금은 웃으면서 얘기할 수 있는 추억이에요.",
-          en: "It was terrifying at the time, but now it is a funny story I can laugh about.",
+          ko: "그땐 아찔했지만 이제는 웃으며 얘기하는 추억이에요.",
+          en: "It felt scary then, but I laugh about it now.",
           steps: [
-            { ko: "당시에는 정말 아찔했지만", en: "It was terrifying at the time," },
-            { ko: "+ 지금은 웃으며 얘기할 수 있는 추억이에요.", en: "It was terrifying at the time, but now it is a funny story I can laugh about." }
+            { ko: "그땐 무섭게 느껴졌어요", add: "It felt scary then," },
+            { ko: "+ 하지만 저는 웃어요", add: "but I laugh" },
+            { ko: "+ 이제는 그 일을 두고", add: "about it now." }
           ],
-          point: "at the time vs now = 해프닝·돌발 답변의 교과서적인 마무리"
+          point: "then vs now 대비 = 해프닝 스토리의 깔끔한 마무리"
         }
       ]
     },
@@ -395,54 +408,58 @@ window.SPEAKING_LADDER_DATA = {
       sentences: [
         {
           no: 1,
-          ko: "안녕하세요, 이번 주 토요일 저녁 7시에 두 명 예약 가능한지 여쭤보려고 전화했어요.",
-          en: "Hi, I am calling to ask if I can book a table for two this Saturday at seven.",
+          ko: "토요일 저녁 7시에 두 명 예약하려고 전화했어요.",
+          en: "I am calling to book a table for two Saturday.",
           steps: [
-            { ko: "안녕하세요, 여쭤보려고 전화했어요.", en: "Hi, I am calling to ask" },
-            { ko: "+ 두 명 예약 가능한지", en: "Hi, I am calling to ask if I can book a table for two" },
-            { ko: "+ 이번 주 토요일 7시에", en: "Hi, I am calling to ask if I can book a table for two this Saturday at seven." }
+            { ko: "예약하려고 전화했어요", add: "I am calling to book" },
+            { ko: "+ 두 명 자리를", add: "a table for two" },
+            { ko: "+ 토요일에", add: "Saturday." }
           ],
-          point: "I am calling to ask if ~ = 오픽 11번 전화 롤플레이 100% 만능 오프닝"
+          point: "I am calling to book ~ = 11번 전화 롤플레이 100% 만능 오프닝"
         },
         {
           no: 2,
-          ko: "혹시 주차 공간이 따로 마련되어 있는지 알려주실 수 있나요?",
-          en: "Could you let me know if there is parking available at the building?",
+          ko: "건물에 주차 공간이 있는지 알려주실 수 있나요?",
+          en: "Could you tell me if parking is available there?",
           steps: [
-            { ko: "알려주실 수 있나요?", en: "Could you let me know" },
-            { ko: "+ 건물에 주차가 가능한지", en: "Could you let me know if there is parking available at the building?" }
+            { ko: "저에게 말씀해 주실 수 있나요", add: "Could you tell me" },
+            { ko: "+ 주차가 가능한지", add: "if parking is available" },
+            { ko: "+ 거기에?", add: "there?" }
           ],
-          point: "Could you let me know if ~? = 공손한 간접의문문 (질문 3~4개 던질 때 필수)"
+          point: "Could you tell me if ~? = 공손한 질문 패턴"
         },
         {
           no: 3,
-          ko: "죄송하지만 어제 주문한 제품에 하자가 있어서 교환을 요청하고 싶습니다.",
-          en: "I am sorry, but the item I ordered yesterday is defective and I would like an exchange.",
+          ko: "어제 받은 제품에 하자가 있어서 교환하고 싶어요.",
+          en: "I received a defective item and want an exchange.",
           steps: [
-            { ko: "죄송하지만 어제 주문한 제품에 하자가 있어요.", en: "I am sorry, but the item I ordered yesterday is defective" },
-            { ko: "+ 그래서 교환을 요청하고 싶습니다.", en: "I am sorry, but the item I ordered yesterday is defective and I would like an exchange." }
+            { ko: "저는 하자 있는 물건을 받았어요", add: "I received a defective item" },
+            { ko: "+ 그리고 원해요", add: "and want" },
+            { ko: "+ 교환을", add: "an exchange." }
           ],
-          point: "defective (하자가 있는) + I would like an exchange = 12번 문제 해결 롤플레이 핵심"
+          point: "received a defective item = 12번 문제 해결 롤플레이 핵심"
         },
         {
           no: 4,
-          ko: "만약 재고가 없다면 전액 환불을 받을 수 있을까요?",
-          en: "If it is out of stock, would it be possible to get a full refund?",
+          ko: "재고가 없다면 전액 환불을 받을 수 있을까요?",
+          en: "Could I get a full refund if it's sold out?",
           steps: [
-            { ko: "만약 재고가 없다면", en: "If it is out of stock," },
-            { ko: "+ 전액 환불을 받을 수 있을까요?", en: "If it is out of stock, would it be possible to get a full refund?" }
+            { ko: "전액 환불 받을 수 있을까요", add: "Could I get a full refund" },
+            { ko: "+ 만약 그것이", add: "if it's" },
+            { ko: "+ 품절이라면?", add: "sold out?" }
           ],
-          point: "would it be possible to ~? = 대안 제시(환불/변경) 시 가장 정중한 질문 패턴"
+          point: "get a full refund = 대안 제시 필수 동사구"
         },
         {
           no: 5,
-          ko: "갑작스러운 변경이라 죄송한데, 혹시 다음 주 화요일로 일정을 옮길 수 있을까요?",
-          en: "Sorry for the sudden change, but could we reschedule our meeting to next Tuesday?",
+          ko: "우리 미팅을 다음 주 화요일로 옮길 수 있을까요?",
+          en: "Could we reschedule our meeting to next Tuesday?",
           steps: [
-            { ko: "갑작스러운 변경이라 죄송한데", en: "Sorry for the sudden change," },
-            { ko: "+ 다음 주 화요일로 미팅을 옮길 수 있을까요?", en: "Sorry for the sudden change, but could we reschedule our meeting to next Tuesday?" }
+            { ko: "일정을 다시 잡을 수 있을까요", add: "Could we reschedule" },
+            { ko: "+ 우리 미팅을", add: "our meeting" },
+            { ko: "+ 다음 주 화요일로?", add: "to next Tuesday?" }
           ],
-          point: "reschedule A to B = 친구·회사 약속 변경 롤플레이 필수 동사"
+          point: "reschedule A to B = 약속 변경 롤플레이 1순위 동사"
         }
       ]
     },
@@ -456,54 +473,58 @@ window.SPEAKING_LADDER_DATA = {
       sentences: [
         {
           no: 1,
-          ko: "우리 팀은 출시 직전에 페이지 로딩 속도가 느려지는 심각한 문제에 직면했습니다.",
-          en: "Our team faced a critical issue with slow page load times right before launch.",
+          ko: "우리 팀은 출시 직전 느린 로딩 문제에 직면했습니다.",
+          en: "Our team faced slow load times right before launch.",
           steps: [
-            { ko: "우리 팀은 심각한 문제에 직면했어요.", en: "Our team faced a critical issue" },
-            { ko: "+ 느린 페이지 로딩 속도와 관련된", en: "Our team faced a critical issue with slow page load times" },
-            { ko: "+ 출시 직전에", en: "Our team faced a critical issue with slow page load times right before launch." }
+            { ko: "우리 팀은 직면했어요", add: "Our team faced" },
+            { ko: "+ 느린 로딩 시간에", add: "slow load times" },
+            { ko: "+ 출시 바로 직전에", add: "right before launch." }
           ],
-          point: "STAR 기법의 S(Situation) — 위기 상황과 시점(right before launch)을 한 문장으로 압축"
+          point: "face + 문제 = STAR 기법 Situation 시작 핵심 동사"
         },
         {
           no: 2,
-          ko: "저는 근본 원인을 분석해 불필요한 API 호출을 절반으로 줄이는 역할을 맡았습니다.",
-          en: "I took charge of analyzing the root cause and cutting unnecessary API calls in half.",
+          ko: "저는 원인을 찾아 불필요한 API 호출을 절반으로 줄였습니다.",
+          en: "I found the cause and cut API calls in half.",
           steps: [
-            { ko: "저는 근본 원인 분석을 맡았어요.", en: "I took charge of analyzing the root cause" },
-            { ko: "+ 그리고 불필요한 API 호출을 절반으로 줄였어요.", en: "I took charge of analyzing the root cause and cutting unnecessary API calls in half." }
+            { ko: "저는 원인을 찾았어요", add: "I found the cause" },
+            { ko: "+ 그리고 API 호출을 줄였어요", add: "and cut API calls" },
+            { ko: "+ 절반으로", add: "in half." }
           ],
-          point: "take charge of -ing (책임지고 맡다) + cut A in half (절반으로 줄이다)"
+          point: "cut A in half = Action을 강렬하게 보여주는 원어민 동사구"
         },
         {
           no: 3,
-          ko: "그 결과 로딩 속도가 40% 빨라졌고 고객 이탈률도 크게 줄었습니다.",
-          en: "As a result, load times improved by forty percent and bounce rates dropped significantly.",
+          ko: "그 결과 로딩 속도가 40% 빨라지고 이탈률이 줄었습니다.",
+          en: "Load times improved by forty percent and bounce rates dropped.",
           steps: [
-            { ko: "그 결과 로딩 속도가 40% 개선됐어요.", en: "As a result, load times improved by forty percent" },
-            { ko: "+ 그리고 이탈률도 크게 줄었어요.", en: "As a result, load times improved by forty percent and bounce rates dropped significantly." }
+            { ko: "로딩 속도가 개선됐어요", add: "Load times improved" },
+            { ko: "+ 40%만큼", add: "by forty percent" },
+            { ko: "+ 그리고 이탈률이 떨어졌어요", add: "and bounce rates dropped." }
           ],
-          point: "STAR 기법의 R(Result) — As a result + 수치(%) + 비즈니스 임팩트"
+          point: "improved by 숫자 + dropped = STAR Result 정량 성과 공식"
         },
         {
           no: 4,
-          ko: "일정이 촉박했지만 우선순위를 명확히 정해 기한 내에 프로젝트를 마쳤습니다.",
-          en: "Despite the tight deadline, I set clear priorities and delivered the project on time.",
+          ko: "저는 우선순위를 정해 촉박한 마감 내에 끝냈습니다.",
+          en: "I set clear priorities and met the tight deadline.",
           steps: [
-            { ko: "촉박한 마감에도 불구하고", en: "Despite the tight deadline," },
-            { ko: "+ 명확한 우선순위를 정해서 기한 내에 끝냈어요.", en: "Despite the tight deadline, I set clear priorities and delivered the project on time." }
+            { ko: "저는 명확한 우선순위를 세웠어요", add: "I set clear priorities" },
+            { ko: "+ 그리고 맞췄어요", add: "and met" },
+            { ko: "+ 촉박한 마감을", add: "the tight deadline." }
           ],
-          point: "Despite + 명사구 / deliver on time = 실무 실행력을 증명하는 핵심 표현"
+          point: "meet a deadline = 마감을 지키다 (필수 비즈니스 연어)"
         },
         {
           no: 5,
-          ko: "이 경험을 통해 데이터에 근거한 빠른 실험이 얼마나 중요한지 배웠습니다.",
-          en: "Through this experience, I learned how crucial fast data-driven testing is.",
+          ko: "저는 그 일을 통해 빠른 데이터 검증의 가치를 배웠습니다.",
+          en: "I learned the value of fast testing through that project.",
           steps: [
-            { ko: "이 경험을 통해 저는 배웠습니다.", en: "Through this experience, I learned" },
-            { ko: "+ 데이터 기반의 빠른 실험이 얼마나 중요한지.", en: "Through this experience, I learned how crucial fast data-driven testing is." }
+            { ko: "저는 가치를 배웠어요", add: "I learned the value" },
+            { ko: "+ 빠른 실험의", add: "of fast testing" },
+            { ko: "+ 그 프로젝트를 통해", add: "through that project." }
           ],
-          point: "STAR 답변 마지막에 '배운 점(Takeaway)'을 1문장 붙이면 시니어급 인상을 줌"
+          point: "learned the value of ~ = STAR 답변 마무리에 인사이트 추가"
         }
       ]
     },
@@ -517,54 +538,57 @@ window.SPEAKING_LADDER_DATA = {
       sentences: [
         {
           no: 1,
-          ko: "귀사가 사용자 중심의 제품으로 시장을 빠르게 혁신하는 점에 끌려 지원했습니다.",
-          en: "I applied because I admire how your company rapidly innovates with user-focused products.",
+          ko: "귀사의 사용자 중심 제품 혁신에 끌려 지원했습니다.",
+          en: "I applied because I admire your user-focused product innovation.",
           steps: [
-            { ko: "저는 존경해서 지원했습니다.", en: "I applied because I admire" },
-            { ko: "+ 귀사가 빠르게 혁신하는 방식을", en: "I applied because I admire how your company rapidly innovates" },
-            { ko: "+ 사용자 중심 제품으로", en: "I applied because I admire how your company rapidly innovates with user-focused products." }
+            { ko: "저는 지원했어요", add: "I applied because" },
+            { ko: "+ 제가 존경해서", add: "I admire" },
+            { ko: "+ 귀사의 사용자 중심 혁신을", add: "your user-focused product innovation." }
           ],
-          point: "admire how ~ = 지원 동기(Why this company?)에서 진정성과 리서치 흔적을 동시에 어필"
+          point: "I applied because I admire ~ = 지원 동기 정석 동사"
         },
         {
           no: 2,
-          ko: "제 약점은 세부 사항에 너무 집중하는 경향이 있다는 점이지만, 지금은 시간 제한을 두고 일합니다.",
-          en: "I sometimes focus too much on small details, so I now set strict time limits for myself.",
+          ko: "세부 사항에 집중하는 편이라 이제 시간 제한을 둡니다.",
+          en: "I overthink details sometimes, so I set strict time limits.",
           steps: [
-            { ko: "저는 가끔 작은 디테일에 너무 집중해요.", en: "I sometimes focus too much on small details," },
-            { ko: "+ 그래서 지금은 엄격한 시간 제한을 두고 일해요.", en: "I sometimes focus too much on small details, so I now set strict time limits for myself." }
+            { ko: "저는 가끔 디테일을 과하게 고민해요", add: "I overthink details sometimes," },
+            { ko: "+ 그래서 저는 정해요", add: "so I set" },
+            { ko: "+ 엄격한 시간 제한을", add: "strict time limits." }
           ],
-          point: "약점 인정 + 구체적 개선 행동(so I now ~) = 약점 질문의 정석 공식"
+          point: "overthink(약점 인정) + so I set(해결 행동) = 약점 질문 모범 답안"
         },
         {
           no: 3,
-          ko: "동료와 의견이 달랐을 때 먼저 상대방의 관점을 끝까지 경청했습니다.",
-          en: "When I disagreed with a teammate, I first listened closely to their perspective.",
+          ko: "동료와 의견이 다를 때 먼저 끝까지 경청했습니다.",
+          en: "I listened closely to my teammate's view before responding.",
           steps: [
-            { ko: "동료와 의견이 달랐을 때", en: "When I disagreed with a teammate," },
-            { ko: "+ 먼저 상대방의 관점을 주의 깊게 들었어요.", en: "When I disagreed with a teammate, I first listened closely to their perspective." }
+            { ko: "저는 주의 깊게 들었어요", add: "I listened closely" },
+            { ko: "+ 동료의 관점을", add: "to my teammate's view" },
+            { ko: "+ 대답하기 전에", add: "before responding." }
           ],
-          point: "갈등 해결 질문에서 절대 상대를 비난하지 않고 '경청(listened closely)'으로 시작"
+          point: "listen closely to ~ = 갈등 해결 질문 1순위 동사"
         },
         {
           no: 4,
-          ko: "감정 대신 객관적인 고객 데이터를 함께 보며 최선의 합의점을 찾았습니다.",
-          en: "Instead of arguing, we reviewed objective user data together and reached a solid agreement.",
+          ko: "우리는 객관적 데이터를 함께 보고 합의점을 찾았습니다.",
+          en: "We reviewed objective data together and reached an agreement.",
           steps: [
-            { ko: "다투는 대신 객관적인 데이터를 함께 봤어요.", en: "Instead of arguing, we reviewed objective user data together" },
-            { ko: "+ 그리고 탄탄한 합의점에 도달했어요.", en: "Instead of arguing, we reviewed objective user data together and reached a solid agreement." }
+            { ko: "우리는 객관적 데이터를 검토했어요", add: "We reviewed objective data" },
+            { ko: "+ 함께", add: "together" },
+            { ko: "+ 그리고 합의에 도달했어요", add: "and reached an agreement." }
           ],
-          point: "reach a solid agreement = 협업·리더십 역량을 증명하는 고급 동사구"
+          point: "reach an agreement = 합의를 이끌어내다"
         },
         {
           no: 5,
-          ko: "이 포지션에서 입사 후 첫 90일 동안 가장 기대하시는 성과는 무엇인가요?",
-          en: "What does success look like in the first ninety days for this role?",
+          ko: "입사 후 첫 90일간 가장 기대하시는 성과는 무엇인가요?",
+          en: "What does success look like in the first ninety days?",
           steps: [
-            { ko: "성공은 어떤 모습일까요?", en: "What does success look like" },
-            { ko: "+ 이 포지션의 첫 90일 동안?", en: "What does success look like in the first ninety days for this role?" }
+            { ko: "성공은 어떤 모습일까요", add: "What does success look like" },
+            { ko: "+ 첫 90일 동안?", add: "in the first ninety days?" }
           ],
-          point: "면접 마지막 '질문 있으신가요?'에서 가장 호감도가 높은 1순위 역질문"
+          point: "면접 마지막 역질문 1순위 — 채용 담당자가 가장 좋아하는 질문"
         }
       ]
     },
@@ -578,53 +602,58 @@ window.SPEAKING_LADDER_DATA = {
       sentences: [
         {
           no: 1,
-          ko: "본론으로 들어가기 전에 오늘 회의의 핵심 안건부터 빠르게 공유드리겠습니다.",
-          en: "Before we dive in, let me quickly walk you through today's main agenda.",
+          ko: "오늘 회의의 핵심 안건부터 빠르게 공유드리겠습니다.",
+          en: "Let me quickly walk you through today's main agenda.",
           steps: [
-            { ko: "들어가기 전에", en: "Before we dive in," },
-            { ko: "+ 오늘 주요 안건을 빠르게 안내해 드릴게요.", en: "Before we dive in, let me quickly walk you through today's main agenda." }
+            { ko: "제가 빠르게 안내해 드릴게요", add: "Let me quickly walk you" },
+            { ko: "+ 전체적으로 훑어보며", add: "through" },
+            { ko: "+ 오늘의 핵심 안건을", add: "today's main agenda." }
           ],
-          point: "Before we dive in / walk you through = 원어민 실무 회의 오프닝 필수 표현"
+          point: "walk someone through ~ = 회의·발표 오프닝 원어민 1위 동사구"
         },
         {
           no: 2,
-          ko: "그 방향에 전적으로 동의하지만, 일정 리스크도 함께 점검해 볼 필요가 있습니다.",
-          en: "I completely agree with that approach, though we should also check the timeline risks.",
+          ko: "그 방향에 동의하지만 일정 리스크도 점검해야 합니다.",
+          en: "I agree with that approach, though we need risk checks.",
           steps: [
-            { ko: "그 접근에 전적으로 동의하지만", en: "I completely agree with that approach," },
-            { ko: "+ 일정 리스크도 함께 점검해야 해요.", en: "I completely agree with that approach, though we should also check the timeline risks." }
+            { ko: "저는 그 방향에 동의해요", add: "I agree with that approach," },
+            { ko: "+ 하지만 우리는 필요해요", add: "though we need" },
+            { ko: "+ 리스크 점검이", add: "risk checks." }
           ],
-          point: "동의(agree) + though ~ = 회의에서 부드럽게 반대·보완 의견을 내는 기술"
+          point: "agree with ~, though ~ = 부드럽게 보완 의견을 제시하는 구조"
         },
         {
           no: 3,
-          ko: "방금 말씀하신 핵심 포인트를 제가 제대로 이해했는지 한 번 더 확인해도 될까요?",
-          en: "Just to make sure we are on the same page, could you clarify that last point?",
+          ko: "방금 말씀하신 마지막 요점을 한 번 더 명확히 해주실래요?",
+          en: "Could you clarify that last point to align everyone?",
           steps: [
-            { ko: "서로 같은 이해를 하고 있는지 확인하려고요.", en: "Just to make sure we are on the same page," },
-            { ko: "+ 방금 마지막 요점을 명확히 해주실 수 있나요?", en: "Just to make sure we are on the same page, could you clarify that last point?" }
+            { ko: "명확히 해주실 수 있나요", add: "Could you clarify" },
+            { ko: "+ 방금 마지막 요점을", add: "that last point" },
+            { ko: "+ 모두 뜻을 맞추기 위해?", add: "to align everyone?" }
           ],
-          point: "on the same page = '서로 같은 내용으로 이해하다' (실무 회의 1위 빈도 표현)"
+          point: "clarify + align = 실무 회의에서 자주 쓰이는 핵심 동사"
         },
         {
           no: 4,
-          ko: "이 부분은 제가 금요일 오후까지 정리해서 슬랙으로 공유드리겠습니다.",
-          en: "I will take care of this part and share an update on Slack by Friday afternoon.",
+          ko: "이 부분은 제가 금요일 오후까지 슬랙으로 공유드리겠습니다.",
+          en: "I will handle this part and update Slack by Friday.",
           steps: [
-            { ko: "이 부분은 제가 맡아서 처리하고", en: "I will take care of this part" },
-            { ko: "+ 금요일 오후까지 슬랙으로 공유드릴게요.", en: "I will take care of this part and share an update on Slack by Friday afternoon." }
+            { ko: "제가 이 부분을 맡을게요", add: "I will handle this part" },
+            { ko: "+ 그리고 슬랙에 공유할게요", add: "and update Slack" },
+            { ko: "+ 금요일까지", add: "by Friday." }
           ],
-          point: "by + 마감시각 = 액션 아이템 담당과 기한을 명확히 못 박는 표현"
+          point: "handle + update + by 기한 = 깔끔한 액션 아이템 선언"
         },
         {
           no: 5,
-          ko: "오늘 귀한 시간 내주셔서 감사하며, 회의록은 곧 이메일로 보내드리겠습니다.",
-          en: "Thanks everyone for your time today, and I will send out the meeting notes shortly.",
+          ko: "오늘 시간 감사드리며 회의록은 곧 이메일로 보내드리겠습니다.",
+          en: "Thanks for your time, and I'll send the notes shortly.",
           steps: [
-            { ko: "오늘 시간 내주셔서 모두 감사합니다.", en: "Thanks everyone for your time today," },
-            { ko: "+ 회의록은 곧 이메일로 보내드릴게요.", en: "Thanks everyone for your time today, and I will send out the meeting notes shortly." }
+            { ko: "시간 내주셔서 감사합니다", add: "Thanks for your time," },
+            { ko: "+ 그리고 제가 보낼게요", add: "and I'll send" },
+            { ko: "+ 회의록을 곧", add: "the notes shortly." }
           ],
-          point: "send out ~ shortly = 회의 마무리 후속 조치 안내의 정석"
+          point: "send ~ shortly = 회의 마무리 후속 조치 정석 표현"
         }
       ]
     }
