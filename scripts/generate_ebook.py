@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 from ebook_expansions import UNIT_EXPANSIONS
+from ebook_expansions_extra import UNIT_EXTRAS
 
 ROOT = Path(__file__).resolve().parent.parent
 EBOOK_DIR = ROOT / "ebook"
@@ -283,7 +284,8 @@ def build_html(spec, units):
         )
         cur_p += 1
 
-        # Page B: IH~AL Long-Form Real Exam Expansion + Substitution Table
+        # Page B: IH~AL Long-Form Real Exam Expansion + Visual Flow + Traps + Follow-ups
+        extra = UNIT_EXTRAS[u["id"]]
         swap_rows = "".join(
             f"""<div class="swap-row">
               <span class="swap-orig">{esc(orig)}</span>
@@ -292,8 +294,22 @@ def build_html(spec, units):
             </div>"""
             for orig, alts in exp["swaps"]
         )
-        long_en_html = esc(exp["long_en"]).replace("\n", "<br/><br/>")
-        long_ko_html = esc(exp["long_ko"]).replace("\n", "<br/><br/>")
+        trap_rows = "".join(
+            f"""<div class="trap-item">
+              <div class="trap-bad">✕ {esc(bad)}</div>
+              <div class="trap-good">✓ {esc(good)}</div>
+            </div>"""
+            for bad, good in extra["traps"]
+        )
+        followup_rows = "".join(
+            f"""<div class="fu-item">
+              <div class="fu-q"><strong>Q{fi}.</strong> {esc(q)}</div>
+              <div class="fu-a"><strong>A.</strong> {esc(a)}</div>
+            </div>"""
+            for fi, (q, a) in enumerate(extra["followups"], start=1)
+        )
+        long_en_html = esc(exp["long_en"]).replace("\n", "<br/>")
+        long_ko_html = esc(exp["long_ko"]).replace("\n", "<br/>")
 
         unit_pages.append(
             f"""<section class="page expand-page">
@@ -312,19 +328,47 @@ def build_html(spec, units):
                 <div class="prompt-ko">{esc(exp['prompt_ko'])}</div>
               </div>
 
+              <div class="flow-bar">
+                <div class="flow-step"><strong>① 오프닝 필러</strong><span>3초 말문 열기</span></div>
+                <div class="flow-arr">▶</div>
+                <div class="flow-step"><strong>② 핵심 동사 뼈대</strong><span>앞 페이지 5문장 연결</span></div>
+                <div class="flow-arr">▶</div>
+                <div class="flow-step"><strong>③ 이유·디테일</strong><span>경험·감정 살 붙이기</span></div>
+                <div class="flow-arr">▶</div>
+                <div class="flow-step"><strong>④ 클로징 마무리</strong><span>Overall / Looking back</span></div>
+              </div>
+
               <div class="long-box">
-                <div class="box-label">IH ~ AL 실전 긴 답변 모범 스크립트 (앞 페이지 핵심 문장 확장)</div>
+                <div class="box-label">IH ~ AL 실전 긴 답변 모범 스크립트</div>
                 <div class="long-en">{long_en_html}</div>
                 <div class="long-ko">{long_ko_html}</div>
               </div>
 
-              <div class="swap-box">
-                <div class="box-label">내 상황에 맞게 단어만 갈아 끼우기 (SUBSTITUTION TIPS)</div>
-                <div class="swap-list">{swap_rows}</div>
+              <div class="mid-grid">
+                <div class="swap-box">
+                  <div class="box-label">내 상황에 맞게 단어 교체 (SWAP)</div>
+                  <div class="swap-list">{swap_rows}</div>
+                </div>
+                <div class="trap-box">
+                  <div class="box-label">한국인 감점 주의보 (콩글리시 → 원어민)</div>
+                  <div class="trap-list">{trap_rows}</div>
+                </div>
+              </div>
+
+              <div class="fu-box">
+                <div class="box-label">실전 꼬리질문 &amp; 10초 즉석 대응 (FOLLOW-UP Q&amp;A)</div>
+                <div class="fu-list">{followup_rows}</div>
+              </div>
+
+              <div class="check-strip">
+                <span><strong>실전 3회독 체크:</strong></span>
+                <span>☐ 1회독: 원어민처럼 소리 내어 읽기</span>
+                <span>☐ 2회독: 한글만 보고 40초 말하기</span>
+                <span>☐ 3회독: 내 단어 갈아 끼워 녹음</span>
               </div>
 
               <footer class="page-foot">
-                <span>Tip: 앞 페이지 5문장을 웹앱 🎙️ 직접 말하기로 익힌 뒤, 위 긴 답변을 1회 소리 내어 읽어보세요.</span>
+                <span>스피킹 래더 — {esc(exp['chapter'])}</span>
                 <span>p. {cur_p} / {total_pages}</span>
               </footer>
             </section>"""
@@ -579,71 +623,134 @@ def build_html(spec, units):
     .sent-pt {{ font-size: 9.8px; color: #334155; background: {accent_soft}; border-radius: 5px; padding: 3px 7px; }}
     .sent-pt strong {{ font-family: "Outfit", sans-serif; color: {accent}; margin-right: 4px; }}
 
-    /* Page B: Long-form Expansion */
+    /* Page B: Long-form Expansion (Dense Magazine Layout) */
     .box-label {{
       font-family: "Outfit", "IBM Plex Sans KR", sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       color: {accent};
       letter-spacing: 0.03em;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }}
     .prompt-box {{
       background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
+      border: 1px solid #cbd5e1;
       border-left: 4px solid {accent};
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin-bottom: 8px;
     }}
-    .prompt-en {{ font-family: "Outfit", sans-serif; font-size: 14px; font-weight: 700; color: #0f172a; line-height: 1.45; }}
-    .prompt-ko {{ font-size: 12px; color: #475569; margin-top: 4px; }}
+    .prompt-en {{ font-family: "Outfit", sans-serif; font-size: 12.5px; font-weight: 700; color: #0f172a; line-height: 1.4; }}
+    .prompt-ko {{ font-size: 11px; color: #475569; margin-top: 2px; }}
+    .flow-bar {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 8px;
+    }}
+    .flow-step {{
+      flex: 1;
+      background: {accent_soft};
+      border: 1px solid {accent};
+      border-radius: 8px;
+      padding: 5px 6px;
+      text-align: center;
+    }}
+    .flow-step strong {{ display: block; font-size: 10px; font-weight: 800; color: {accent_dark}; }}
+    .flow-step span {{ display: block; font-size: 8.8px; color: #475569; margin-top: 1px; }}
+    .flow-arr {{ font-size: 10px; color: {accent}; font-weight: 800; flex-shrink: 0; }}
     .long-box {{
       background: #ffffff;
       border: 1.5px solid {accent};
-      border-radius: 12px;
-      padding: 15px 16px;
-      margin-bottom: 12px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
     }}
     .long-en {{
       font-family: "Outfit", sans-serif;
-      font-size: 14.5px;
+      font-size: 12.2px;
       font-weight: 600;
-      line-height: 1.72;
+      line-height: 1.56;
       color: #0f172a;
-      margin-bottom: 12px;
+      margin-bottom: 7px;
     }}
     .long-ko {{
-      font-size: 12.2px;
-      line-height: 1.7;
+      font-size: 11px;
+      line-height: 1.54;
       color: #334155;
       background: {accent_soft};
-      border-radius: 8px;
-      padding: 11px 13px;
+      border-radius: 7px;
+      padding: 7.5px 10px;
     }}
-    .swap-box {{
+    .mid-grid {{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }}
+    .swap-box, .trap-box {{
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 11px 14px;
+      border-radius: 9px;
+      padding: 8px 10px;
     }}
-    .swap-list {{ display: flex; flex-direction: column; gap: 6px; }}
-    .swap-row {{ display: flex; align-items: center; gap: 8px; font-size: 11.5px; }}
+    .swap-list, .trap-list {{ display: flex; flex-direction: column; gap: 5px; }}
+    .swap-row {{ font-size: 10px; line-height: 1.4; }}
     .swap-orig {{
       font-family: "Outfit", sans-serif;
       font-weight: 700;
       color: {accent_dark};
       background: {accent_soft};
-      padding: 2px 8px;
-      border-radius: 6px;
-      min-width: 135px;
+      padding: 1px 5px;
+      border-radius: 4px;
     }}
-    .swap-arrow {{ color: #94a3b8; font-weight: 700; }}
+    .swap-arrow {{ color: #94a3b8; font-weight: 700; margin: 0 3px; }}
     .swap-alts {{ font-family: "Outfit", "IBM Plex Sans KR", sans-serif; color: #334155; }}
+    .trap-item {{
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 4.5px 7px;
+      font-family: "Outfit", sans-serif;
+      font-size: 9.8px;
+      line-height: 1.4;
+    }}
+    .trap-bad {{ color: #dc2626; text-decoration: line-through; }}
+    .trap-good {{ color: #0f7b6c; font-weight: 700; margin-top: 1px; }}
+    .fu-box {{
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin-bottom: 8px;
+    }}
+    .fu-list {{ display: flex; flex-direction: column; gap: 6px; }}
+    .fu-item {{
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-family: "Outfit", "IBM Plex Sans KR", sans-serif;
+      font-size: 10.6px;
+      line-height: 1.45;
+    }}
+    .fu-q {{ color: #0f172a; font-weight: 700; }}
+    .fu-q strong {{ color: {accent}; }}
+    .fu-a {{ color: #334155; margin-top: 2px; }}
+    .fu-a strong {{ color: {accent_dark}; }}
+    .check-strip {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 6.5px 12px;
+      font-size: 10px;
+      margin-bottom: 6px;
+    }}
+    .check-strip strong {{ color: #5eead4; }}
 
     /* Cheat Sheet Page */
     .cheat-card {{
