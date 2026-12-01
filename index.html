@@ -813,7 +813,7 @@
       function currentUnit() { return DATA.units[unitIdx]; }
       function currentSent() { return currentUnit().sentences[sentIdx]; }
       function sentKey(u, s) { return `${u.id}_${s.no}`; }
-      function audioPath(u, s, tag) { return `audio/${u.id}_${s.no}_${tag}.mp3`; }
+      function audioPath(u, s, tag) { return `audio/${u.id}_${s.no}_${tag}.mp3?v=2`; }
 
       function updateProgress() {
         const total = DATA.units.reduce((acc, u) => acc + u.sentences.length, 0);

@@ -22,14 +22,14 @@ ROOT = Path(__file__).resolve().parent.parent
 AUDIO_DIR = ROOT / "audio"
 
 KO_VOICE = "ko-KR-HyunsuMultilingualNeural"
-KO_RATE = "+4%"
+KO_RATE = "+14%"
 KO_PITCH = "-8Hz"
 
-EN_VOICE = "en-US-ChristopherNeural"
-EN_RATE = "-2%"
+EN_VOICE = "en-US-AvaMultilingualNeural"
+EN_RATE = "+4%"
 EN_PITCH = "+0Hz"
 
-CONCURRENCY = 6
+CONCURRENCY = 4
 MAX_RETRIES = 4
 
 
@@ -50,7 +50,7 @@ async def synth_one(sem, text, voice, rate, pitch, out_path, force=False):
         for attempt in range(1, MAX_RETRIES + 1):
             try:
                 comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
-                await comm.save(str(out_path))
+                await asyncio.wait_for(comm.save(str(out_path)), timeout=15)
                 if out_path.exists() and out_path.stat().st_size > 500:
                     return "ok"
             except Exception as exc:
