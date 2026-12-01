@@ -3,8 +3,7 @@ window.SPEAKING_LADDER_DATA = {
   "purchaseUrl": "https://kmong.com",
   "validCodes": [
     "OPIC-PRO-2026",
-    "LADDER-VIP-2026",
-    "TEST-PRO"
+    "LADDER-VIP-2026"
   ],
   "units": [
     {
