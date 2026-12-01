@@ -1241,6 +1241,10 @@
         years: ["ears", "yours"],
         at: ["add"],
         to: ["two", "too"],
+        jeju: ["cheju", "juju", "geju", "treasure", "jejunum"],
+        busan: ["pusan", "boozan"],
+        seoul: ["soul", "sole"],
+        kakao: ["cocoa", "cacao"],
         daily: ["deli", "delay"],
         team: ["tim", "theme"],
         busy: ["bizi", "dizzy"],
@@ -1319,16 +1323,24 @@
         return { ratio: hits / expectedWords.length, matchedFlags: flags };
       }
 
-      function snapTranscriptToPool(transcript, referenceWords, trapSet) {
+      // Strictly filter spoken words so ONLY words in the visible candidate/sentence list ever appear!
+      function filterToAllowedWords(transcript, allowedWords, trapSet) {
         const spoken = normalizeSpeech(transcript);
-        if (!spoken.length) return transcript;
-        const snapped = spoken.map((sw) => {
-          const exact = referenceWords.find((rw) => rw === sw);
-          if (exact) return exact;
-          const fuzzy = referenceWords.find((rw) => wordsSimilar(sw, rw, trapSet));
-          return fuzzy || sw;
-        });
-        return snapped.join(" ");
+        if (!spoken.length) return "";
+        const kept = [];
+        for (const sw of spoken) {
+          const exact = allowedWords.find((aw) => aw === sw);
+          if (exact) {
+            kept.push(exact);
+            continue;
+          }
+          const fuzzy = allowedWords.find((aw) => wordsSimilar(sw, aw, trapSet));
+          if (fuzzy) {
+            kept.push(fuzzy);
+          }
+          // Out-of-vocabulary words (not in the list) are NEVER displayed!
+        }
+        return kept.join(" ");
       }
 
       function evaluateSpeech(alternatives) {
@@ -1341,9 +1353,9 @@
         const trapSet = new Set(
           poolWords.filter((p) => p.trap).flatMap((p) => normalizeSpeech(p.w))
         );
-        const refWords = normalizeSpeech(
-          [prefixText, st.add, s.en].concat(poolWords.map((p) => p.w)).join(" ")
-        );
+        const allowedWords = Array.from(new Set(
+          normalizeSpeech([prefixText, st.add, s.en].concat(poolWords.map((p) => p.w)).join(" "))
+        ));
 
         // Final completed full-sentence speaking check!
         if (stepSolved && stepIdx === s.steps.length - 1) {
@@ -1354,15 +1366,17 @@
             const r = scoreWordMatch(normalizeSpeech(alt), fullExpected, null).ratio;
             if (r > bestRatio) { bestRatio = r; bestAlt = alt; }
           }
-          const shown = snapTranscriptToPool(bestAlt, fullExpected, null);
           if (bestRatio >= 0.78) {
             $("voiceBox").className = "voice-box ok";
-            $("heardBox").innerHTML = `<span class="word-ok">✓ “${shown}”</span>`;
+            $("heardBox").innerHTML = `<span class="word-ok">✓ “${s.en}”</span>`;
             $("msg").className = "msg ok";
             $("msg").textContent = "완벽합니다! 완성된 전체 문장을 자연스럽게 말했어요! 🎉";
           } else {
+            const filtered = filterToAllowedWords(bestAlt, fullExpected, null);
             $("voiceBox").className = "voice-box err";
-            $("heardBox").innerHTML = `인식됨: <strong>“${shown}”</strong><div class="heard-hint" style="margin-top:4px;">위 완성 문장을 처음부터 끝까지 이어서 한 번 더 말해보세요!</div>`;
+            $("heardBox").innerHTML = filtered
+              ? `인식된 단어: <strong>“${filtered}”</strong><div class="heard-hint" style="margin-top:4px;">위 완성 문장을 처음부터 끝까지 이어서 한 번 더 말해보세요!</div>`
+              : `<span class="word-miss">문장 단어가 정확히 인식되지 않았습니다.</span><div class="heard-hint" style="margin-top:4px;">조금 더 또박또박 전체 문장을 말해보세요!</div>`;
             $("msg").className = "msg err";
             $("msg").textContent = "조금 달라요! 다시 말해보거나 아래 버튼으로 다음 문장으로 넘어가도 됩니다.";
           }
@@ -1374,26 +1388,33 @@
 
         let bestAlt = alts[0];
         let bestRatio = -1;
+        let matchedFull = false;
         for (const alt of alts) {
           const sw = normalizeSpeech(alt);
-          const r = Math.max(
-            scoreWordMatch(sw, chunkExpected, trapSet).ratio,
-            scoreWordMatch(sw, fullExpected, trapSet).ratio
-          );
-          if (r > bestRatio) { bestRatio = r; bestAlt = alt; }
+          const rc = scoreWordMatch(sw, chunkExpected, trapSet).ratio;
+          const rf = scoreWordMatch(sw, fullExpected, trapSet).ratio;
+          const r = Math.max(rc, rf);
+          if (r > bestRatio) {
+            bestRatio = r;
+            bestAlt = alt;
+            matchedFull = rf > rc;
+          }
         }
 
         // Strict on short steps (<= 4 words, including Step 1!): require ALL words to match!
         const passThreshold = chunkExpected.length <= 4 ? 0.99 : 0.80;
-        const shown = snapTranscriptToPool(bestAlt, refWords, trapSet);
 
         if (bestRatio >= passThreshold) {
+          const cleanDisplay = matchedFull ? fullEn : st.add;
           $("voiceBox").className = "voice-box ok";
-          $("heardBox").innerHTML = `<span class="word-ok">“${shown}”</span>`;
+          $("heardBox").innerHTML = `<span class="word-ok">✓ “${cleanDisplay}”</span>`;
           markStepSolved();
         } else {
+          const filtered = filterToAllowedWords(bestAlt, allowedWords, trapSet);
           $("voiceBox").className = "voice-box err";
-          $("heardBox").innerHTML = `인식됨: <strong>“${shown}”</strong><div class="heard-hint" style="margin-top:4px;">후보 단어에 맞춰 다시 또박또박 말하거나 힌트를 눌러 보세요.</div>`;
+          $("heardBox").innerHTML = filtered
+            ? `인식된 후보 단어: <strong>“${filtered}”</strong><div class="heard-hint" style="margin-top:4px;">후보 단어를 보고 다시 또박또박 말하거나 힌트를 눌러 보세요.</div>`
+            : `<span class="word-miss">후보 목록의 단어가 인식되지 않았습니다.</span><div class="heard-hint" style="margin-top:4px;">후보 단어를 보고 다시 또박또박 말해보세요.</div>`;
           $("msg").className = "msg err";
           $("msg").textContent = "조금 달라요! 마이크를 다시 눌러 도전하거나 힌트를 눌러 보세요.";
         }
@@ -1463,7 +1484,14 @@
             }
             latestAlts = altSet;
             if (latestAlts[0]) {
-              $("heardBox").textContent = `“${latestAlts[0]}”`;
+              const sNow = currentSent();
+              const allowedLive = Array.from(new Set(
+                normalizeSpeech([prefixText, sNow.steps[stepIdx].add, sNow.en].concat(poolWords.map((p) => p.w)).join(" "))
+              ));
+              const liveFiltered = filterToAllowedWords(latestAlts[0], allowedLive, null);
+              $("heardBox").innerHTML = liveFiltered
+                ? `“${liveFiltered}”`
+                : `<span class="heard-hint">듣고 있습니다...</span>`;
             }
             if (isFinal && latestAlts.length) {
               handled = true;
