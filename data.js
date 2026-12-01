@@ -2270,7 +2270,7 @@ window.SPEAKING_LADDER_DATA = {
       "shortName": "🎯 오픽 IH·AL",
       "subtitle": "Q1 자기소개 → 서베이·돌발 3콤보 → Q11~13 롤플레이 → Q14~15 AL 비교",
       "purchaseUrl": "https://kmong.com/gig/887424",
-      "priceLabel": "9,900원",
+      "priceLabel": "10,000원",
       "ebookTitle": "오픽 IH·AL 15문제 실전 콤보 55문장"
     },
     "interview": {
@@ -2279,7 +2279,7 @@ window.SPEAKING_LADDER_DATA = {
       "shortName": "💼 외국계 면접",
       "subtitle": "1분 자기소개 → 지원 동기 → STAR 성과 → 압박·연봉 → 영어 회의·이메일",
       "purchaseUrl": "https://kmong.com/gig/887424",
-      "priceLabel": "9,900원",
+      "priceLabel": "10,000원",
       "ebookTitle": "외국계 영어 면접 & 실무 45문장"
     }
   }
