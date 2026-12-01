@@ -1179,7 +1179,15 @@
         $("voiceBox").hidden = !isVoice || !revealInteractive;
         $("undoBtn").disabled = isVoice;
         if (!stepSolved) {
-          $("checkBtn").textContent = isVoice ? "🎙️ 말하기" : "확인";
+          if (isVoice && targetWords.length > 0 && voiceHintLevel >= targetWords.length) {
+            const s = currentSent();
+            const u = currentUnit();
+            $("checkBtn").textContent = stepIdx < s.steps.length - 1
+              ? `STEP ${stepIdx + 2} 넘어가기 →`
+              : (sentIdx < u.sentences.length - 1 ? "다음 문장 →" : "다음 유닛 →");
+          } else {
+            $("checkBtn").textContent = isVoice ? "🎙️ 말하기" : "확인";
+          }
         }
       }
 
@@ -1547,38 +1555,52 @@
         }
       }
 
+      function advanceStep() {
+        const u = currentUnit();
+        const s = currentSent();
+        if (stepIdx < s.steps.length - 1) {
+          stepIdx += 1;
+          renderDrill();
+        } else if (sentIdx < u.sentences.length - 1) {
+          sentIdx += 1;
+          stepIdx = 0;
+          renderDrill();
+        } else {
+          const nextU = editionUnits()[unitIdx + 1];
+          if (nextU && (nextU.free || isPro)) {
+            unitIdx += 1;
+            sentIdx = 0;
+            stepIdx = 0;
+            renderAll();
+          } else if (nextU && !isPro) {
+            openModal();
+          } else {
+            sentIdx = 0;
+            stepIdx = 0;
+            renderDrill();
+          }
+        }
+      }
+
       function handleCheck() {
         const u = currentUnit();
         const s = currentSent();
 
         if (stepSolved) {
-          if (stepIdx < s.steps.length - 1) {
-            stepIdx += 1;
-            renderDrill();
-          } else if (sentIdx < u.sentences.length - 1) {
-            sentIdx += 1;
-            stepIdx = 0;
-            renderDrill();
-          } else {
-            // Next unit if unlocked
-            const nextU = editionUnits()[unitIdx + 1];
-            if (nextU && (nextU.free || isPro)) {
-              unitIdx += 1;
-              sentIdx = 0;
-              stepIdx = 0;
-              renderAll();
-            } else if (nextU && !isPro) {
-              openModal();
-            } else {
-              sentIdx = 0;
-              stepIdx = 0;
-              renderDrill();
-            }
-          }
+          advanceStep();
           return;
         }
 
         if (inputMode === "voice") {
+          if (targetWords.length > 0 && voiceHintLevel >= targetWords.length) {
+            if (stepIdx === s.steps.length - 1) {
+              doneSet.add(sentKey(u, s));
+              localStorage.setItem(STORAGE_DONE, JSON.stringify([...doneSet]));
+              updateProgress();
+            }
+            advanceStep();
+            return;
+          }
           startListening();
           return;
         }
@@ -1605,7 +1627,19 @@
           voiceHintLevel = Math.min(targetWords.length, voiceHintLevel + 1);
           const revealed = targetWords.slice(0, voiceHintLevel).join(" ");
           const masked = targetWords.slice(voiceHintLevel).map(() => "___").join(" ");
-          $("heardBox").innerHTML = `<span class="word-ok">${revealed}</span>${masked ? " " + masked : ""}<div class="heard-hint" style="margin-top:4px;">힌트를 보고 마이크를 눌러 말해보세요!</div>`;
+          const fullyRevealed = voiceHintLevel >= targetWords.length;
+          $("heardBox").innerHTML = `<span class="word-ok">${revealed}</span>${masked ? " " + masked : ""}<div class="heard-hint" style="margin-top:4px;">${
+            fullyRevealed
+              ? "전체 정답이 공개되었습니다! 마이크를 눌러 연습하거나 아래 버튼으로 바로 넘어가세요."
+              : "힌트를 보고 마이크를 눌러 말해보세요!"
+          }</div>`;
+          if (fullyRevealed) {
+            const s = currentSent();
+            const u = currentUnit();
+            $("checkBtn").textContent = stepIdx < s.steps.length - 1
+              ? `STEP ${stepIdx + 2} 넘어가기 →`
+              : (sentIdx < u.sentences.length - 1 ? "다음 문장 →" : "다음 유닛 →");
+          }
           return;
         }
 
