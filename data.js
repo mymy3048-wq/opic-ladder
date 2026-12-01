@@ -656,6 +656,656 @@ window.SPEAKING_LADDER_DATA = {
           point: "send ~ shortly = 회의 마무리 후속 조치 정석 표현"
         }
       ]
+    },
+    {
+      id: "u11",
+      code: "UNIT 11",
+      track: "오픽 필수",
+      title: "카페·식당 & 단골 맛집 묘사",
+      level: "IH ~ AL",
+      free: false,
+      sentences: [
+        {
+          no: 1,
+          ko: "저는 주말마다 동네의 아늑한 카페에 들러요.",
+          en: "I drop by a cozy cafe near home every weekend.",
+          steps: [
+            { ko: "저는 들러요 (핵심 동사)", add: "I drop by" },
+            { ko: "+ 집 근처 아늑한 카페에", add: "a cozy cafe near home" },
+            { ko: "+ 주말마다", add: "every weekend." }
+          ],
+          point: "drop by = go to보다 훨씬 자연스러운 '잠깐 들르다' 원어민 구동사"
+        },
+        {
+          no: 2,
+          ko: "그곳은 진한 커피와 따뜻한 분위기로 유명해요.",
+          en: "It stands out for rich coffee and a warm vibe.",
+          steps: [
+            { ko: "그곳은 돋보여요 (동사구)", add: "It stands out" },
+            { ko: "+ 진한 커피와", add: "for rich coffee" },
+            { ko: "+ 따뜻한 분위기로", add: "and a warm vibe." }
+          ],
+          point: "stand out for ~ = be famous for만 반복하는 감점 패턴 탈출"
+        },
+        {
+          no: 3,
+          ko: "저는 보통 아이스 라떼를 시키고 창가에 앉아요.",
+          en: "I usually order an iced latte and sit by the window.",
+          steps: [
+            { ko: "저는 보통 주문해요", add: "I usually order" },
+            { ko: "+ 아이스 라떼를", add: "an iced latte" },
+            { ko: "+ 그리고 창가에 앉아요", add: "and sit by the window." }
+          ],
+          point: "sit by the window = 창가 자리에 앉다 (near보다 by가 원어민 표현)"
+        },
+        {
+          no: 4,
+          ko: "점심시간에는 줄이 길어서 미리 예약해요.",
+          en: "I book ahead because lines get long at lunch.",
+          steps: [
+            { ko: "저는 미리 예약해요", add: "I book ahead" },
+            { ko: "+ 줄이 길어지기 때문에", add: "because lines get long" },
+            { ko: "+ 점심시간에", add: "at lunch." }
+          ],
+          point: "book ahead = make a reservation in advance보다 짧고 자연스러운 구어체"
+        },
+        {
+          no: 5,
+          ko: "직원들이 친절해서 친구들에게 자주 추천해요.",
+          en: "I often recommend it since the staff stay friendly.",
+          steps: [
+            { ko: "저는 자주 추천해요", add: "I often recommend it" },
+            { ko: "+ 직원들이 친절해서", add: "since the staff" },
+            { ko: "+ 늘 친절하게 대해줘서", add: "stay friendly." }
+          ],
+          point: "staff는 집합명사 — the staff stay / are 로 복수 동사 호응 자연스러움"
+        }
+      ]
+    },
+    {
+      id: "u12",
+      code: "UNIT 12",
+      track: "오픽 필수",
+      title: "스마트폰·IT 기술 & 일상 변화",
+      level: "IH ~ AL",
+      free: false,
+      sentences: [
+        {
+          no: 1,
+          ko: "저는 출근길 뉴스 확인을 스마트폰에 의존해요.",
+          en: "I rely on my phone to check news on my commute.",
+          steps: [
+            { ko: "저는 의존해요 (핵심 동사)", add: "I rely on my phone" },
+            { ko: "+ 뉴스를 확인하기 위해", add: "to check news" },
+            { ko: "+ 출근길에", add: "on my commute." }
+          ],
+          point: "rely on + on my commute = 오픽 테크놀로지 주제 단골 AL 조합"
+        },
+        {
+          no: 2,
+          ko: "모바일 앱 덕분에 결제와 은행 업무가 빨라졌어요.",
+          en: "Mobile apps speed up payments and daily banking.",
+          steps: [
+            { ko: "모바일 앱은 빠르게 해요", add: "Mobile apps speed up" },
+            { ko: "+ 결제와", add: "payments" },
+            { ko: "+ 일상 은행 업무를", add: "and daily banking." }
+          ],
+          point: "speed up ~ = make ~ faster보다 간결한 고급 동사구"
+        },
+        {
+          no: 3,
+          ko: "가끔 알림이 너무 많아서 방해금지 모드를 켜요.",
+          en: "I turn on silent mode when alerts pile up.",
+          steps: [
+            { ko: "저는 무음 모드를 켜요", add: "I turn on silent mode" },
+            { ko: "+ 알림들이", add: "when alerts" },
+            { ko: "+ 쌓일 때", add: "pile up." }
+          ],
+          point: "pile up = (알림·일이) 수북이 쌓이다 — 오픽 고득점 이디엄"
+        },
+        {
+          no: 4,
+          ko: "클라우드 저장소로 언제 어디서나 파일을 열어요.",
+          en: "I access files anywhere using cloud storage.",
+          steps: [
+            { ko: "저는 파일에 접근해요", add: "I access files" },
+            { ko: "+ 어디서나", add: "anywhere" },
+            { ko: "+ 클라우드 저장소를 써서", add: "using cloud storage." }
+          ],
+          point: "access는 타동사 — access to files(X), 바로 access files(O)"
+        },
+        {
+          no: 5,
+          ko: "자기 전에는 화면을 꺼서 눈의 피로를 줄여요.",
+          en: "I put away screens before bed to rest my eyes.",
+          steps: [
+            { ko: "저는 화면을 치워둬요", add: "I put away screens" },
+            { ko: "+ 자기 전에", add: "before bed" },
+            { ko: "+ 눈을 쉬게 하려고", add: "to rest my eyes." }
+          ],
+          point: "put away ~ = (폰·기기를) 손에서 내려놓다"
+        }
+      ]
+    },
+    {
+      id: "u13",
+      code: "UNIT 13",
+      track: "오픽 필수",
+      title: "건강·운동 루틴 & 스트레스 해소",
+      level: "IH ~ AL",
+      free: false,
+      sentences: [
+        {
+          no: 1,
+          ko: "저는 체력을 유지하려고 주 3회 운동해요.",
+          en: "I work out three times a week to stay fit.",
+          steps: [
+            { ko: "저는 운동해요 (동사구)", add: "I work out" },
+            { ko: "+ 일주일에 세 번", add: "three times a week" },
+            { ko: "+ 체력을 유지하려고", add: "to stay fit." }
+          ],
+          point: "work out + stay fit = exercise보다 훨씬 자연스러운 원어민 운동 표현"
+        },
+        {
+          no: 2,
+          ko: "퇴근 후 공원을 걸으면 머리가 금방 맑아져요.",
+          en: "Walking in the park clears my head after work.",
+          steps: [
+            { ko: "공원을 걷는 것은", add: "Walking in the park" },
+            { ko: "+ 제 머리를 맑게 해줘요", add: "clears my head" },
+            { ko: "+ 퇴근 후에", add: "after work." }
+          ],
+          point: "clear my head = 스트레스를 풀고 머리를 식히다 (AL 필수 관용구)"
+        },
+        {
+          no: 3,
+          ko: "저는 요즘 야식을 줄이고 물을 많이 마셔요.",
+          en: "I cut back on late snacks and drink more water.",
+          steps: [
+            { ko: "저는 줄이고 있어요", add: "I cut back on" },
+            { ko: "+ 야식을", add: "late snacks" },
+            { ko: "+ 그리고 물을 더 마셔요", add: "and drink more water." }
+          ],
+          point: "cut back on ~ = (음식·소비 등을) 의식적으로 줄이다"
+        },
+        {
+          no: 4,
+          ko: "아침에 10분 스트레칭을 하면 하루가 가벼워요.",
+          en: "I stretch for ten minutes to start the day light.",
+          steps: [
+            { ko: "저는 스트레칭해요", add: "I stretch" },
+            { ko: "+ 10분 동안", add: "for ten minutes" },
+            { ko: "+ 가볍게 하루를 시작하려고", add: "to start the day light." }
+          ],
+          point: "for + 시간 숫자 = 오픽 루틴 묘사의 가장 안전한 전치사"
+        },
+        {
+          no: 5,
+          ko: "충분히 자면 다음 날 집중력이 훨씬 좋아져요.",
+          en: "Getting enough sleep boosts my focus the next day.",
+          steps: [
+            { ko: "충분히 자는 것은", add: "Getting enough sleep" },
+            { ko: "+ 집중력을 높여줘요", add: "boosts my focus" },
+            { ko: "+ 다음 날에", add: "the next day." }
+          ],
+          point: "boost my focus = make my concentration better보다 세련된 동사"
+        }
+      ]
+    },
+    {
+      id: "u14",
+      code: "UNIT 14",
+      track: "오픽 돌발",
+      title: "날씨·계절 & 교통 체증 돌발 대처",
+      level: "IH ~ AL",
+      free: false,
+      sentences: [
+        {
+          no: 1,
+          ko: "저는 선선한 바람이 부는 가을을 가장 좋아해요.",
+          en: "I love autumn best for its crisp, cool breeze.",
+          steps: [
+            { ko: "저는 가을을 제일 좋아해요", add: "I love autumn best" },
+            { ko: "+ 상쾌하고 선선한", add: "for its crisp," },
+            { ko: "+ 바람 때문에", add: "cool breeze." }
+          ],
+          point: "crisp breeze = 가을·아침의 상쾌한 바람을 묘사하는 AL 형용사"
+        },
+        {
+          no: 2,
+          ko: "갑자기 소나기가 쏟아져서 편의점에서 우산을 샀어요.",
+          en: "Rain poured suddenly, so I grabbed an umbrella nearby.",
+          steps: [
+            { ko: "비가 갑자기 쏟아졌어요", add: "Rain poured suddenly," },
+            { ko: "+ 그래서 우산을 샀어요", add: "so I grabbed an umbrella" },
+            { ko: "+ 근처에서", add: "nearby." }
+          ],
+          point: "pour + grab = rained heavily / bought보다 생생한 돌발 스토리텔링"
+        },
+        {
+          no: 3,
+          ko: "출근 시간 교통 체증을 피해 지하철을 타요.",
+          en: "I take the subway to beat rush-hour traffic.",
+          steps: [
+            { ko: "저는 지하철을 타요", add: "I take the subway" },
+            { ko: "+ 피하기 위해", add: "to beat" },
+            { ko: "+ 출근 시간 교통 체증을", add: "rush-hour traffic." }
+          ],
+          point: "beat rush-hour traffic = avoid traffic jam보다 원어민다운 표현"
+        },
+        {
+          no: 4,
+          ko: "지난주에는 버스가 지연돼서 약속에 늦을 뻔했어요.",
+          en: "The bus ran late, so I nearly missed my meeting.",
+          steps: [
+            { ko: "버스가 지연됐어요", add: "The bus ran late," },
+            { ko: "+ 그래서 하마터면 놓칠 뻔했어요", add: "so I nearly missed" },
+            { ko: "+ 제 약속을", add: "my meeting." }
+          ],
+          point: "run late + nearly missed = 오픽 돌발 경험담 만능 과거 시제 패턴"
+        },
+        {
+          no: 5,
+          ko: "그 뒤로 집을 나서기 전에 항상 일기예보를 봐요.",
+          en: "Since then, I always check the forecast before leaving.",
+          steps: [
+            { ko: "그 이후로 저는 항상 확인해요", add: "Since then, I always check" },
+            { ko: "+ 일기예보를", add: "the forecast" },
+            { ko: "+ 출발하기 전에", add: "before leaving." }
+          ],
+          point: "Since then, ~ = 돌발 사건의 교훈·습관 변화로 마무리하는 AL 공식"
+        }
+      ]
+    },
+    {
+      id: "u15",
+      code: "UNIT 15",
+      track: "오픽 고급",
+      title: "과거 vs 현재 비교 & 사회 트렌드",
+      level: "AL 필수",
+      free: false,
+      sentences: [
+        {
+          no: 1,
+          ko: "예전에는 매장에서 샀지만 요즘은 온라인으로 주문해요.",
+          en: "I used to shop in stores, but now I order online.",
+          steps: [
+            { ko: "저는 예전에 매장에서 샀어요", add: "I used to shop in stores," },
+            { ko: "+ 하지만 지금은", add: "but now" },
+            { ko: "+ 온라인으로 주문해요", add: "I order online." }
+          ],
+          point: "used to ~, but now ~ = 오픽 14·15번 과거-현재 비교 만능 뼈대"
+        },
+        {
+          no: 2,
+          ko: "몇 년 전보다 재택근무를 하는 사람이 훨씬 많아졌어요.",
+          en: "Far more people work remotely than a few years ago.",
+          steps: [
+            { ko: "훨씬 더 많은 사람들이", add: "Far more people" },
+            { ko: "+ 원격으로 일해요", add: "work remotely" },
+            { ko: "+ 몇 년 전보다", add: "than a few years ago." }
+          ],
+          point: "Far more + 비교급 = much more보다 강조 효과가 좋은 AL 비교 표현"
+        },
+        {
+          no: 3,
+          ko: "요즘 젊은 세대는 소유보다 경험을 더 중시해요.",
+          en: "Young people today value experiences over owning things.",
+          steps: [
+            { ko: "오늘날 젊은이들은 중시해요", add: "Young people today value" },
+            { ko: "+ 경험을", add: "experiences" },
+            { ko: "+ 물건 소유보다", add: "over owning things." }
+          ],
+          point: "value A over B = B보다 A를 더 가치 있게 여기다"
+        },
+        {
+          no: 4,
+          ko: "동네 분위기는 변했지만 정겨운 느낌은 그대로예요.",
+          en: "The area changed a lot, yet it kept its charm.",
+          steps: [
+            { ko: "그 지역은 많이 변했어요", add: "The area changed a lot," },
+            { ko: "+ 그럼에도 유지했어요", add: "yet it kept" },
+            { ko: "+ 그 매력을", add: "its charm." }
+          ],
+          point: "yet = but 대신 쓰면 문장 수준이 즉시 올라가는 고급 접속사"
+        },
+        {
+          no: 5,
+          ko: "앞으로도 친환경 습관이 더 널리 퍼질 것 같아요.",
+          en: "I expect eco-friendly habits to spread even further.",
+          steps: [
+            { ko: "저는 예상해요", add: "I expect" },
+            { ko: "+ 친환경 습관들이", add: "eco-friendly habits" },
+            { ko: "+ 더 널리 퍼질 거라고", add: "to spread even further." }
+          ],
+          point: "expect A to V = I think A will보다 훨씬 세련된 미래 전망 표현"
+        }
+      ]
+    },
+    {
+      id: "u16",
+      code: "UNIT 16",
+      track: "영어 면접",
+      title: "지원 동기 & 회사·직무 선택 이유",
+      level: "면접 필수",
+      free: false,
+      sentences: [
+        {
+          no: 1,
+          ko: "귀사의 고객 중심 제품 철학에 깊이 공감해 지원했습니다.",
+          en: "I applied because I admire your user-first product culture.",
+          steps: [
+            { ko: "저는 지원했어요 (핵심 동사)", add: "I applied" },
+            { ko: "+ 제가 존경하기 때문에", add: "because I admire" },
+            { ko: "+ 귀사의 사용자 중심 문화를", add: "your user-first product culture." }
+          ],
+          point: "admire your ~ culture = 진정성 있는 외국계 지원 동기 오프닝"
+        },
+        {
+          no: 2,
+          ko: "이 직무는 제 데이터 분석 경험과 완벽하게 맞닿아 있습니다.",
+          en: "This role aligns closely with my data analysis background.",
+          steps: [
+            { ko: "이 직무는 잘 맞아요", add: "This role aligns closely" },
+            { ko: "+ 제 데이터 분석", add: "with my data analysis" },
+            { ko: "+ 경력과", add: "background." }
+          ],
+          point: "align closely with ~ = fit well보다 전문적인 면접 핵심 동사구"
+        },
+        {
+          no: 3,
+          ko: "글로벌 팀과 협업하며 스케일 큰 문제를 풀고 싶습니다.",
+          en: "I want to tackle large-scale problems with global teams.",
+          steps: [
+            { ko: "저는 해결하고 싶어요", add: "I want to tackle" },
+            { ko: "+ 대규모 문제들을", add: "large-scale problems" },
+            { ko: "+ 글로벌 팀들과 함께", add: "with global teams." }
+          ],
+          point: "tackle problems = solve보다 적극적이고 주도적인 느낌을 주는 동사"
+        },
+        {
+          no: 4,
+          ko: "최근 출시된 귀사 기능을 써보고 성장 가능성을 확신했습니다.",
+          en: "Trying your latest feature convinced me of your growth.",
+          steps: [
+            { ko: "최신 기능을 써본 것이", add: "Trying your latest feature" },
+            { ko: "+ 저를 확신시켰어요", add: "convinced me" },
+            { ko: "+ 귀사의 성장에 대해", add: "of your growth." }
+          ],
+          point: "convince A of B = '직접 써봤다'는 리서치 증명을 한 문장으로 압축"
+        },
+        {
+          no: 5,
+          ko: "입사 첫날부터 팀의 실행 속도를 높이는 데 기여하겠습니다.",
+          en: "I can speed up team execution from day one.",
+          steps: [
+            { ko: "저는 속도를 높일 수 있어요", add: "I can speed up" },
+            { ko: "+ 팀의 실행력을", add: "team execution" },
+            { ko: "+ 입사 첫날부터", add: "from day one." }
+          ],
+          point: "from day one = 즉시 전력감임을 어필하는 면접관 선호 표현"
+        }
+      ]
+    },
+    {
+      id: "u17",
+      code: "UNIT 17",
+      track: "영어 면접",
+      title: "리더십·협업 & 타 부서 설득 경험",
+      level: "외국계 필수",
+      free: false,
+      sentences: [
+        {
+          no: 1,
+          ko: "저는 프로젝트 목표를 맞추기 위해 세 부서를 조율했습니다.",
+          en: "I aligned three teams around one clear launch goal.",
+          steps: [
+            { ko: "저는 세 팀을 조율했어요", add: "I aligned three teams" },
+            { ko: "+ 하나의 명확한", add: "around one clear" },
+            { ko: "+ 출시 목표를 중심으로", add: "launch goal." }
+          ],
+          point: "align A around B = 부서 간 이해관계를 한 목표로 모았다는 리더십 표현"
+        },
+        {
+          no: 2,
+          ko: "의견이 갈릴 때 먼저 데이터로 공감대를 만들었습니다.",
+          en: "I built consensus with data when opinions clashed.",
+          steps: [
+            { ko: "저는 공감대를 만들었어요", add: "I built consensus" },
+            { ko: "+ 데이터로", add: "with data" },
+            { ko: "+ 의견이 충돌할 때", add: "when opinions clashed." }
+          ],
+          point: "build consensus = 합의를 형성하다 — 외국계 협업 질문 핵심 어휘"
+        },
+        {
+          no: 3,
+          ko: "주니어 동료가 빠르게 적응하도록 주간 멘토링을 맡았습니다.",
+          en: "I mentored junior teammates weekly to help them onboard.",
+          steps: [
+            { ko: "저는 멘토링했어요", add: "I mentored junior teammates" },
+            { ko: "+ 매주", add: "weekly" },
+            { ko: "+ 적응을 돕기 위해", add: "to help them onboard." }
+          ],
+          point: "onboard = 신규 입사자가 업무에 적응하다 (실무 필수 동사)"
+        },
+        {
+          no: 4,
+          ko: "개발팀의 부담을 줄이려고 요구사항 우선순위를 다시 잡았습니다.",
+          en: "I reprioritized tasks to ease pressure on engineers.",
+          steps: [
+            { ko: "저는 우선순위를 재조정했어요", add: "I reprioritized tasks" },
+            { ko: "+ 부담을 덜어주려고", add: "to ease pressure" },
+            { ko: "+ 엔지니어들의", add: "on engineers." }
+          ],
+          point: "ease pressure on ~ = 타 직군을 배려하는 협업 역량 어필"
+        },
+        {
+          no: 5,
+          ko: "투명한 소통 덕분에 일정 지연 없이 출시를 마쳤습니다.",
+          en: "Clear updates helped us ship on time without delays.",
+          steps: [
+            { ko: "명확한 공유가 도왔어요", add: "Clear updates helped us" },
+            { ko: "+ 제때 출시하도록", add: "ship on time" },
+            { ko: "+ 지연 없이", add: "without delays." }
+          ],
+          point: "ship on time = IT·외국계에서 '제품/기능을 제때 출시하다'"
+        }
+      ]
+    },
+    {
+      id: "u18",
+      code: "UNIT 18",
+      track: "영어 면접",
+      title: "실패 경험 극복 & 배운 점 어필",
+      level: "외국계 필수",
+      free: false,
+      sentences: [
+        {
+          no: 1,
+          ko: "초반에 일정을 너무 낙관적으로 잡아 마감에 쫓겼습니다.",
+          en: "I underestimated the timeline and ran short on time.",
+          steps: [
+            { ko: "저는 일정을 과소평가했어요", add: "I underestimated the timeline" },
+            { ko: "+ 그리고 시간이 부족해졌어요", add: "and ran short" },
+            { ko: "+ 마감에 쫓겨서", add: "on time." }
+          ],
+          point: "underestimate = 남 탓하지 않고 본인 실수를 깔끔히 인정하는 동사"
+        },
+        {
+          no: 2,
+          ko: "문제를 발견하자마자 매니저에게 솔직히 보고하고 대안을 냈습니다.",
+          en: "I flagged the issue early and proposed two backup plans.",
+          steps: [
+            { ko: "저는 문제를 일찍 알렸어요", add: "I flagged the issue early" },
+            { ko: "+ 그리고 제안했어요", add: "and proposed" },
+            { ko: "+ 두 가지 대안을", add: "two backup plans." }
+          ],
+          point: "flag the issue early = 리스크를 조기에 투명하게 공유했다 (외국계 최고 가점)"
+        },
+        {
+          no: 3,
+          ko: "그 실수 이후로 모든 작업에 버퍼 일정을 미리 넣습니다.",
+          en: "Since that mistake, I build buffer time into every plan.",
+          steps: [
+            { ko: "그 실수 이후로", add: "Since that mistake," },
+            { ko: "+ 저는 여유 시간을 넣어요", add: "I build buffer time" },
+            { ko: "+ 모든 계획에", add: "into every plan." }
+          ],
+          point: "build A into B = 실패에서 재발 방지 시스템을 만들었다는 핵심 구조"
+        },
+        {
+          no: 4,
+          ko: "실패를 기록해 팀 체크리스트로 만들어 같은 오류를 막았습니다.",
+          en: "I turned the lesson into a checklist to prevent repeats.",
+          steps: [
+            { ko: "저는 교훈을 바꿨어요", add: "I turned the lesson" },
+            { ko: "+ 체크리스트로", add: "into a checklist" },
+            { ko: "+ 재발을 막기 위해", add: "to prevent repeats." }
+          ],
+          point: "prevent repeats = 개인 실수를 팀 자산으로 승화시킨 AL급 답변"
+        },
+        {
+          no: 5,
+          ko: "그 경험 덕분에 압박 속에서도 침착하게 우선순위를 정합니다.",
+          en: "That setback taught me to stay calm under pressure.",
+          steps: [
+            { ko: "그 좌절이 저를 가르쳤어요", add: "That setback taught me" },
+            { ko: "+ 침착함을 유지하도록", add: "to stay calm" },
+            { ko: "+ 압박 속에서도", add: "under pressure." }
+          ],
+          point: "setback = failure보다 프로페셔널하게 들리는 '일시적 좌절' 명사"
+        }
+      ]
+    },
+    {
+      id: "u19",
+      code: "UNIT 19",
+      track: "영어 면접",
+      title: "커리어 목표·연봉 협상 & 최종 포부",
+      level: "최종 면접",
+      free: false,
+      sentences: [
+        {
+          no: 1,
+          ko: "향후 3년간 이 분야에서 신뢰받는 핵심 전문가로 성장하고 싶습니다.",
+          en: "I aim to grow into a trusted domain expert here.",
+          steps: [
+            { ko: "저는 성장하는 게 목표예요", add: "I aim to grow" },
+            { ko: "+ 신뢰받는 도메인", add: "into a trusted domain" },
+            { ko: "+ 전문가로 여기서", add: "expert here." }
+          ],
+          point: "aim to grow into ~ = '3~5년 후 목표' 질문의 가장 깔끔한 답변"
+        },
+        {
+          no: 2,
+          ko: "단기적으로는 팀 핵심 지표를 빠르게 파악해 성과를 내겠습니다.",
+          en: "Short term, I will master key metrics and deliver wins.",
+          steps: [
+            { ko: "단기적으로 저는 익힐게요", add: "Short term, I will master" },
+            { ko: "+ 핵심 지표들을", add: "key metrics" },
+            { ko: "+ 그리고 성과를 낼게요", add: "and deliver wins." }
+          ],
+          point: "deliver wins = 구체적이고 눈에 보이는 초기 성과를 낸다는 비즈니스 표현"
+        },
+        {
+          no: 3,
+          ko: "연봉은 직무 범위와 시장 기준에 맞춰 유연하게 협의 가능합니다.",
+          en: "I am open to a fair package aligned with market rates.",
+          steps: [
+            { ko: "저는 열려 있습니다", add: "I am open to" },
+            { ko: "+ 공정한 보상 패키지에", add: "a fair package" },
+            { ko: "+ 시장 수준에 맞춘", add: "aligned with market rates." }
+          ],
+          point: "salary 대신 package(연봉+보너스+복지)를 쓰면 협상력이 높아 보임"
+        },
+        {
+          no: 4,
+          ko: "제 경력과 성과를 고려해 이 범위의 보상을 기대하고 있습니다.",
+          en: "Based on my track record, I expect something in this range.",
+          steps: [
+            { ko: "제 성과를 바탕으로", add: "Based on my track record," },
+            { ko: "+ 저는 기대해요", add: "I expect something" },
+            { ko: "+ 이 범위 안에서", add: "in this range." }
+          ],
+          point: "track record = 검증된 과거 실적 (연봉 협상 근거 제시 핵심 명사)"
+        },
+        {
+          no: 5,
+          ko: "합류하게 된다면 끝까지 책임지고 결과로 증명하겠습니다.",
+          en: "If selected, I will take full ownership and prove results.",
+          steps: [
+            { ko: "합류하게 된다면", add: "If selected," },
+            { ko: "+ 완전한 오너십을 갖고", add: "I will take full ownership" },
+            { ko: "+ 결과로 증명할게요", add: "and prove results." }
+          ],
+          point: "take full ownership = 외국계 최종 면접 마무리 클로징 필살 표현"
+        }
+      ]
+    },
+    {
+      id: "u20",
+      code: "UNIT 20",
+      track: "영어 실무",
+      title: "영어 이메일·발표 & 클라이언트 대응",
+      level: "실무 필수",
+      free: false,
+      sentences: [
+        {
+          no: 1,
+          ko: "지난주 요청하신 최신 진행 현황을 공유드리기 위해 연락드립니다.",
+          en: "I am reaching out to share our latest project update.",
+          steps: [
+            { ko: "연락드립니다 (이메일 오프닝)", add: "I am reaching out" },
+            { ko: "+ 공유드리기 위해", add: "to share" },
+            { ko: "+ 최신 프로젝트 현황을", add: "our latest project update." }
+          ],
+          point: "reach out to ~ = 영어 비즈니스 이메일·메신저 오프닝 1위 표현"
+        },
+        {
+          no: 2,
+          ko: "핵심 수치 세 가지만 먼저 짚고 세부 내용으로 넘어가겠습니다.",
+          en: "I will highlight three key figures before diving into details.",
+          steps: [
+            { ko: "저는 세 핵심 수치를 강조할게요", add: "I will highlight three key figures" },
+            { ko: "+ 깊이 들어가기 전에", add: "before diving" },
+            { ko: "+ 세부 내용으로", add: "into details." }
+          ],
+          point: "dive into details = 영어 발표 전환 시 가장 자연스러운 동사구"
+        },
+        {
+          no: 3,
+          ko: "불편을 드려 죄송하며 오늘 중으로 해결책을 보내드리겠습니다.",
+          en: "Sorry for the trouble; we will send a fix today.",
+          steps: [
+            { ko: "불편을 드려 죄송해요", add: "Sorry for the trouble;" },
+            { ko: "+ 저희가 해결책을 보낼게요", add: "we will send a fix" },
+            { ko: "+ 오늘 안으로", add: "today." }
+          ],
+          point: "클라이언트 사과 + 구체적 해결 기한(today)을 한 문장에 붙이는 게 핵심"
+        },
+        {
+          no: 4,
+          ko: "최종 승인을 위해 수정된 시안을 첨부해 두었습니다.",
+          en: "I attached the revised draft for your final approval.",
+          steps: [
+            { ko: "수정된 시안을 첨부했어요", add: "I attached the revised draft" },
+            { ko: "+ 귀하의 최종", add: "for your final" },
+            { ko: "+ 승인을 위해", add: "approval." }
+          ],
+          point: "revised draft + final approval = 실무 이메일에서 매일 쓰는 정석 조합"
+        },
+        {
+          no: 5,
+          ko: "추가로 궁금한 점이나 수정 사항이 있으면 언제든 알려주세요.",
+          en: "Please let me know anytime if you need any changes.",
+          steps: [
+            { ko: "언제든 알려주세요", add: "Please let me know anytime" },
+            { ko: "+ 필요하시다면", add: "if you need" },
+            { ko: "+ 어떤 수정 사항이든", add: "any changes." }
+          ],
+          point: "let me know anytime if ~ = 부담 없이 깔끔한 비즈니스 마무리"
+        }
+      ]
     }
   ]
 };

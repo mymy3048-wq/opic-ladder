@@ -551,6 +551,100 @@
       padding: 12px;
       border-radius: 12px;
     }
+
+    /* Input Mode Toggle (Tiles vs Voice) */
+    .input-mode-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mode-pills {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-pills button {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      border: 0;
+      border-radius: 7px;
+      padding: 6px 11px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-pills button.on {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Voice Speaking Mode */
+    .voice-box {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 14px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      text-align: center;
+    }
+    .voice-box.ok { border-color: var(--accent); background: var(--accent-soft); }
+    .voice-box.err { border-color: var(--danger); background: var(--danger-soft); }
+    .voice-prefix {
+      font-family: "Outfit", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    .mic-btn {
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 24px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 123, 108, 0.25);
+      transition: transform 0.1s, background 0.15s;
+    }
+    .mic-btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .mic-btn.listening {
+      background: var(--danger);
+      box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.18);
+      animation: micPulse 1.2s infinite;
+    }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.22); }
+      50% { box-shadow: 0 0 0 11px rgba(220, 38, 38, 0.06); }
+    }
+    .heard-box {
+      font-family: "Outfit", "IBM Plex Sans KR", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      min-height: 24px;
+      line-height: 1.5;
+    }
+    .heard-hint { font-size: 12px; color: var(--muted); }
+    .word-ok { color: var(--accent); font-weight: 700; }
+    .word-miss { color: var(--danger); text-decoration: underline wavy var(--danger); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -561,10 +655,10 @@
         <div class="brand-icon">SL</div>
         <div>
           <div class="brand-title">스피킹 래더</div>
-          <div class="brand-sub">오픽 IH·AL &amp; 영어 면접 3초 어순 확장 드릴</div>
+          <div class="brand-sub">오픽 IH·AL &amp; 영어 면접 · 전자책 전용 3초 스피킹 훈련기</div>
         </div>
       </div>
-      <button id="proBtn" class="pro-pill" type="button">🔒 PRO 해제</button>
+      <button id="proBtn" class="pro-pill" type="button">📘 전자책 인증</button>
     </header>
 
     <!-- Progress -->
@@ -610,11 +704,29 @@
         <button id="skipThink" class="btn sm" type="button">바로 보기</button>
       </div>
 
-      <!-- Answer Builder -->
+      <!-- Input Mode Switcher -->
+      <div class="input-mode-row">
+        <div class="mode-pills" role="group" aria-label="훈련 방식 선택">
+          <button id="modeTilesBtn" class="on" type="button">🧩 블록 조립</button>
+          <button id="modeVoiceBtn" type="button">🎙️ 직접 말하기</button>
+        </div>
+        <span id="voiceTip" style="font-size:11px;color:var(--muted);">직접 입으로 말해 정답을 확인해 보세요</span>
+      </div>
+
+      <!-- Answer Builder (Tiles Mode) -->
       <div class="built" id="built"></div>
 
-      <!-- Word Tiles -->
+      <!-- Word Tiles (Tiles Mode) -->
       <div class="tiles" id="tiles"></div>
+
+      <!-- Voice Speaking Mode -->
+      <div class="voice-box" id="voiceBox" hidden>
+        <div class="voice-prefix" id="voicePrefix" hidden></div>
+        <button id="micBtn" class="mic-btn" type="button">🎙️ 눌러서 영어로 말하기</button>
+        <div class="heard-box" id="heardBox">
+          <span class="heard-hint">버튼을 누르고 위 단계를 영어로 소리 내어 말해보세요.</span>
+        </div>
+      </div>
 
       <!-- Feedback -->
       <div class="msg" id="msg"></div>
@@ -641,34 +753,34 @@
     </div>
   </div>
 
-  <!-- PRO Unlock Modal -->
+  <!-- Ebook Companion Unlock Modal -->
   <div class="modal-bg" id="proModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 id="proModalTitle">스피킹 래더 PRO 전체 해제</h2>
+        <h2 id="proModalTitle">전자책 구매자 전용 전체 해제</h2>
         <button id="closeModal" class="btn sm" type="button">닫기</button>
       </div>
       <p>
-        무료 체험(Unit 01~02 · 10문장)으로 3단계 어순 확장 훈련의 효과를 직접 느껴보셨나요?
-        PRO 이용권으로 <strong>오픽 IH·AL &amp; 외국계 면접 전체 50문장(10유닛)</strong>을 평생 무제한으로 해제하세요.
+        이 웹앱은 <strong>「스피킹 래더 100문장」 전자책 구매자 전용 훈련기</strong>입니다.
+        무료 체험(Unit 01~02 · 10문장) 이후의 전체 유닛은 전자책 PDF 마지막 페이지의 인증 코드로 평생 해제할 수 있습니다.
       </p>
       <ul>
-        <li><strong>오픽 서베이·돌발·롤플레이 25문장</strong> (집·취미·여행·돌발 해결·전화 문의)</li>
-        <li><strong>외국계 영어 면접 &amp; 실무 회의 15문장</strong> (STAR 성과·약점 대처·갈등·회의)</li>
-        <li><strong>전 문장 원어민 TTS 음성 + 감점 방지 스피킹 포인트</strong> 무제한 복습</li>
+        <li><strong>PDF 전자책 100문장</strong> (오픽 IH·AL 50문장 + 외국계 영어 면접 50문장)</li>
+        <li><strong>전용 웹앱 평생 이용권 포함</strong> (블록 조립 + 🎙️ 직접 말하기 음성인식 모드)</li>
+        <li><strong>전 문장 원어민 Neural 음성 + 감점 방지 스피킹 포인트</strong> 무제한 복습</li>
       </ul>
 
       <a id="buyLink" href="#" target="_blank" rel="noopener noreferrer" class="buy-link">
-        평생 이용권 구매하기 (19,000원) →
+        전자책 + 전용 웹앱 패키지 보기 (12,900원) →
       </a>
 
       <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
         <label for="codeInput" style="font-size:12px;font-weight:700;color:var(--muted);">
-          이미 이용권 코드를 받으셨나요?
+          전자책 구매자 인증 코드 입력
         </label>
         <div class="code-row">
           <input id="codeInput" type="text" placeholder="예: OPIC-PRO-2026" autocomplete="off" />
-          <button id="unlockBtn" class="btn pri" type="button">해제</button>
+          <button id="unlockBtn" class="btn pri" type="button">인증</button>
         </div>
         <div id="codeMsg" class="msg" style="font-size:12px;"></div>
       </div>
@@ -676,17 +788,20 @@
   </div>
 
   <script src="voice.js?v=6"></script>
-  <script src="data.js?v=4"></script>
+  <script src="data.js?v=5"></script>
   <script>
     (function () {
       const DATA = window.SPEAKING_LADDER_DATA;
       const STORAGE_DONE = "sl_done_v1";
       const STORAGE_PRO = "sl_pro_v1";
+      const STORAGE_INPUT_MODE = "sl_input_mode_v1";
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
       let isPro = localStorage.getItem(STORAGE_PRO) === "1";
       let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || "[]"));
 
       let mode = "drill"; // 'drill' | 'review'
+      let inputMode = localStorage.getItem(STORAGE_INPUT_MODE) === "voice" ? "voice" : "tiles";
       let unitIdx = 0;
       let sentIdx = 0;
       let stepIdx = 0;
@@ -694,6 +809,9 @@
       let maskEn = false;
       let thinkHandle = null;
       let isReadingIntro = false;
+      let activeRec = null;
+      let isListening = false;
+      let voiceHintLevel = 0;
 
       let targetWords = [];
       let prefixText = "";
@@ -823,10 +941,10 @@
 
         const pb = $("proBtn");
         if (isPro) {
-          pb.textContent = "✓ PRO 활성화됨";
+          pb.textContent = "✓ 전자책 인증됨";
           pb.classList.add("active");
         } else {
-          pb.textContent = "🔒 PRO 해제";
+          pb.textContent = "📘 전자책 인증";
           pb.classList.remove("active");
         }
       }
@@ -842,7 +960,7 @@
           btn.innerHTML = `
             <div class="chip-top">
               <span>${u.code}</span>
-              ${u.free ? '<span class="badge-free">무료</span>' : locked ? '<span class="badge-pro">🔒 PRO</span>' : '<span class="badge-free">PRO</span>'}
+              ${u.free ? '<span class="badge-free">무료</span>' : locked ? '<span class="badge-pro">📘 전자책</span>' : '<span class="badge-free">열림</span>'}
             </div>
             <div class="chip-title">${u.title}</div>
             <div class="chip-track">${u.track} · ${u.level}</div>
@@ -861,6 +979,179 @@
         });
       }
 
+      function stopListening() {
+        if (activeRec) {
+          try {
+            activeRec.onresult = null;
+            activeRec.onerror = null;
+            activeRec.onend = null;
+            activeRec.abort();
+          } catch (e) {
+            // ignore abort errors
+          }
+          activeRec = null;
+        }
+        isListening = false;
+        const mb = $("micBtn");
+        if (mb) {
+          mb.classList.remove("listening");
+          mb.textContent = "🎙️ 눌러서 영어로 말하기";
+        }
+      }
+
+      function syncInputArea(revealInteractive) {
+        const isVoice = inputMode === "voice";
+        $("modeTilesBtn").classList.toggle("on", !isVoice);
+        $("modeVoiceBtn").classList.toggle("on", isVoice);
+        $("voiceTip").textContent = isVoice
+          ? "앞 문장 전체 또는 이어질 조각만 말해도 인식됩니다"
+          : "함정 단어를 피해 어순을 먼저 익히고 말하기로 넘어가세요";
+
+        $("built").hidden = isVoice;
+        $("tiles").hidden = isVoice || !revealInteractive;
+        $("voiceBox").hidden = !isVoice || !revealInteractive;
+        $("undoBtn").disabled = isVoice;
+        if (!stepSolved) {
+          $("checkBtn").textContent = isVoice ? "🎙️ 말하기" : "확인";
+        }
+      }
+
+      function normalizeSpeech(str) {
+        const numMap = {
+          "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four",
+          "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine",
+          "10": "ten", "12": "twelve", "15": "fifteen", "20": "twenty",
+          "30": "thirty", "40": "forty", "50": "fifty", "100": "hundred"
+        };
+        const contr = [
+          [/\bi've\b/g, "i have"], [/\bi'm\b/g, "i am"], [/\bi'll\b/g, "i will"],
+          [/\bi'd\b/g, "i would"], [/\bit's\b/g, "it is"], [/\bthat's\b/g, "that is"],
+          [/\bthere's\b/g, "there is"], [/\bwe're\b/g, "we are"], [/\bthey're\b/g, "they are"],
+          [/\byou're\b/g, "you are"], [/\bdon't\b/g, "do not"], [/\bdoesn't\b/g, "does not"],
+          [/\bdidn't\b/g, "did not"], [/\bcan't\b/g, "can not"], [/\bcannot\b/g, "can not"],
+          [/\bwon't\b/g, "will not"], [/\bwouldn't\b/g, "would not"], [/\bshouldn't\b/g, "should not"],
+          [/\bcouldn't\b/g, "could not"], [/\bisn't\b/g, "is not"], [/\baren't\b/g, "are not"],
+          [/\bwasn't\b/g, "was not"], [/\bweren't\b/g, "were not"], [/\bhaven't\b/g, "have not"],
+          [/\bhasn't\b/g, "has not"], [/\blet's\b/g, "let us"]
+        ];
+        let s = (str || "").toLowerCase().replace(/[’`]/g, "'");
+        contr.forEach(([re, rep]) => { s = s.replace(re, rep); });
+        return s
+          .replace(/[^a-z0-9\s]/g, " ")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((w) => numMap[w] || w);
+      }
+
+      function scoreWordMatch(spokenWords, expectedWords) {
+        if (!expectedWords.length) return { ratio: 0, matchedFlags: [] };
+        const pool = spokenWords.slice();
+        const flags = expectedWords.map((ew) => {
+          const i = pool.indexOf(ew);
+          if (i !== -1) {
+            pool.splice(i, 1);
+            return true;
+          }
+          return false;
+        });
+        const hits = flags.filter(Boolean).length;
+        return { ratio: hits / expectedWords.length, matchedFlags: flags };
+      }
+
+      function evaluateSpeech(transcript) {
+        const s = currentSent();
+        const st = s.steps[stepIdx];
+        const fullEn = stepFullEn(s, stepIdx);
+        const spokenWords = normalizeSpeech(transcript);
+        const chunkExpected = normalizeSpeech(st.add);
+        const fullExpected = normalizeSpeech(fullEn);
+
+        const chunkRes = scoreWordMatch(spokenWords, chunkExpected);
+        const fullRes = scoreWordMatch(spokenWords, fullExpected);
+        const bestRatio = Math.max(chunkRes.ratio, fullRes.ratio);
+        const passThreshold = chunkExpected.length <= 2 ? 0.99 : 0.78;
+
+        if (bestRatio >= passThreshold) {
+          $("voiceBox").className = "voice-box ok";
+          $("heardBox").innerHTML = `<span class="word-ok">“${transcript}”</span>`;
+          markStepSolved();
+        } else {
+          $("voiceBox").className = "voice-box err";
+          $("heardBox").innerHTML = `인식됨: <strong>“${transcript}”</strong><div class="heard-hint" style="margin-top:4px;">다시 또박또박 말하거나 힌트를 눌러 확인해 보세요.</div>`;
+          $("msg").className = "msg err";
+          $("msg").textContent = "조금 달라요! 마이크를 다시 눌러 도전하거나 블록 모드로 전환해 보세요.";
+        }
+      }
+
+      function startListening() {
+        if (stepSolved) return;
+        if (!SpeechRec) {
+          $("heardBox").innerHTML = `<span class="word-miss">이 브라우저는 음성 인식을 지원하지 않습니다.</span><div class="heard-hint">Chrome·Edge·Safari를 사용하거나 ‘블록 조립’ 모드로 훈련하세요.</div>`;
+          return;
+        }
+        if (isListening) {
+          stopListening();
+          return;
+        }
+        clearThink();
+        if (window.stopSpeaking) window.stopSpeaking();
+        syncInputArea(true);
+
+        const rec = new SpeechRec();
+        rec.lang = "en-US";
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        activeRec = rec;
+        isListening = true;
+
+        $("voiceBox").className = "voice-box";
+        $("micBtn").classList.add("listening");
+        $("micBtn").textContent = "⏹ 듣는 중... 영어로 말하세요";
+        $("heardBox").innerHTML = `<span class="heard-hint">듣고 있습니다...</span>`;
+        $("msg").textContent = "";
+
+        let latestTranscript = "";
+        rec.onresult = (ev) => {
+          let text = "";
+          let isFinal = false;
+          for (let i = 0; i < ev.results.length; i++) {
+            text += ev.results[i][0].transcript;
+            if (ev.results[i].isFinal) isFinal = true;
+          }
+          latestTranscript = text.trim();
+          if (latestTranscript) {
+            $("heardBox").textContent = `“${latestTranscript}”`;
+          }
+          if (isFinal && latestTranscript) {
+            stopListening();
+            evaluateSpeech(latestTranscript);
+          }
+        };
+        rec.onerror = (ev) => {
+          stopListening();
+          const errMsg = ev.error === "not-allowed"
+            ? "마이크 권한이 거부되었습니다. 브라우저 주소창에서 마이크를 허용해 주세요."
+            : ev.error === "no-speech"
+            ? "목소리가 들리지 않았습니다. 버튼을 누르고 바로 말해보세요."
+            : `음성 인식 오류(${ev.error}). 다시 시도해 주세요.`;
+          $("heardBox").innerHTML = `<span class="word-miss">${errMsg}</span>`;
+        };
+        rec.onend = () => {
+          if (isListening) {
+            stopListening();
+            if (latestTranscript) {
+              evaluateSpeech(latestTranscript);
+            }
+          }
+        };
+        try {
+          rec.start();
+        } catch (e) {
+          stopListening();
+        }
+      }
+
       function setFocusPhase(isReading) {
         const koEl = $("koTarget");
         const lad = $("ladder");
@@ -872,6 +1163,7 @@
       }
 
       function clearThink() {
+        stopListening();
         if (thinkHandle) {
           clearInterval(thinkHandle);
           thinkHandle = null;
@@ -887,17 +1179,19 @@
 
       function startCountdown() {
         setFocusPhase(false);
-        $("tiles").hidden = true;
+        syncInputArea(false);
         $("thinkBox").classList.remove("reading");
         $("thinkBox").hidden = false;
-        $("thinkText").textContent = "블록 없이 먼저 입으로 말해보세요!";
+        $("thinkText").textContent = inputMode === "voice"
+          ? "3초 뒤 마이크가 열립니다. 먼저 속으로 떠올려 보세요!"
+          : "블록 없이 먼저 입으로 말해보세요!";
         let left = 3;
         $("thinkSec").textContent = String(left);
         thinkHandle = setInterval(() => {
           left -= 1;
           if (left <= 0) {
             clearThink();
-            $("tiles").hidden = false;
+            syncInputArea(true);
           } else {
             $("thinkSec").textContent = String(left);
           }
@@ -908,6 +1202,7 @@
         clearThink();
         pickedIndices = [];
         stepSolved = false;
+        voiceHintLevel = 0;
         const u = currentUnit();
         const s = currentSent();
         const st = s.steps[stepIdx];
@@ -948,17 +1243,27 @@
             .concat(distractors.map((w, i) => ({ w, id: 100 + i, trap: true })))
         );
 
+        // Reset voice box UI
+        $("voiceBox").className = "voice-box";
+        if (prefixText) {
+          $("voicePrefix").textContent = `${prefixText}  +  ...`;
+          $("voicePrefix").hidden = false;
+        } else {
+          $("voicePrefix").hidden = true;
+        }
+        $("heardBox").innerHTML = `<span class="heard-hint">버튼을 누르고 위 단계를 영어로 소리 내어 말해보세요.</span>`;
+
         $("msg").textContent = "";
         $("msg").className = "msg";
         $("pointBox").hidden = true;
-        $("checkBtn").textContent = "확인";
+        $("checkBtn").textContent = inputMode === "voice" ? "🎙️ 말하기" : "확인";
 
         renderBuilder();
 
         if (shouldReadKoIntro) {
           isReadingIntro = true;
           setFocusPhase(true);
-          $("tiles").hidden = true;
+          syncInputArea(false);
           $("thinkBox").classList.add("reading");
           $("thinkBox").hidden = false;
           $("thinkSec").textContent = "🔊";
@@ -972,7 +1277,7 @@
           startCountdown();
         } else {
           setFocusPhase(false);
-          $("tiles").hidden = false;
+          syncInputArea(true);
         }
       }
 
@@ -1027,10 +1332,49 @@
         });
       }
 
-      function handleCheck() {
+      function markStepSolved() {
         const u = currentUnit();
         const s = currentSent();
         const st = s.steps[stepIdx];
+        const fullEn = stepFullEn(s, stepIdx);
+
+        stepSolved = true;
+        if (inputMode === "tiles") $("built").classList.add("ok");
+        else $("voiceBox").classList.add("ok");
+        $("msg").className = "msg ok";
+        const isFinalStep = stepIdx === s.steps.length - 1;
+        $("msg").textContent = isFinalStep
+          ? "완벽합니다! 완성 문장을 소리 내어 따라 읽어보세요."
+          : "정답! 방금 문장 뒤에 다음 조각만 이어 붙여보세요.";
+        window.speakEnglish(fullEn, audioPath(u, s, `s${stepIdx}`));
+
+        if (isFinalStep) {
+          doneSet.add(sentKey(u, s));
+          localStorage.setItem(STORAGE_DONE, JSON.stringify([...doneSet]));
+          updateProgress();
+          $("pointBox").innerHTML = `<strong>🎯 고득점 스피킹 포인트</strong>${s.point}`;
+          $("pointBox").hidden = false;
+          $("checkBtn").textContent = sentIdx < u.sentences.length - 1 ? "다음 문장 →" : "다음 유닛 →";
+        } else {
+          $("checkBtn").textContent = `STEP ${stepIdx + 2} 이어 붙이기 →`;
+        }
+
+        // Re-render ladder to reveal solved step
+        const ladItems = $("ladder").children;
+        if (ladItems[stepIdx]) {
+          ladItems[stepIdx].classList.add("done");
+          if (!ladItems[stepIdx].querySelector(".step-en")) {
+            const enDiv = document.createElement("div");
+            enDiv.className = "step-en";
+            enDiv.textContent = stepIdx === 0 ? st.add : "+ " + st.add;
+            ladItems[stepIdx].firstElementChild.appendChild(enDiv);
+          }
+        }
+      }
+
+      function handleCheck() {
+        const u = currentUnit();
+        const s = currentSent();
 
         if (stepSolved) {
           if (stepIdx < s.steps.length - 1) {
@@ -1059,43 +1403,17 @@
           return;
         }
 
+        if (inputMode === "voice") {
+          startListening();
+          return;
+        }
+
         clearThink();
-        $("tiles").hidden = false;
+        syncInputArea(true);
 
         const userChunk = pickedIndices.map((idx) => poolWords[idx].w).join(" ");
-        const fullEn = stepFullEn(s, stepIdx);
         if (userChunk === targetWords.join(" ")) {
-          stepSolved = true;
-          $("built").classList.add("ok");
-          $("msg").className = "msg ok";
-          const isFinalStep = stepIdx === s.steps.length - 1;
-          $("msg").textContent = isFinalStep
-            ? "완벽합니다! 완성 문장을 소리 내어 따라 읽어보세요."
-            : "정답! 방금 문장 뒤에 다음 조각만 이어 붙여보세요.";
-          window.speakEnglish(fullEn, audioPath(u, s, `s${stepIdx}`));
-
-          if (isFinalStep) {
-            doneSet.add(sentKey(u, s));
-            localStorage.setItem(STORAGE_DONE, JSON.stringify([...doneSet]));
-            updateProgress();
-            $("pointBox").innerHTML = `<strong>🎯 고득점 스피킹 포인트</strong>${s.point}`;
-            $("pointBox").hidden = false;
-            $("checkBtn").textContent = sentIdx < u.sentences.length - 1 ? "다음 문장 →" : "다음 유닛 →";
-          } else {
-            $("checkBtn").textContent = `STEP ${stepIdx + 2} 이어 붙이기 →`;
-          }
-
-          // Re-render ladder to reveal solved step
-          const ladItems = $("ladder").children;
-          if (ladItems[stepIdx]) {
-            ladItems[stepIdx].classList.add("done");
-            if (!ladItems[stepIdx].querySelector(".step-en")) {
-              const enDiv = document.createElement("div");
-              enDiv.className = "step-en";
-              enDiv.textContent = stepIdx === 0 ? st.add : "+ " + st.add;
-              ladItems[stepIdx].firstElementChild.appendChild(enDiv);
-            }
-          }
+          markStepSolved();
         } else {
           $("built").classList.add("err");
           $("msg").className = "msg err";
@@ -1106,7 +1424,15 @@
       function handleHint() {
         if (stepSolved) return;
         clearThink();
-        $("tiles").hidden = false;
+        syncInputArea(true);
+
+        if (inputMode === "voice") {
+          voiceHintLevel = Math.min(targetWords.length, voiceHintLevel + 1);
+          const revealed = targetWords.slice(0, voiceHintLevel).join(" ");
+          const masked = targetWords.slice(voiceHintLevel).map(() => "___").join(" ");
+          $("heardBox").innerHTML = `<span class="word-ok">${revealed}</span>${masked ? " " + masked : ""}<div class="heard-hint" style="margin-top:4px;">힌트를 보고 마이크를 눌러 말해보세요!</div>`;
+          return;
+        }
 
         // Keep correct prefix, remove wrong suffix, then add next correct word
         let validLen = 0;
@@ -1193,13 +1519,26 @@
         $("timerToggle").textContent = `3초 생각: ${useTimer ? "켜짐" : "꺼짐"}`;
         if (!useTimer) {
           clearThink();
-          $("tiles").hidden = false;
+          syncInputArea(true);
         }
       };
       $("skipThink").onclick = () => {
         clearThink();
-        $("tiles").hidden = false;
+        syncInputArea(true);
       };
+      $("modeTilesBtn").onclick = () => {
+        stopListening();
+        inputMode = "tiles";
+        localStorage.setItem(STORAGE_INPUT_MODE, inputMode);
+        syncInputArea($("thinkBox").hidden);
+      };
+      $("modeVoiceBtn").onclick = () => {
+        stopListening();
+        inputMode = "voice";
+        localStorage.setItem(STORAGE_INPUT_MODE, inputMode);
+        syncInputArea($("thinkBox").hidden);
+      };
+      $("micBtn").onclick = startListening;
       $("speakBtn").onclick = () =>
         window.speakEnglish(
           stepFullEn(currentSent(), stepIdx),
