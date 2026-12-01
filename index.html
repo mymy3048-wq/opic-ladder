@@ -965,6 +965,8 @@
       let isReadingIntro = false;
       let activeRec = null;
       let isListening = false;
+      let recSeq = 0;
+      let recStartTimer = null;
       let voiceHintLevel = 0;
 
       let targetWords = [];
@@ -1146,17 +1148,24 @@
         });
       }
 
-      function stopListening() {
+      function stopListening(graceful) {
+        recSeq += 1;
+        if (recStartTimer) {
+          clearTimeout(recStartTimer);
+          recStartTimer = null;
+        }
         if (activeRec) {
-          try {
-            activeRec.onresult = null;
-            activeRec.onerror = null;
-            activeRec.onend = null;
-            activeRec.abort();
-          } catch (e) {
-            // ignore abort errors
-          }
+          const r = activeRec;
           activeRec = null;
+          try {
+            r.onresult = null;
+            r.onerror = null;
+            r.onend = null;
+            if (graceful) r.stop();
+            else r.abort();
+          } catch (e) {
+            // ignore stop/abort errors
+          }
         }
         isListening = false;
         const mb = $("micBtn");
@@ -1221,11 +1230,93 @@
           .map((w) => numMap[w] || w);
       }
 
+      const ASR_ALIASES = {
+        i: ["eye", "aye", "hi"],
+        have: ["half", "of", "ive"],
+        worked: ["walked", "work", "word", "world", "woked"],
+        firm: ["from", "form", "farm", "phone", "fun"],
+        for: ["four", "far", "fore"],
+        three: ["tree", "free", "tri"],
+        years: ["ears", "year", "here", "yours"],
+        at: ["add", "it", "hat"],
+        an: ["and", "a", "in", "on"],
+        a: ["an", "uh", "the"],
+        it: ["at", "eat", "id"],
+        to: ["two", "too", "do"],
+        into: ["in", "to", "onto"],
+        with: ["width", "we", "will"],
+        daily: ["deli", "delay", "daly"],
+        team: ["tim", "theme", "teen"],
+        busy: ["bizi", "easy", "dizzy"],
+        kind: ["find", "kinda", "pine"],
+        turn: ["ton", "ten", "torn"],
+        fixes: ["fix", "sixes", "faces"],
+        saved: ["save", "safe"],
+        five: ["file", "fine"],
+        hours: ["ours", "our", "house"],
+        weekly: ["weakly", "quickly"],
+        live: ["leave", "life", "love"],
+        cozy: ["cosy", "crazy", "rosy"],
+        cafe: ["coffee", "copy"],
+        vibe: ["five", "wife", "by"],
+        book: ["look", "cook"],
+        staff: ["stuff", "stop"],
+        rely: ["reply", "really"],
+        apps: ["abs", "acts", "app"],
+        fit: ["feet", "bit", "pit"],
+        beat: ["bit", "meet", "eat"],
+        poured: ["board", "port", "pour"],
+        grabbed: ["grab", "crab"],
+        flag: ["black", "flat"],
+        flagged: ["flag", "flaked"],
+        ship: ["sheep", "chip", "cheap"],
+        draft: ["craft", "drive"],
+      };
+
+      function levenshtein(a, b) {
+        if (a === b) return 0;
+        const m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        const dp = Array.from({ length: m + 1 }, (_, i) => i);
+        for (let j = 1; j <= n; j++) {
+          let prev = dp[0];
+          dp[0] = j;
+          for (let i = 1; i <= m; i++) {
+            const tmp = dp[i];
+            dp[i] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[i], dp[i - 1]);
+            prev = tmp;
+          }
+        }
+        return dp[m];
+      }
+
+      function wordsSimilar(spoken, expected) {
+        if (spoken === expected) return true;
+        const aliases = ASR_ALIASES[expected];
+        if (aliases && aliases.includes(spoken)) return true;
+        // Strip common inflection differences (s/ed)
+        if (expected.length >= 4 && (spoken + "s" === expected || spoken + "ed" === expected || spoken + "d" === expected || expected + "s" === spoken)) {
+          return true;
+        }
+        const dist = levenshtein(spoken, expected);
+        if (expected.length >= 7 && dist <= 2) return true;
+        if (expected.length >= 4 && dist <= 1) return true;
+        return false;
+      }
+
       function scoreWordMatch(spokenWords, expectedWords) {
         if (!expectedWords.length) return { ratio: 0, matchedFlags: [] };
         const pool = spokenWords.slice();
         const flags = expectedWords.map((ew) => {
-          const i = pool.indexOf(ew);
+          // Exact match first
+          let i = pool.indexOf(ew);
+          if (i !== -1) {
+            pool.splice(i, 1);
+            return true;
+          }
+          // Phonetic / fuzzy match second
+          i = pool.findIndex((sw) => wordsSimilar(sw, ew));
           if (i !== -1) {
             pool.splice(i, 1);
             return true;
@@ -1236,24 +1327,47 @@
         return { ratio: hits / expectedWords.length, matchedFlags: flags };
       }
 
-      function evaluateSpeech(transcript) {
+      function snapTranscriptToPool(transcript, referenceWords) {
+        const spoken = normalizeSpeech(transcript);
+        if (!spoken.length) return transcript;
+        const snapped = spoken.map((sw) => {
+          const exact = referenceWords.find((rw) => rw === sw);
+          if (exact) return exact;
+          const fuzzy = referenceWords.find((rw) => wordsSimilar(sw, rw));
+          return fuzzy || sw;
+        });
+        return snapped.join(" ");
+      }
+
+      function evaluateSpeech(alternatives) {
+        const alts = Array.isArray(alternatives) ? alternatives.filter(Boolean) : [alternatives].filter(Boolean);
+        if (!alts.length) return;
+
         const s = currentSent();
         const st = s.steps[stepIdx];
         const fullEn = stepFullEn(s, stepIdx);
-        const spokenWords = normalizeSpeech(transcript);
+        const refWords = normalizeSpeech(
+          [prefixText, st.add, s.en].concat(poolWords.map((p) => p.w)).join(" ")
+        );
 
         // Final completed full-sentence speaking check!
         if (stepSolved && stepIdx === s.steps.length - 1) {
           const fullExpected = normalizeSpeech(s.en);
-          const fullRes = scoreWordMatch(spokenWords, fullExpected);
-          if (fullRes.ratio >= 0.78) {
+          let bestAlt = alts[0];
+          let bestRatio = -1;
+          for (const alt of alts) {
+            const r = scoreWordMatch(normalizeSpeech(alt), fullExpected).ratio;
+            if (r > bestRatio) { bestRatio = r; bestAlt = alt; }
+          }
+          const shown = snapTranscriptToPool(bestAlt, fullExpected);
+          if (bestRatio >= 0.72) {
             $("voiceBox").className = "voice-box ok";
-            $("heardBox").innerHTML = `<span class="word-ok">✓ “${transcript}”</span>`;
+            $("heardBox").innerHTML = `<span class="word-ok">✓ “${shown}”</span>`;
             $("msg").className = "msg ok";
             $("msg").textContent = "완벽합니다! 완성된 전체 문장을 자연스럽게 말했어요! 🎉";
           } else {
             $("voiceBox").className = "voice-box err";
-            $("heardBox").innerHTML = `인식됨: <strong>“${transcript}”</strong><div class="heard-hint" style="margin-top:4px;">위 완성 문장을 처음부터 끝까지 이어서 한 번 더 말해보세요!</div>`;
+            $("heardBox").innerHTML = `인식됨: <strong>“${shown}”</strong><div class="heard-hint" style="margin-top:4px;">위 완성 문장을 처음부터 끝까지 이어서 한 번 더 말해보세요!</div>`;
             $("msg").className = "msg err";
             $("msg").textContent = "조금 달라요! 다시 말해보거나 아래 버튼으로 다음 문장으로 넘어가도 됩니다.";
           }
@@ -1263,20 +1377,29 @@
         const chunkExpected = normalizeSpeech(st.add);
         const fullExpected = normalizeSpeech(fullEn);
 
-        const chunkRes = scoreWordMatch(spokenWords, chunkExpected);
-        const fullRes = scoreWordMatch(spokenWords, fullExpected);
-        const bestRatio = Math.max(chunkRes.ratio, fullRes.ratio);
-        const passThreshold = chunkExpected.length <= 2 ? 0.99 : 0.78;
+        let bestAlt = alts[0];
+        let bestRatio = -1;
+        for (const alt of alts) {
+          const sw = normalizeSpeech(alt);
+          const r = Math.max(
+            scoreWordMatch(sw, chunkExpected).ratio,
+            scoreWordMatch(sw, fullExpected).ratio
+          );
+          if (r > bestRatio) { bestRatio = r; bestAlt = alt; }
+        }
+
+        const passThreshold = chunkExpected.length <= 2 ? 0.99 : 0.72;
+        const shown = snapTranscriptToPool(bestAlt, refWords);
 
         if (bestRatio >= passThreshold) {
           $("voiceBox").className = "voice-box ok";
-          $("heardBox").innerHTML = `<span class="word-ok">“${transcript}”</span>`;
+          $("heardBox").innerHTML = `<span class="word-ok">“${shown}”</span>`;
           markStepSolved();
         } else {
           $("voiceBox").className = "voice-box err";
-          $("heardBox").innerHTML = `인식됨: <strong>“${transcript}”</strong><div class="heard-hint" style="margin-top:4px;">다시 또박또박 말하거나 힌트를 눌러 확인해 보세요.</div>`;
+          $("heardBox").innerHTML = `인식됨: <strong>“${shown}”</strong><div class="heard-hint" style="margin-top:4px;">후보 단어에 맞춰 다시 또박또박 말하거나 힌트를 눌러 보세요.</div>`;
           $("msg").className = "msg err";
-          $("msg").textContent = "조금 달라요! 마이크를 다시 눌러 도전하거나 블록 모드로 전환해 보세요.";
+          $("msg").textContent = "조금 달라요! 마이크를 다시 눌러 도전하거나 힌트를 눌러 보세요.";
         }
       }
 
@@ -1289,20 +1412,15 @@
           return;
         }
         if (isListening) {
-          stopListening();
+          stopListening(true);
           return;
         }
         clearThink();
         if (window.stopSpeaking) window.stopSpeaking();
         syncInputArea(true);
 
-        const rec = new SpeechRec();
-        rec.lang = "en-US";
-        rec.interimResults = true;
-        rec.maxAlternatives = 1;
-        activeRec = rec;
+        const mySeq = ++recSeq;
         isListening = true;
-
         $("voiceBox").className = "voice-box";
         $("micBtn").classList.add("listening");
         $("micBtn").textContent = isFinalPractice
@@ -1313,45 +1431,75 @@
         }</span>`;
         if (!isFinalPractice) $("msg").textContent = "";
 
-        let latestTranscript = "";
-        rec.onresult = (ev) => {
-          let text = "";
-          let isFinal = false;
-          for (let i = 0; i < ev.results.length; i++) {
-            text += ev.results[i][0].transcript;
-            if (ev.results[i].isFinal) isFinal = true;
-          }
-          latestTranscript = text.trim();
-          if (latestTranscript) {
-            $("heardBox").textContent = `“${latestTranscript}”`;
-          }
-          if (isFinal && latestTranscript) {
-            stopListening();
-            evaluateSpeech(latestTranscript);
-          }
-        };
-        rec.onerror = (ev) => {
-          stopListening();
-          const errMsg = ev.error === "not-allowed"
-            ? "마이크 권한이 거부되었습니다. 브라우저 주소창에서 마이크를 허용해 주세요."
-            : ev.error === "no-speech"
-            ? "목소리가 들리지 않았습니다. 버튼을 누르고 바로 말해보세요."
-            : `음성 인식 오류(${ev.error}). 다시 시도해 주세요.`;
-          $("heardBox").innerHTML = `<span class="word-miss">${errMsg}</span>`;
-        };
-        rec.onend = () => {
-          if (isListening) {
-            stopListening();
-            if (latestTranscript) {
-              evaluateSpeech(latestTranscript);
+        // Short 120ms reset delay so Chrome's previous mic stream fully releases before starting fresh
+        recStartTimer = setTimeout(() => {
+          recStartTimer = null;
+          if (mySeq !== recSeq) return;
+
+          const rec = new SpeechRec();
+          rec.lang = "en-US";
+          rec.continuous = false;
+          rec.interimResults = true;
+          rec.maxAlternatives = 5;
+          activeRec = rec;
+
+          let latestAlts = [];
+          let handled = false;
+
+          rec.onresult = (ev) => {
+            if (mySeq !== recSeq || handled) return;
+            let isFinal = false;
+            const altSet = [];
+            const lastRes = ev.results[ev.results.length - 1];
+            if (lastRes && lastRes.isFinal) isFinal = true;
+
+            // Build top transcript across results + collect all alternatives from final result
+            let primary = "";
+            for (let i = 0; i < ev.results.length; i++) {
+              primary += (i ? " " : "") + ev.results[i][0].transcript;
             }
+            if (primary.trim()) altSet.push(primary.trim());
+            if (lastRes) {
+              for (let k = 0; k < lastRes.length; k++) {
+                const t = (lastRes[k].transcript || "").trim();
+                if (t && !altSet.includes(t)) altSet.push(t);
+              }
+            }
+            latestAlts = altSet;
+            if (latestAlts[0]) {
+              $("heardBox").textContent = `“${latestAlts[0]}”`;
+            }
+            if (isFinal && latestAlts.length) {
+              handled = true;
+              stopListening(true);
+              evaluateSpeech(latestAlts);
+            }
+          };
+          rec.onerror = (ev) => {
+            if (mySeq !== recSeq || handled) return;
+            handled = true;
+            stopListening(false);
+            const errMsg = ev.error === "not-allowed"
+              ? "마이크 권한이 거부되었습니다. 브라우저 주소창에서 마이크를 허용해 주세요."
+              : ev.error === "no-speech"
+              ? "목소리가 들리지 않았습니다. 버튼을 누르고 바로 말해보세요."
+              : `음성 인식 오류(${ev.error}). 다시 시도해 주세요.`;
+            $("heardBox").innerHTML = `<span class="word-miss">${errMsg}</span>`;
+          };
+          rec.onend = () => {
+            if (mySeq !== recSeq || handled) return;
+            handled = true;
+            stopListening(true);
+            if (latestAlts.length) {
+              evaluateSpeech(latestAlts);
+            }
+          };
+          try {
+            rec.start();
+          } catch (e) {
+            if (mySeq === recSeq) stopListening(false);
           }
-        };
-        try {
-          rec.start();
-        } catch (e) {
-          stopListening();
-        }
+        }, 120);
       }
 
       function setFocusPhase(isReading) {
