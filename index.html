@@ -675,7 +675,7 @@
     </div>
   </div>
 
-  <script src="voice.js?v=5"></script>
+  <script src="voice.js?v=6"></script>
   <script src="data.js?v=4"></script>
   <script>
     (function () {
@@ -813,6 +813,7 @@
       function currentUnit() { return DATA.units[unitIdx]; }
       function currentSent() { return currentUnit().sentences[sentIdx]; }
       function sentKey(u, s) { return `${u.id}_${s.no}`; }
+      function audioPath(u, s, tag) { return `audio/${u.id}_${s.no}_${tag}.mp3`; }
 
       function updateProgress() {
         const total = DATA.units.reduce((acc, u) => acc + u.sentences.length, 0);
@@ -933,7 +934,7 @@
             ${isDone ? `<button class="btn sm" type="button" data-say="${idx}">🔊</button>` : ""}
           `;
           const sb = div.querySelector("[data-say]");
-          if (sb) sb.onclick = () => window.speakEnglish(fullEn);
+          if (sb) sb.onclick = () => window.speakEnglish(fullEn, audioPath(u, s, `s${idx}`));
           lad.appendChild(div);
         });
 
@@ -966,7 +967,7 @@
             if (!isReadingIntro) return;
             isReadingIntro = false;
             startCountdown();
-          });
+          }, audioPath(u, s, "ko"));
         } else if (useTimer) {
           startCountdown();
         } else {
@@ -1071,7 +1072,7 @@
           $("msg").textContent = isFinalStep
             ? "완벽합니다! 완성 문장을 소리 내어 따라 읽어보세요."
             : "정답! 방금 문장 뒤에 다음 조각만 이어 붙여보세요.";
-          window.speakEnglish(fullEn);
+          window.speakEnglish(fullEn, audioPath(u, s, `s${stepIdx}`));
 
           if (isFinalStep) {
             doneSet.add(sentKey(u, s));
@@ -1144,7 +1145,8 @@
           `;
           const enEl = div.querySelector(".rev-en");
           enEl.onclick = () => enEl.classList.toggle("masked");
-          div.querySelector("button").onclick = () => window.speakEnglish(s.en);
+          div.querySelector("button").onclick = () =>
+            window.speakEnglish(s.en, audioPath(u, s, `s${s.steps.length - 1}`));
           list.appendChild(div);
         });
       }
@@ -1198,7 +1200,11 @@
         clearThink();
         $("tiles").hidden = false;
       };
-      $("speakBtn").onclick = () => window.speakEnglish(stepFullEn(currentSent(), stepIdx));
+      $("speakBtn").onclick = () =>
+        window.speakEnglish(
+          stepFullEn(currentSent(), stepIdx),
+          audioPath(currentUnit(), currentSent(), `s${stepIdx}`)
+        );
       $("prevBtn").onclick = () => {
         if (sentIdx > 0) {
           sentIdx -= 1;
