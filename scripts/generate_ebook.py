@@ -1,6 +1,10 @@
-"""Generate TWO separate commercial-grade A4 PDF ebooks from data.js:
-  1. ebook/스피킹래더_오픽_IH_AL_15문제_실전콤보.pdf  (Main: OPIc 11 units / 55 sentences)
-  2. ebook/스피킹래더_외국계_영어면접_실무.pdf         (Second: Interview 9 units / 45 sentences)
+"""Generate TWO commercial-grade A4 PDF ebooks from data.js + ebook_expansions.py:
+  1. ebook/스피킹래더_오픽_IH_AL_15문제_실전콤보.pdf  (27 pages: OPIc 11 units × 2p + front/cheat/back)
+  2. ebook/스피킹래더_외국계_영어면접_실무.pdf         (23 pages: Interview 9 units × 2p + front/cheat/back)
+
+Each unit spans 2 full A4 pages:
+  - Page A (IM~IH): 5 short core sentences + 3-step ladder + speaking points
+  - Page B (IH~AL): Real exam prompt + 4~5 sentence long-form model answer + substitution table
 
 Usage:
   python scripts/generate_ebook.py
@@ -11,6 +15,8 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+
+from ebook_expansions import UNIT_EXPANSIONS
 
 ROOT = Path(__file__).resolve().parent.parent
 EBOOK_DIR = ROOT / "ebook"
@@ -32,11 +38,11 @@ EDITION_SPECS = [
         "accent": "#0f7b6c",
         "accent_dark": "#0b4f46",
         "accent_soft": "#e6f5f2",
-        "en_kicker": "SPEAKING LADDER · OPIC IH / AL EDITION",
-        "title_html": "오픽 IH·AL 15문제<br/>실전 콤보 3초 어순 확장",
+        "en_kicker": "SPEAKING LADDER · OPIC IH / AL COMPLETE EDITION",
+        "title_html": "오픽 IH·AL 15문제<br/>주제별 3초 어순 &amp; 실전 확장",
         "subtitle_html": (
-            "Q1 자기소개 → 서베이 3콤보 → 돌발 3콤보 → Q11~13 롤플레이 → Q14~15 AL 비교.<br/>"
-            "실제 오픽 출제 번호 순서 그대로, PDF로 뼈대를 익히고 전용 웹앱으로 3초 체화하세요."
+            "짧은 핵심 문장(IM~IH)부터 원어민 필러를 붙인 긴 실전 답변(IH~AL)까지 한 권에.<br/>"
+            "내가 고른 서베이 주제별·출제 번호별 구성 + 전용 음성인식 웹앱 평생 이용권 포함."
         ),
         "web_url": "https://opic-ladder.pages.dev",
         "intro": {
@@ -55,26 +61,49 @@ EDITION_SPECS = [
                 ("Q11~Q13", "롤플레이 3콤보 — Q11 질문 3~4개 → Q12 문제 설명+대안 제시 → Q13 유사 과거 경험"),
                 ("Q14~Q15", "IH·AL 결정타 — 과거 vs 현재 비교 또는 사회 트렌드·이슈 의견 제시"),
             ],
-            "why_title": "2. 왜 '통암기'가 아니라 '3단계 어순 구조'로 학습해야 할까요?",
+            "why_title": "2. 왜 '짧은 3초 어순(IM~IH)' + '긴 실전 확장(IH~AL)' 2단계로 배우나요?",
             "why_body": (
-                "한국인은 주어 뒤에 수식어를 길게 붙이다가 3초 만에 말문이 막힙니다. 통암기 스크립트는 돌발 질문이나 한 단어만 까먹어도 백지가 됩니다. "
-                "반면 STEP 1(2~3단어 핵심 동사·시제)을 1초 안에 뱉고, STEP 2~3(대상·장소·이유·시간)을 뒤로 이어 붙이는 구조가 입에 붙으면 "
-                "주제가 바뀌어도 단어만 갈아 끼워 막힘없이 말할 수 있습니다."
+                "처음부터 긴 문단을 통암기하면 한 단어만 막혀도 머리가 하얘집니다. "
+                "먼저 각 유닛의 앞 페이지에서 2~3단어 핵심 동사로 시작하는 짧은 문장 5개를 3초 안에 꺼내는 훈련을 하고, "
+                "바로 뒤 페이지에서 그 문장들에 원어민 필러와 디테일을 붙여 40초짜리 IH·AL 실전 답변으로 확장하는 2단계 구조로 설계했습니다."
             ),
-            "goal_title": "3. 이 전자책과 전용 웹앱이 다루는 내용 & 최종 목표",
+            "goal_title": "3. 이 전자책과 전용 웹앱의 구성 & 최종 목표",
             "goal_points": [
-                "최종 목표: 1주일 안에 오픽 15문제 전 구간(Q1~Q15)에서 3초 안에 첫 동사가 튀어나오는 IH·AL 실전 어순 체화",
-                "전자책(PDF): 11개 유닛(55문장)의 출제 번호별 뼈대, 3단계 사다리 분해, 감점 방지 스피킹 포인트 정리",
+                "최종 목표: 1주일 안에 오픽 15문제 전 구간(Q1~Q15)에서 짧은 핵심 문장 → 40초 실전 답변까지 막힘없이 말하기",
+                "전자책(PDF): 내가 고른 주제별 4개 파트 구성 · 각 유닛 2페이지(짧은 핵심 어순 + IH·AL 긴 실전 답변 + 단어 교체표)",
                 "전용 웹앱: 한국어 음성 리콜 → 🧩 블록 조립(함정 오답 제거) → 🎙️ 직접 말하기(음성인식)로 입 근육 완성",
             ],
         },
-        "guide_title": "1. 오픽(5-5 / 6-6) 15문제 실전 출제 공식 & 서베이 전략",
-        "guides": [
-            ("Q1~Q7 · 자기소개 + 서베이 3콤보", "서베이 추천 조합(집·동네 / 카페 / 운동·취미 / 여행)으로 묘사 → 루틴 → 최근 경험 3콤보를 대비합니다."),
-            ("Q8~Q13 · 돌발 3콤보 + 롤플레이", "스마트폰·날씨·교통 돌발과 Q11 질문하기 · Q12 문제+대안 · Q13 과거 유사 경험 틀을 그대로 씁니다."),
-            ("Q14~Q15 · IH·AL 결정타 비교·이슈", "과거 vs 현재 비교(used to / far more)와 사회 트렌드 의견 표현으로 AL 등급을 확정합니다."),
+        "guide_title": "주제별 학습 로드맵 & 전체 목차",
+        "toc_groups": [
+            ("PART 1 · Q1 고정 자기소개", ["u01"]),
+            ("PART 2 · 내가 고른 서베이 주제별 챕터 (Q2~Q7)", ["u03", "u11", "u04", "u13", "u05"]),
+            ("PART 3 · 돌발 주제 & 문제 해결 챕터 (Q8~Q10)", ["u12", "u14", "u06"]),
+            ("PART 4 · 롤플레이 & AL 비교·이슈 (Q11~Q15)", ["u07", "u15"]),
         ],
-        "routine": "1주 완성 권장 루틴: 하루 2유닛 (PDF 5분 + 전용 웹앱 🎙️ 직접 말하기 10분)",
+        "cheat_title": "부록 · 오픽 IH·AL 원어민 필러 & 문장 확장 치트시트",
+        "cheat_sub": "짧은 핵심 문장 사이에 아래 필러·연결어만 붙여도 답변 길이가 2배로 늘어나고 AL 원어민 톤이 살아납니다.",
+        "cheat_sections": [
+            ("① 말문 열기 (3초 생각 시간 벌기)", [
+                ("Actually, ...", "사실은요, ... (자연스럽게 본론 진입)"),
+                ("To be honest, ...", "솔직히 말하면, ... (감정·의견 도입)"),
+                ("That's a great question—let me think.", "좋은 질문이네요—생각해 볼게요. (돌발·14~15번 시간 벌기)"),
+                ("One thing that really stands out is ...", "정말 기억에 남는 건 ...예요. (경험담 오프닝)"),
+            ]),
+            ("② 짧은 문장 이어 붙이기 (확장 연결어)", [
+                ("On top of that, ...", "게다가, ... (장점·이유 하나 더 추가)"),
+                ("Funny enough, ...", "재밌게도, ... (예상 밖 해프닝 전환)"),
+                ("That said, ... / Even so, ...", "그렇긴 해도, ... (장점 뒤 단점/반전)"),
+                ("Since then, ...", "그 이후로, ... (과거 경험 → 현재 습관 연결)"),
+            ]),
+            ("③ 답변 깔끔하게 마무리하기 (클로징)", [
+                ("Overall, it feels really comfortable.", "전반적으로 정말 편하게 느껴져요."),
+                ("Looking back, it was unforgettable.", "돌아보면 잊지 못할 추억이었어요."),
+                ("All in all, I'm really happy with it.", "종합하면 정말 만족하고 있어요."),
+                ("Looking ahead, I expect it to grow.", "앞으로는 더 커질 거라고 예상해요."),
+            ]),
+        ],
+        "routine": "1주 완성 권장 루틴: 내가 고른 서베이 주제부터 하루 2유닛 (PDF 짧은 문장+긴 답변 10분 → 웹앱 직접 말하기 10분)",
     },
     {
         "id": "interview",
@@ -83,11 +112,11 @@ EDITION_SPECS = [
         "accent": "#1d4ed8",
         "accent_dark": "#1e3a8a",
         "accent_soft": "#eff6ff",
-        "en_kicker": "SPEAKING LADDER · ENGLISH INTERVIEW EDITION",
-        "title_html": "외국계 영어 면접 &amp; 실무<br/>3초 어순 확장 45문장",
+        "en_kicker": "SPEAKING LADDER · ENGLISH INTERVIEW COMPLETE EDITION",
+        "title_html": "외국계 영어 면접 &amp; 실무<br/>단계별 3초 어순 &amp; STAR 확장",
         "subtitle_html": (
-            "1분 자기소개 → 지원 동기 → STAR 정량 성과 → 리더십·약점·연봉 협상 → 영어 회의·이메일.<br/>"
-            "외국계 면접관이 실제로 듣고 싶어 하는 핵심 동사 뼈대를 전용 웹앱 음성인식으로 체화하세요."
+            "짧은 핵심 동사 문장부터 45초 STAR 실전 모범 답변까지 한 권에.<br/>"
+            "면접 진행 순서별 9개 챕터 구성 + 전용 음성인식 웹앱 평생 이용권 포함."
         ),
         "web_url": "https://opic-ladder.pages.dev/?track=interview",
         "intro": {
@@ -104,26 +133,49 @@ EDITION_SPECS = [
                 ("7단계", "커리어 목표 · 연봉 협상 — 3년 성장 계획, 시장 기준 패키지 협상, 최종 오너십 포부"),
                 ("8~9단계", "실무 영어 회의 · 이메일 — 입사 직후 바로 쓰는 회의 안건 리딩, 일정 조율, 클라이언트 대응"),
             ],
-            "why_title": "2. 왜 '통암기'가 아니라 '3단계 어순 구조'로 훈련해야 할까요?",
+            "why_title": "2. 왜 '짧은 핵심 문장' + '45초 STAR 확장 답변' 2단계로 훈련하나요?",
             "why_body": (
-                "긴장되는 면접장에서 통암기 스크립트는 꼬리질문 하나에 바로 무너집니다. "
-                "STEP 1(핵심 행동 동사: I automated / I aligned / I flagged early)부터 꺼내고 STEP 2~3(대상·수치·결과)을 뒤로 붙이는 "
-                "어순 구조를 체화하면, 예상치 못한 압박 질문에도 즉석에서 논리적인 영어 답변을 조립할 수 있습니다."
+                "긴장되는 면접장에서 긴 스크립트를 통암기하면 꼬리질문 하나에 바로 무너집니다. "
+                "먼저 각 챕터 앞 페이지에서 핵심 행동 동사 5개(I automated / I aligned / I flagged early)를 3초 안에 꺼내는 훈련을 하고, "
+                "뒤 페이지에서 실제 면접 질문에 맞춘 45초 STAR 실전 답변과 직무별 단어 교체표로 내 경력에 맞게 완성합니다."
             ),
-            "goal_title": "3. 이 전자책과 전용 웹앱이 다루는 내용 & 최종 목표",
+            "goal_title": "3. 이 전자책과 전용 웹앱의 구성 & 최종 목표",
             "goal_points": [
-                "최종 목표: 면접 직전 5일 만에 핵심 9단계(45문장)에서 3초 안에 프로페셔널한 동사 문장을 꺼내는 실전 대응력 완성",
-                "전자책(PDF): 면접 단계별 핵심 뼈대, 3단계 사다리 분해, 감점 방지 비즈니스 표현 포인트 정리",
+                "최종 목표: 면접 직전 5일 만에 핵심 9단계에서 3초 핵심 동사 → 45초 STAR 실전 답변까지 막힘없이 대응",
+                "전자책(PDF): 면접 단계별 9개 챕터 · 각 유닛 2페이지(핵심 어순 사다리 + 45초 STAR 모범 답변 + 직무 교체표)",
                 "전용 웹앱: 한국어 음성 리콜 → 🧩 블록 조립(전치사·시제 함정 제거) → 🎙️ 직접 말하기(음성인식) 실전 연습",
             ],
         },
-        "guide_title": "1. 외국계 영어 면접 합격 공식 (3초 어순 + STAR 구조)",
-        "guides": [
-            ("1~2단계 · 오프닝 & 지원 동기", "장황한 배경 대신 핵심 동사(turn / automate / align)로 첫 30초 안에 직무 적합성을 각인합니다."),
-            ("3~6단계 · STAR 성과 · 협업 · 실패", "수치 성과(cut / saved)와 갈등·실패 극복(flagged early / built consensus)을 3단계로 압축합니다."),
-            ("7~9단계 · 연봉 협상 & 실무 회의", "시장 기준 보상 패키지 협상부터 입사 후 영어 회의·이메일·클라이언트 대응까지 한 번에 끝냅니다."),
+        "guide_title": "면접 단계별 학습 로드맵 & 전체 목차",
+        "toc_groups": [
+            ("PART 1 · 첫인상 & 직무 핏 (1~2단계)", ["u02", "u16"]),
+            ("PART 2 · 핵심 역량 & STAR 스토리 (3~4단계)", ["u08", "u17"]),
+            ("PART 3 · 압박 질문 · 실패 극복 · 연봉 협상 (5~7단계)", ["u09", "u18", "u19"]),
+            ("PART 4 · 입사 후 실무 영어 회의 & 이메일 (8~9단계)", ["u10", "u20"]),
         ],
-        "routine": "면접 직전 5일 완성 루틴: 하루 2유닛 (PDF 구조 암기 + 전용 웹앱 🎙️ 직접 말하기 반복)",
+        "cheat_title": "부록 · 외국계 면접 압박·꼬리질문 대응 치트시트",
+        "cheat_sub": "예상치 못한 꼬리질문이 나와도 당황하지 않고 시간을 벌며 STAR 구조로 전환하는 실전 표현입니다.",
+        "cheat_sections": [
+            ("① 어려운 질문에 3초 시간 벌기", [
+                ("That's a great question—let me share a specific example.", "좋은 질문입니다—구체적인 사례로 말씀드리겠습니다."),
+                ("To give you the short version first, ...", "결론부터 짧게 말씀드리면, ... (두괄식 전환)"),
+                ("Just to make sure I understood correctly, ...", "제가 정확히 이해했는지 확인하자면, ... (질문 재확인)"),
+                ("Looking at the big picture, ...", "큰 그림에서 보면, ... (전략적 시야 어필)"),
+            ]),
+            ("② STAR 성과·결과 강조 연결어", [
+                ("As a result, we cut ~ by 30%.", "그 결과, ~를 30% 절감했습니다."),
+                ("Rather than waiting, I took initiative to ...", "기다리기보다 주도적으로 ~를 실행했습니다."),
+                ("That setback taught me to ...", "그 좌절을 통해 ~하는 법을 배웠습니다."),
+                ("To prevent repeats, I built ...", "재발을 막기 위해 ~를 시스템화했습니다."),
+            ]),
+            ("③ 면접관에게 강한 인상을 남기는 역질문", [
+                ("What does success look like in the first 90 days?", "입사 후 첫 90일간 기대하시는 성공의 모습은 무엇인가요?"),
+                ("What is the biggest challenge the team faces right now?", "현재 팀이 직면한 가장 큰 과제는 무엇인가요?"),
+                ("How does this role collaborate with global teams?", "이 직무는 글로벌 팀과 어떻게 협업하게 되나요?"),
+                ("Is there anything in my background I can clarify?", "제 경력 중 추가로 설명드릴 부분이 있을까요?"),
+            ]),
+        ],
+        "routine": "면접 직전 5일 완성 루틴: 하루 2유닛 (PDF 핵심 문장+STAR 답변 10분 → 웹앱 직접 말하기 10분)",
     },
 ]
 
@@ -144,24 +196,29 @@ def esc(text):
 
 def build_html(spec, units):
     total_sent = sum(len(u["sentences"]) for u in units)
+    unit_map = {u["id"]: u for u in units}
+    total_pages = 3 + len(units) * 2 + 2  # Cover + Intro + TOC + 2p/unit + Cheat + Back
 
-    toc_rows = []
-    for u in units:
-        toc_rows.append(
-            f"""<div class="toc-item">
-              <span class="toc-code">{esc(u['code'])}</span>
-              <span class="toc-slot">{esc(u.get('examSlot') or u['track'])}</span>
-              <span class="toc-title">{esc(u['title'])}</span>
-              <span class="toc-lvl">{esc(u['level'])}</span>
-            </div>"""
-        )
-
-    guide_cards = []
-    for g_title, g_body in spec["guides"]:
-        guide_cards.append(
-            f"""<div class="guide-card">
-              <strong>{esc(g_title)}</strong>
-              <p>{esc(g_body)}</p>
+    # Grouped TOC
+    toc_blocks = []
+    page_cursor = 4
+    for grp_title, uids in spec["toc_groups"]:
+        rows = []
+        for uid in uids:
+            u = unit_map[uid]
+            rows.append(
+                f"""<div class="toc-item">
+                  <span class="toc-code">{esc(u['code'])}</span>
+                  <span class="toc-slot">{esc(u.get('examSlot') or u['track'])}</span>
+                  <span class="toc-title">{esc(u['title'])}</span>
+                  <span class="toc-pg">p.{page_cursor}~{page_cursor + 1}</span>
+                </div>"""
+            )
+            page_cursor += 2
+        toc_blocks.append(
+            f"""<div class="toc-group">
+              <div class="toc-group-title">{esc(grp_title)}</div>
+              {''.join(rows)}
             </div>"""
         )
 
@@ -175,8 +232,14 @@ def build_html(spec, units):
     )
     intro_goals = "".join(f"<li>{esc(pt)}</li>" for pt in intro["goal_points"])
 
+    # 2 pages per unit
     unit_pages = []
+    cur_p = 4
     for idx, u in enumerate(units, start=1):
+        exp = UNIT_EXPANSIONS[u["id"]]
+        slot = u.get("examSlot") or u["track"]
+
+        # Page A: 5 short core sentences (IM~IH)
         cards = []
         for s in u["sentences"]:
             step_pills = []
@@ -200,22 +263,89 @@ def build_html(spec, units):
                   <div class="sent-pt"><strong>POINT</strong> {esc(s['point'])}</div>
                 </div>"""
             )
-        slot = u.get("examSlot") or u["track"]
+
         unit_pages.append(
             f"""<section class="page unit-page">
+              <div class="chapter-pill">{esc(exp['chapter'])}</div>
               <header class="unit-head">
                 <div>
-                  <div class="unit-kicker">{esc(u['code'])} · {esc(slot)} · {esc(u['level'])}</div>
+                  <div class="unit-kicker">{esc(u['code'])} · {esc(slot)} · STEP A (IM~IH 3초 핵심 문장)</div>
                   <h2 class="unit-title">{esc(u['title'])}</h2>
                 </div>
-                <div class="unit-num">{idx:02d} / {len(units):02d}</div>
+                <div class="unit-num">p. {cur_p}</div>
               </header>
               <div class="cards">{''.join(cards)}</div>
               <footer class="page-foot">
-                <span>스피킹 래더 — {esc(spec['filename'].replace('_', ' '))}</span>
-                <span>전용 웹앱: {esc(spec['web_url'])}</span>
+                <span>스피킹 래더 — {esc(exp['chapter'])}</span>
+                <span>p. {cur_p} / {total_pages}</span>
               </footer>
             </section>"""
+        )
+        cur_p += 1
+
+        # Page B: IH~AL Long-Form Real Exam Expansion + Substitution Table
+        swap_rows = "".join(
+            f"""<div class="swap-row">
+              <span class="swap-orig">{esc(orig)}</span>
+              <span class="swap-arrow">→</span>
+              <span class="swap-alts">{esc(alts)}</span>
+            </div>"""
+            for orig, alts in exp["swaps"]
+        )
+        long_en_html = esc(exp["long_en"]).replace("\n", "<br/><br/>")
+        long_ko_html = esc(exp["long_ko"]).replace("\n", "<br/><br/>")
+
+        unit_pages.append(
+            f"""<section class="page expand-page">
+              <div class="chapter-pill">{esc(exp['chapter'])}</div>
+              <header class="unit-head">
+                <div>
+                  <div class="unit-kicker">{esc(u['code'])} · {esc(slot)} · STEP B ({esc(exp['level_tag'])})</div>
+                  <h2 class="unit-title">{esc(u['title'])} — 실전 긴 답변 확장</h2>
+                </div>
+                <div class="unit-num">p. {cur_p}</div>
+              </header>
+
+              <div class="prompt-box">
+                <div class="box-label">실전 기출형 질문 (EXAM PROMPT)</div>
+                <div class="prompt-en">“{esc(exp['prompt_en'])}”</div>
+                <div class="prompt-ko">{esc(exp['prompt_ko'])}</div>
+              </div>
+
+              <div class="long-box">
+                <div class="box-label">IH ~ AL 실전 긴 답변 모범 스크립트 (앞 페이지 핵심 문장 확장)</div>
+                <div class="long-en">{long_en_html}</div>
+                <div class="long-ko">{long_ko_html}</div>
+              </div>
+
+              <div class="swap-box">
+                <div class="box-label">내 상황에 맞게 단어만 갈아 끼우기 (SUBSTITUTION TIPS)</div>
+                <div class="swap-list">{swap_rows}</div>
+              </div>
+
+              <footer class="page-foot">
+                <span>Tip: 앞 페이지 5문장을 웹앱 🎙️ 직접 말하기로 익힌 뒤, 위 긴 답변을 1회 소리 내어 읽어보세요.</span>
+                <span>p. {cur_p} / {total_pages}</span>
+              </footer>
+            </section>"""
+        )
+        cur_p += 1
+
+    # Cheat Sheet Page
+    cheat_blocks = []
+    for c_title, pairs in spec["cheat_sections"]:
+        c_rows = "".join(
+            f"""<div class="cheat-row">
+              <span class="cheat-en">{esc(en)}</span>
+              <span class="cheat-ko">{esc(ko)}</span>
+            </div>"""
+            for en, ko in pairs
+        )
+        cheat_blocks.append(
+            f"""<div class="cheat-card">
+              <h3>{esc(c_title)}</h3>
+              <div class="cheat-list">{c_rows}</div>
+            </div>"""
         )
 
     accent = spec["accent"]
@@ -244,7 +374,7 @@ def build_html(spec, units):
     .page {{
       width: 210mm;
       height: 297mm;
-      padding: 15mm 16mm 14mm;
+      padding: 14mm 16mm 13mm;
       page-break-after: always;
       position: relative;
       display: flex;
@@ -267,10 +397,10 @@ def build_html(spec, units):
       font-size: 12px;
       font-weight: 700;
     }}
-    .cover-main {{ margin-top: 18mm; }}
+    .cover-main {{ margin-top: 16mm; }}
     .cover-en {{
       font-family: "Outfit", sans-serif;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.14em;
       color: #bfdbfe;
@@ -278,20 +408,20 @@ def build_html(spec, units):
     }}
     .cover h1 {{
       margin: 0;
-      font-size: 38px;
-      line-height: 1.22;
+      font-size: 37px;
+      line-height: 1.24;
       font-weight: 800;
       letter-spacing: -0.03em;
     }}
     .cover-sub {{
       margin-top: 16px;
-      font-size: 16px;
+      font-size: 15.5px;
       line-height: 1.65;
-      color: rgba(255,255,255,0.9);
+      color: rgba(255,255,255,0.92);
       max-width: 158mm;
     }}
     .cover-box {{
-      margin-top: 22mm;
+      margin-top: 20mm;
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,255,255,0.25);
       border-radius: 16px;
@@ -303,11 +433,11 @@ def build_html(spec, units):
     .cover-stat strong {{
       display: block;
       font-family: "Outfit", sans-serif;
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 800;
       color: #99f6e4;
     }}
-    .cover-stat span {{ font-size: 12px; color: rgba(255,255,255,0.88); }}
+    .cover-stat span {{ font-size: 11.5px; color: rgba(255,255,255,0.88); }}
     .cover-foot {{
       display: flex;
       justify-content: space-between;
@@ -324,25 +454,6 @@ def build_html(spec, units):
       margin: 0 0 10px;
       letter-spacing: -0.02em;
     }}
-    .guide-grid {{
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }}
-    .guide-card {{
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 11px 12px;
-    }}
-    .guide-card strong {{
-      display: block;
-      font-size: 12px;
-      color: {accent};
-      margin-bottom: 4px;
-    }}
-    .guide-card p {{ margin: 0; font-size: 11px; line-height: 1.55; color: #334155; }}
     .intro-block {{
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -350,24 +461,9 @@ def build_html(spec, units):
       padding: 12px 14px;
       margin-bottom: 10px;
     }}
-    .intro-block h3 {{
-      margin: 0 0 6px;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: {accent};
-    }}
-    .intro-block p {{
-      margin: 0;
-      font-size: 11.5px;
-      line-height: 1.6;
-      color: #1e293b;
-    }}
-    .intro-table {{
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-top: 8px;
-    }}
+    .intro-block h3 {{ margin: 0 0 6px; font-size: 13.5px; font-weight: 800; color: {accent}; }}
+    .intro-block p {{ margin: 0; font-size: 11.5px; line-height: 1.6; color: #1e293b; }}
+    .intro-table {{ display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }}
     .intro-row {{
       display: flex;
       align-items: center;
@@ -391,64 +487,75 @@ def build_html(spec, units):
       flex-shrink: 0;
     }}
     .intro-desc {{ color: #1e293b; font-weight: 500; }}
-    .intro-goals {{
-      margin: 4px 0 0;
-      padding-left: 16px;
-      font-size: 11.5px;
-      line-height: 1.65;
-      color: #1e293b;
+    .intro-goals {{ margin: 4px 0 0; padding-left: 16px; font-size: 11.5px; line-height: 1.65; color: #1e293b; }}
+
+    /* Grouped TOC */
+    .toc-group {{ margin-bottom: 11px; }}
+    .toc-group-title {{
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      background: {accent};
+      padding: 5px 10px;
+      border-radius: 7px;
+      margin-bottom: 4px;
     }}
-    .toc-list {{ display: flex; flex-direction: column; gap: 5px; }}
     .toc-item {{
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 10px;
+      padding: 6px 10px;
       border-bottom: 1px solid #e2e8f0;
-      font-size: 12px;
+      font-size: 11.5px;
     }}
-    .toc-code {{
-      font-family: "Outfit", sans-serif;
-      font-weight: 800;
-      color: {accent};
-      width: 54px;
-      flex-shrink: 0;
-    }}
+    .toc-code {{ font-family: "Outfit", sans-serif; font-weight: 800; color: {accent}; width: 52px; flex-shrink: 0; }}
     .toc-slot {{
       background: {accent_soft};
       color: {accent};
       font-weight: 700;
-      font-size: 10.5px;
-      padding: 2px 7px;
+      font-size: 10px;
+      padding: 2px 6px;
       border-radius: 5px;
-      width: 118px;
+      width: 112px;
       text-align: center;
       flex-shrink: 0;
     }}
     .toc-title {{ flex: 1; font-weight: 600; color: #0f172a; }}
-    .toc-lvl {{ font-size: 10.5px; color: #64748b; flex-shrink: 0; }}
+    .toc-pg {{ font-family: "Outfit", sans-serif; font-size: 10.5px; font-weight: 700; color: #64748b; flex-shrink: 0; }}
+
+    /* Unit Pages */
+    .chapter-pill {{
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 800;
+      color: {accent};
+      background: {accent_soft};
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }}
     .unit-head {{
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       border-bottom: 2.5px solid {accent};
-      padding-bottom: 7px;
-      margin-bottom: 10px;
+      padding-bottom: 6px;
+      margin-bottom: 9px;
     }}
-    .unit-kicker {{ font-size: 10.5px; font-weight: 700; color: {accent}; }}
-    .unit-title {{ margin: 2px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }}
-    .unit-num {{ font-family: "Outfit", sans-serif; font-size: 13px; font-weight: 800; color: #64748b; }}
-    .cards {{ display: flex; flex-direction: column; gap: 8px; flex: 1; }}
+    .unit-kicker {{ font-size: 10px; font-weight: 700; color: {accent}; }}
+    .unit-title {{ margin: 2px 0 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }}
+    .unit-num {{ font-family: "Outfit", sans-serif; font-size: 12px; font-weight: 800; color: #64748b; }}
+    .cards {{ display: flex; flex-direction: column; gap: 7.5px; flex: 1; }}
     .sent-card {{
       border: 1px solid #dce5e3;
       border-radius: 10px;
-      padding: 8.5px 11px;
+      padding: 8px 11px;
       background: #fbfdfc;
     }}
     .sent-head {{ display: flex; align-items: baseline; gap: 7px; }}
     .sent-no {{
       font-family: "Outfit", sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #ffffff;
       background: {accent};
@@ -456,39 +563,111 @@ def build_html(spec, units):
       border-radius: 5px;
       flex-shrink: 0;
     }}
-    .sent-ko {{ font-size: 12.5px; font-weight: 700; color: #1e293b; }}
+    .sent-ko {{ font-size: 12px; font-weight: 700; color: #1e293b; }}
     .sent-en {{
       font-family: "Outfit", sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: {accent_dark};
-      margin: 4px 0 6px;
+      margin: 3.5px 0 5.5px;
     }}
-    .ladder-grid {{
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 5px;
-    }}
-    .ladder-step {{
-      background: #f1f5f9;
-      border-radius: 6px;
-      padding: 4.5px 7px;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }}
+    .ladder-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 5px; }}
+    .ladder-step {{ background: #f1f5f9; border-radius: 6px; padding: 4px 7px; display: flex; flex-direction: column; gap: 1px; }}
     .st-num {{ font-family: "Outfit", sans-serif; font-size: 8.5px; font-weight: 800; color: {accent}; }}
     .st-ko {{ font-size: 9.5px; color: #475569; }}
-    .st-en {{ font-family: "Outfit", sans-serif; font-size: 10.5px; font-weight: 700; color: #0f172a; }}
-    .sent-pt {{
+    .st-en {{ font-family: "Outfit", sans-serif; font-size: 10px; font-weight: 700; color: #0f172a; }}
+    .sent-pt {{ font-size: 9.8px; color: #334155; background: {accent_soft}; border-radius: 5px; padding: 3px 7px; }}
+    .sent-pt strong {{ font-family: "Outfit", sans-serif; color: {accent}; margin-right: 4px; }}
+
+    /* Page B: Long-form Expansion */
+    .box-label {{
+      font-family: "Outfit", "IBM Plex Sans KR", sans-serif;
       font-size: 10px;
+      font-weight: 800;
+      color: {accent};
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }}
+    .prompt-box {{
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 4px solid {accent};
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }}
+    .prompt-en {{ font-family: "Outfit", sans-serif; font-size: 14px; font-weight: 700; color: #0f172a; line-height: 1.45; }}
+    .prompt-ko {{ font-size: 12px; color: #475569; margin-top: 4px; }}
+    .long-box {{
+      background: #ffffff;
+      border: 1.5px solid {accent};
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }}
+    .long-en {{
+      font-family: "Outfit", sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.72;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }}
+    .long-ko {{
+      font-size: 12.2px;
+      line-height: 1.7;
       color: #334155;
       background: {accent_soft};
-      border-radius: 5px;
-      padding: 3.5px 7px;
+      border-radius: 8px;
+      padding: 11px 13px;
     }}
-    .sent-pt strong {{ font-family: "Outfit", sans-serif; color: {accent}; margin-right: 4px; }}
+    .swap-box {{
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 14px;
+    }}
+    .swap-list {{ display: flex; flex-direction: column; gap: 6px; }}
+    .swap-row {{ display: flex; align-items: center; gap: 8px; font-size: 11.5px; }}
+    .swap-orig {{
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      color: {accent_dark};
+      background: {accent_soft};
+      padding: 2px 8px;
+      border-radius: 6px;
+      min-width: 135px;
+    }}
+    .swap-arrow {{ color: #94a3b8; font-weight: 700; }}
+    .swap-alts {{ font-family: "Outfit", "IBM Plex Sans KR", sans-serif; color: #334155; }}
+
+    /* Cheat Sheet Page */
+    .cheat-card {{
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }}
+    .cheat-card h3 {{ margin: 0 0 7px; font-size: 13px; font-weight: 800; color: {accent}; }}
+    .cheat-list {{ display: flex; flex-direction: column; gap: 5px; }}
+    .cheat-row {{
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 6px 10px;
+    }}
+    .cheat-en {{ font-family: "Outfit", sans-serif; font-size: 12px; font-weight: 700; color: #0f172a; }}
+    .cheat-ko {{ font-size: 11px; color: #475569; text-align: right; }}
+
     .page-foot {{
       margin-top: auto;
       padding-top: 7px;
@@ -553,6 +732,7 @@ def build_html(spec, units):
   </style>
 </head>
 <body>
+  <!-- p.1 COVER -->
   <section class="page cover">
     <div>
       <span class="cover-badge">전용 3초 스피킹 훈련 웹앱(원어민 음성 + 음성인식) 평생 포함</span>
@@ -561,19 +741,19 @@ def build_html(spec, units):
         <h1>{spec['title_html']}</h1>
         <p class="cover-sub">{spec['subtitle_html']}</p>
         <div class="cover-box">
-          <div class="cover-stat"><strong>{total_sent}문장</strong><span>{len(units)}개 실전 핵심 유닛</span></div>
-          <div class="cover-stat"><strong>3단계 사다리</strong><span>동사 핵심 → 뒤로 확장</span></div>
-          <div class="cover-stat"><strong>직접 말하기</strong><span>원어민 음성 + 음성인식</span></div>
+          <div class="cover-stat"><strong>{total_sent}문장 + {len(units)}편</strong><span>짧은 3초 어순 + 긴 AL 답변</span></div>
+          <div class="cover-stat"><strong>총 {total_pages}페이지</strong><span>주제별 2페이지 확장 구성</span></div>
+          <div class="cover-stat"><strong>전용 웹앱</strong><span>원어민 음성 + 직접 말하기</span></div>
         </div>
       </div>
     </div>
     <div class="cover-foot">
-      <div>100% 자체 제작 오리지널 예문 · 2026 개정판</div>
+      <div>100% 자체 제작 오리지널 예문 · 2026 완전판</div>
       <div style="font-family:'Outfit',sans-serif;font-weight:700;">{esc(spec['web_url'])}</div>
     </div>
   </section>
 
-  <!-- FRONT INTRO PAGE -->
+  <!-- p.2 FRONT INTRO -->
   <section class="page">
     <h2 class="sec-title" style="font-size:21px;margin-bottom:12px;">{esc(intro['heading'])}</h2>
     <div class="intro-block">
@@ -591,24 +771,38 @@ def build_html(spec, units):
     </div>
     <footer class="page-foot">
       <span>스피킹 래더 — {esc(spec['filename'].replace('_', ' '))}</span>
-      <span>p. 2</span>
+      <span>p. 2 / {total_pages}</span>
     </footer>
   </section>
 
-  <!-- STRATEGY & TOC PAGE -->
+  <!-- p.3 TOPIC-GROUPED TOC -->
   <section class="page">
-    <h2 class="sec-title">{esc(spec['guide_title'])}</h2>
-    <div class="guide-grid">{''.join(guide_cards)}</div>
-    <h2 class="sec-title">2. 전체 목차 ({len(units)}유닛 · {total_sent}문장)</h2>
-    <div class="toc-list">{''.join(toc_rows)}</div>
+    <h2 class="sec-title" style="font-size:20px;">{esc(spec['guide_title'])}</h2>
+    <p style="font-size:12px;color:#475569;margin:0 0 12px;">
+      각 주제는 <strong>① IM~IH 짧은 3초 어순 사다리(5문장)</strong>와 <strong>② IH~AL 실전 긴 답변 확장 + 단어 교체표</strong>의 2페이지 세트로 구성되어 있습니다.
+    </p>
+    {''.join(toc_blocks)}
     <footer class="page-foot">
       <span>{esc(spec['routine'])}</span>
-      <span>p. 3</span>
+      <span>p. 3 / {total_pages}</span>
     </footer>
   </section>
 
+  <!-- 2 PAGES PER UNIT -->
   {''.join(unit_pages)}
 
+  <!-- CHEAT SHEET PAGE -->
+  <section class="page">
+    <h2 class="sec-title" style="font-size:20px;">{esc(spec['cheat_title'])}</h2>
+    <p style="font-size:12px;color:#475569;margin:0 0 12px;">{esc(spec['cheat_sub'])}</p>
+    {''.join(cheat_blocks)}
+    <footer class="page-foot">
+      <span>스피킹 래더 — 실전 만능 치트시트</span>
+      <span>p. {total_pages - 1} / {total_pages}</span>
+    </footer>
+  </section>
+
+  <!-- FINAL PAGE: COMPANION WEB APP -->
   <section class="page webapp-page">
     <div>
       <h2 class="sec-title" style="font-size:23px;">구매자 전용 3초 스피킹 훈련 웹앱 이용 안내</h2>
@@ -642,7 +836,7 @@ def build_html(spec, units):
           <div class="step-circle">3</div>
           <div>
             <strong>1회독은 [🧩 블록 조립], 2회독은 [🎙️ 직접 말하기] 추천</strong>
-            <p>처음에는 함정 단어를 피하며 어순을 익히고, 익숙해지면 [🎙️ 직접 말하기] 모드로 3초 안에 입으로 뱉어보세요.</p>
+            <p>짧은 3초 문장을 웹앱으로 체화한 뒤, 전자책의 IH·AL 긴 답변 페이지로 40초 실전 말하기를 완성하세요.</p>
           </div>
         </div>
       </div>
@@ -688,7 +882,8 @@ def main():
         ]
         subprocess.check_call(cmd)
         kb = pdf_out.stat().st_size / 1024
-        print(f"Generated [{spec['id']}]: {pdf_out.name} ({len(units)} units, {kb:.1f} KB)")
+        total_p = 3 + len(units) * 2 + 2
+        print(f"Generated [{spec['id']}]: {pdf_out.name} ({total_p} pages, {kb:.1f} KB)")
 
 
 if __name__ == "__main__":
