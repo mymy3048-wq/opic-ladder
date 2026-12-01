@@ -39,6 +39,35 @@ EDITION_SPECS = [
             "실제 오픽 출제 번호 순서 그대로, PDF로 뼈대를 익히고 전용 웹앱으로 3초 체화하세요."
         ),
         "web_url": "https://opic-ladder.pages.dev",
+        "intro": {
+            "heading": "시작하기 전에 — 오픽(OPIc) 시험 안내 & 학습 목표",
+            "what_title": "1. 오픽(OPIc)은 어떤 시험이고 어떻게 출제되나요?",
+            "what_body": (
+                "오픽은 원어민 가상 면접관(Ava)과 40분간 1:1로 대화하는 인터뷰형 영어 말하기 시험입니다. "
+                "시험 전 Background Survey(배경 설문)에서 관심 주제를 고르면, 그 주제를 중심으로 총 15문제(난이도 5-5 / 6-6 기준)가 "
+                "정해진 콤보 공식대로 출제됩니다. 국어책처럼 외운 스크립트보다 자연스러운 구어체·시제 일관성·돌발 대처력이 IH·AL 등급을 결정합니다."
+            ),
+            "rows": [
+                ("Q1 고정", "자기소개 — 직장·전공·일상 30~40초 오프닝 (매 시험 동일)"),
+                ("Q2~Q4", "서베이 3콤보 #1 — 선택한 주제(집·동네·카페 등)에서 묘사 → 루틴/변화 → 최근 경험"),
+                ("Q5~Q7", "서베이 3콤보 #2 — 두 번째 주제(운동·취미·여행 등)에서 묘사 → 루틴 → 기억에 남는 경험"),
+                ("Q8~Q10", "돌발 3콤보 — 서베이에 없던 주제(스마트폰·날씨·교통 등)에서 묘사 → 해프닝 → 해결"),
+                ("Q11~Q13", "롤플레이 3콤보 — Q11 질문 3~4개 → Q12 문제 설명+대안 제시 → Q13 유사 과거 경험"),
+                ("Q14~Q15", "IH·AL 결정타 — 과거 vs 현재 비교 또는 사회 트렌드·이슈 의견 제시"),
+            ],
+            "why_title": "2. 왜 '통암기'가 아니라 '3단계 어순 구조'로 학습해야 할까요?",
+            "why_body": (
+                "한국인은 주어 뒤에 수식어를 길게 붙이다가 3초 만에 말문이 막힙니다. 통암기 스크립트는 돌발 질문이나 한 단어만 까먹어도 백지가 됩니다. "
+                "반면 STEP 1(2~3단어 핵심 동사·시제)을 1초 안에 뱉고, STEP 2~3(대상·장소·이유·시간)을 뒤로 이어 붙이는 구조가 입에 붙으면 "
+                "주제가 바뀌어도 단어만 갈아 끼워 막힘없이 말할 수 있습니다."
+            ),
+            "goal_title": "3. 이 전자책과 전용 웹앱이 다루는 내용 & 최종 목표",
+            "goal_points": [
+                "최종 목표: 1주일 안에 오픽 15문제 전 구간(Q1~Q15)에서 3초 안에 첫 동사가 튀어나오는 IH·AL 실전 어순 체화",
+                "전자책(PDF): 11개 유닛(55문장)의 출제 번호별 뼈대, 3단계 사다리 분해, 감점 방지 스피킹 포인트 정리",
+                "전용 웹앱: 한국어 음성 리콜 → 🧩 블록 조립(함정 오답 제거) → 🎙️ 직접 말하기(음성인식)로 입 근육 완성",
+            ],
+        },
         "guide_title": "1. 오픽(5-5 / 6-6) 15문제 실전 출제 공식 & 서베이 전략",
         "guides": [
             ("Q1~Q7 · 자기소개 + 서베이 3콤보", "서베이 추천 조합(집·동네 / 카페 / 운동·취미 / 여행)으로 묘사 → 루틴 → 최근 경험 3콤보를 대비합니다."),
@@ -61,6 +90,33 @@ EDITION_SPECS = [
             "외국계 면접관이 실제로 듣고 싶어 하는 핵심 동사 뼈대를 전용 웹앱 음성인식으로 체화하세요."
         ),
         "web_url": "https://opic-ladder.pages.dev/?track=interview",
+        "intro": {
+            "heading": "시작하기 전에 — 외국계 영어 면접 안내 & 학습 목표",
+            "what_title": "1. 외국계 영어 면접은 무엇을 평가하고 어떻게 진행되나요?",
+            "what_body": (
+                "외국계 면접관은 원어민 같은 발음보다 결론 우선(두괄식) 전달력, 구체적 행동 동사, 정량 성과(STAR), 협업·오너십 태도를 평가합니다. "
+                "실무 면접부터 임원·HR 면접까지 질문 주제는 달라도 평가하는 답변 구조는 아래 9단계 흐름 안에서 반복됩니다."
+            ),
+            "rows": [
+                ("1~2단계", "1분 자기소개 & 지원 동기 — 핵심 강점과 직무·문화 적합성(Fit) 첫 30초 각인"),
+                ("3~4단계", "STAR 정량 성과 & 리더십·협업 — 수치 성과(cut/saved)와 타 부서 조율·설득 경험"),
+                ("5~6단계", "약점·갈등 & 실패 극복 — 조기 리스크 공유(flag early)와 재발 방지 시스템화 어필"),
+                ("7단계", "커리어 목표 · 연봉 협상 — 3년 성장 계획, 시장 기준 패키지 협상, 최종 오너십 포부"),
+                ("8~9단계", "실무 영어 회의 · 이메일 — 입사 직후 바로 쓰는 회의 안건 리딩, 일정 조율, 클라이언트 대응"),
+            ],
+            "why_title": "2. 왜 '통암기'가 아니라 '3단계 어순 구조'로 훈련해야 할까요?",
+            "why_body": (
+                "긴장되는 면접장에서 통암기 스크립트는 꼬리질문 하나에 바로 무너집니다. "
+                "STEP 1(핵심 행동 동사: I automated / I aligned / I flagged early)부터 꺼내고 STEP 2~3(대상·수치·결과)을 뒤로 붙이는 "
+                "어순 구조를 체화하면, 예상치 못한 압박 질문에도 즉석에서 논리적인 영어 답변을 조립할 수 있습니다."
+            ),
+            "goal_title": "3. 이 전자책과 전용 웹앱이 다루는 내용 & 최종 목표",
+            "goal_points": [
+                "최종 목표: 면접 직전 5일 만에 핵심 9단계(45문장)에서 3초 안에 프로페셔널한 동사 문장을 꺼내는 실전 대응력 완성",
+                "전자책(PDF): 면접 단계별 핵심 뼈대, 3단계 사다리 분해, 감점 방지 비즈니스 표현 포인트 정리",
+                "전용 웹앱: 한국어 음성 리콜 → 🧩 블록 조립(전치사·시제 함정 제거) → 🎙️ 직접 말하기(음성인식) 실전 연습",
+            ],
+        },
         "guide_title": "1. 외국계 영어 면접 합격 공식 (3초 어순 + STAR 구조)",
         "guides": [
             ("1~2단계 · 오프닝 & 지원 동기", "장황한 배경 대신 핵심 동사(turn / automate / align)로 첫 30초 안에 직무 적합성을 각인합니다."),
@@ -108,6 +164,16 @@ def build_html(spec, units):
               <p>{esc(g_body)}</p>
             </div>"""
         )
+
+    intro = spec["intro"]
+    intro_rows = "".join(
+        f"""<div class="intro-row">
+          <span class="intro-q">{esc(q)}</span>
+          <span class="intro-desc">{esc(desc)}</span>
+        </div>"""
+        for q, desc in intro["rows"]
+    )
+    intro_goals = "".join(f"<li>{esc(pt)}</li>" for pt in intro["goal_points"])
 
     unit_pages = []
     for idx, u in enumerate(units, start=1):
@@ -277,6 +343,61 @@ def build_html(spec, units):
       margin-bottom: 4px;
     }}
     .guide-card p {{ margin: 0; font-size: 11px; line-height: 1.55; color: #334155; }}
+    .intro-block {{
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }}
+    .intro-block h3 {{
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: {accent};
+    }}
+    .intro-block p {{
+      margin: 0;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: #1e293b;
+    }}
+    .intro-table {{
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+    }}
+    .intro-row {{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 5.5px 9px;
+      font-size: 11px;
+    }}
+    .intro-q {{
+      font-family: "Outfit", "IBM Plex Sans KR", sans-serif;
+      font-weight: 800;
+      font-size: 10px;
+      color: {accent};
+      background: {accent_soft};
+      padding: 2px 7px;
+      border-radius: 5px;
+      min-width: 72px;
+      text-align: center;
+      flex-shrink: 0;
+    }}
+    .intro-desc {{ color: #1e293b; font-weight: 500; }}
+    .intro-goals {{
+      margin: 4px 0 0;
+      padding-left: 16px;
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: #1e293b;
+    }}
     .toc-list {{ display: flex; flex-direction: column; gap: 5px; }}
     .toc-item {{
       display: flex;
@@ -452,6 +573,29 @@ def build_html(spec, units):
     </div>
   </section>
 
+  <!-- FRONT INTRO PAGE -->
+  <section class="page">
+    <h2 class="sec-title" style="font-size:21px;margin-bottom:12px;">{esc(intro['heading'])}</h2>
+    <div class="intro-block">
+      <h3>{esc(intro['what_title'])}</h3>
+      <p>{esc(intro['what_body'])}</p>
+      <div class="intro-table">{intro_rows}</div>
+    </div>
+    <div class="intro-block">
+      <h3>{esc(intro['why_title'])}</h3>
+      <p>{esc(intro['why_body'])}</p>
+    </div>
+    <div class="intro-block" style="background:{accent_soft};border-color:{accent};">
+      <h3>{esc(intro['goal_title'])}</h3>
+      <ul class="intro-goals">{intro_goals}</ul>
+    </div>
+    <footer class="page-foot">
+      <span>스피킹 래더 — {esc(spec['filename'].replace('_', ' '))}</span>
+      <span>p. 2</span>
+    </footer>
+  </section>
+
+  <!-- STRATEGY & TOC PAGE -->
   <section class="page">
     <h2 class="sec-title">{esc(spec['guide_title'])}</h2>
     <div class="guide-grid">{''.join(guide_cards)}</div>
@@ -459,7 +603,7 @@ def build_html(spec, units):
     <div class="toc-list">{''.join(toc_rows)}</div>
     <footer class="page-foot">
       <span>{esc(spec['routine'])}</span>
-      <span>p. 2</span>
+      <span>p. 3</span>
     </footer>
   </section>
 

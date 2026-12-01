@@ -196,7 +196,7 @@
 
     .seg {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 0.85fr;
       background: var(--line);
       border-radius: 12px;
       padding: 3px;
@@ -205,10 +205,10 @@
     .seg button {
       font: inherit;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       border: 0;
       border-radius: 9px;
-      padding: 9px;
+      padding: 9px 6px;
       background: transparent;
       color: var(--muted);
       cursor: pointer;
@@ -509,6 +509,71 @@
     .rev-ko { font-size: 14px; color: var(--muted); }
     .rev-pt { font-size: 12px; color: var(--accent); font-weight: 600; }
 
+    /* Guide / Intro Section */
+    .guide-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .guide-card h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .guide-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .exam-table {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .exam-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--bg);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .exam-q {
+      flex-shrink: 0;
+      min-width: 82px;
+      text-align: center;
+      font-family: "Outfit", "IBM Plex Sans KR", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    .guide-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
     /* Bottom Dock */
     .dock {
       position: fixed;
@@ -719,8 +784,9 @@
 
     <!-- Mode Tabs -->
     <div class="seg" role="tablist">
-      <button id="tabDrill" class="on" type="button">3단계 문장 쌓기 훈련</button>
-      <button id="tabReview" type="button">패턴 복습 · 영어 가리기</button>
+      <button id="tabDrill" class="on" type="button">3단계 문장 쌓기</button>
+      <button id="tabReview" type="button">패턴 복습</button>
+      <button id="tabGuide" type="button">📖 시험·학습 가이드</button>
     </div>
 
     <!-- Unit Picker -->
@@ -788,6 +854,9 @@
       </div>
       <div id="revList" style="display:flex;flex-direction:column;gap:10px;"></div>
     </section>
+
+    <!-- GUIDE / INTRO SECTION -->
+    <section id="guideSec" class="guide-wrap" hidden></section>
   </div>
 
   <!-- Bottom Action Dock -->
@@ -1539,20 +1608,132 @@
         });
       }
 
+      function renderGuide() {
+        const box = $("guideSec");
+        if (activeEdition === "opic") {
+          box.innerHTML = `
+            <div class="guide-card">
+              <h3>1. 오픽(OPIc)은 어떤 시험인가요?</h3>
+              <p>
+                원어민 가상 면접관(Ava)과 40분간 1:1로 대화하는 인터뷰형 영어 말하기 시험입니다.
+                시험 시작 전 <strong>Background Survey(배경 설문)</strong>에서 본인이 관심 있는 주제를 직접 고르면,
+                그 주제를 중심으로 총 <strong>15문제(난이도 5-5 / 6-6 기준)</strong>가 출제됩니다.
+                외운 티가 나는 국어책 암기보다 <strong>자연스러운 구어체·시제 일관성·돌발 대처력</strong>이 IH·AL 등급을 가릅니다.
+              </p>
+            </div>
+            <div class="guide-card">
+              <h3>2. 오픽 15문제 실전 출제 공식</h3>
+              <div class="exam-table">
+                <div class="exam-row"><span class="exam-q">Q1 고정</span><span><strong>자기소개</strong> — 직장·전공·일상 30~40초 오프닝 (매 시험 동일)</span></div>
+                <div class="exam-row"><span class="exam-q">Q2~Q4</span><span><strong>서베이 3콤보 #1</strong> — 선택한 주제(집·동네·카페 등)에서 <strong>묘사 → 루틴/변화 → 최근 경험</strong></span></div>
+                <div class="exam-row"><span class="exam-q">Q5~Q7</span><span><strong>서베이 3콤보 #2</strong> — 두 번째 선택 주제(운동·취미·여행 등)에서 <strong>묘사 → 루틴 → 기억에 남는 경험</strong></span></div>
+                <div class="exam-row"><span class="exam-q">Q8~Q10</span><span><strong>돌발 3콤보</strong> — 서베이에 없던 주제(스마트폰·날씨·교통 등)에서 <strong>묘사 → 해프닝 → 해결</strong></span></div>
+                <div class="exam-row"><span class="exam-q">Q11~Q13</span><span><strong>롤플레이 3콤보</strong> — Q11 <strong>질문 3~4개</strong> → Q12 <strong>문제 설명+대안 제시</strong> → Q13 <strong>유사 과거 경험</strong></span></div>
+                <div class="exam-row"><span class="exam-q">Q14~Q15</span><span><strong>IH·AL 결정타</strong> — <strong>과거 vs 현재 비교</strong> 또는 <strong>사회 트렌드·이슈 의견 제시</strong></span></div>
+              </div>
+            </div>
+            <div class="guide-card">
+              <h3>3. 왜 '통암기'가 아니라 '3단계 어순 구조'로 학습해야 할까요?</h3>
+              <p>
+                한국인은 주어 뒤에 수식어를 길게 붙이다가 3초 만에 말문이 막힙니다.
+                스크립트를 통으로 외우면 돌발 질문이나 한 단어만 까먹어도 머리가 하얘집니다.
+              </p>
+              <ul class="guide-list">
+                <li><strong>STEP 1 (핵심 동사·시제 2~3단어)</strong>: <em>I've worked / I drop by / I used to</em> — 1초 만에 입을 여는 엔진</li>
+                <li><strong>STEP 2~3 (뒤로 확장)</strong>: 앞 문장은 고정하고 <strong>대상 → 장소 → 이유·시간</strong>을 왼쪽에서 오른쪽으로만 덧붙임</li>
+                <li>이 구조가 입에 붙으면 <strong>주제가 바뀌어도 단어만 갈아 끼워</strong> 막힘없이 대답할 수 있습니다.</li>
+              </ul>
+            </div>
+            <div class="guide-card">
+              <h3>4. 이 웹앱과 전자책의 목표 &amp; 활용 루틴</h3>
+              <p>
+                <strong>목표</strong>: 1주일 안에 오픽 15문제 전 구간(Q1~Q15)에서 <strong>3초 안에 첫 동사가 튀어나오는 IH·AL 실전 어순 체화</strong>.
+              </p>
+              <ul class="guide-list">
+                <li><strong>1단계 (PDF 전자책)</strong>: 11개 유닛(55문장)의 출제 번호별 뼈대와 감점 방지 포인트를 눈으로 빠르게 파악</li>
+                <li><strong>2단계 (웹앱 · 🧩 블록 조립)</strong>: 한국인이 자주 틀리는 시제·전치사 함정 오답을 피하며 어순 고정</li>
+                <li><strong>3단계 (웹앱 · 🎙️ 직접 말하기)</strong>: 한국어 음성을 듣고 3초 안에 영어로 직접 말하며 실전 근육 완성</li>
+              </ul>
+              <button class="btn pri" id="startFromGuide" type="button" style="margin-top:6px;">지금 바로 Q1 훈련 시작하기 →</button>
+            </div>
+          `;
+        } else {
+          box.innerHTML = `
+            <div class="guide-card">
+              <h3>1. 외국계 영어 면접은 무엇을 평가하나요?</h3>
+              <p>
+                외국계 면접관은 원어민 같은 발음보다 <strong>결론 우선(두괄식) 전달력, 구체적 행동 동사, 정량 성과(STAR), 협업·오너십 태도</strong>를 봅니다.
+                긴장되는 면접장에서 길고 복잡한 문장보다 <strong>짧고 명확한 핵심 동사 뼈대</strong>가 훨씬 높은 점수를 받습니다.
+              </p>
+            </div>
+            <div class="guide-card">
+              <h3>2. 외국계 면접·실무 9단계 실전 흐름</h3>
+              <div class="exam-table">
+                <div class="exam-row"><span class="exam-q">1~2단계</span><span><strong>1분 자기소개 &amp; 지원 동기</strong> — 핵심 강점과 직무·문화 적합성(Fit) 각인</span></div>
+                <div class="exam-row"><span class="exam-q">3~4단계</span><span><strong>STAR 성과 &amp; 리더십·협업</strong> — 수치 성과(cut/saved)와 타 부서 조율·설득 경험</span></div>
+                <div class="exam-row"><span class="exam-q">5~6단계</span><span><strong>약점·갈등 &amp; 실패 극복</strong> — 조기 리스크 공유(flag early)와 재발 방지 시스템화 어필</span></div>
+                <div class="exam-row"><span class="exam-q">7단계</span><span><strong>커리어 목표 · 연봉 협상</strong> — 3년 성장 계획, 시장 기준 패키지 협상, 최종 오너십 포부</span></div>
+                <div class="exam-row"><span class="exam-q">8~9단계</span><span><strong>실무 영어 회의 · 이메일</strong> — 입사 직후 바로 쓰는 회의 안건 리딩, 일정 조율, 클라이언트 대응</span></div>
+              </div>
+            </div>
+            <div class="guide-card">
+              <h3>3. 왜 '3단계 어순 구조'로 훈련해야 할까요?</h3>
+              <p>
+                면접 스크립트를 통째로 외우면 꼬리질문 하나에 바로 무너집니다.
+                <strong>STEP 1(핵심 행동 동사)</strong>을 먼저 꺼내고 <strong>STEP 2~3(대상·수치·결과)</strong>를 뒤로 붙이는 구조를 체화하면,
+                예상치 못한 압박 질문에도 즉석에서 논리적인 영어 답변을 조립할 수 있습니다.
+              </p>
+            </div>
+            <div class="guide-card">
+              <h3>4. 이 웹앱과 전자책의 목표 &amp; 활용 루틴</h3>
+              <p>
+                <strong>목표</strong>: 면접 직전 5일 만에 핵심 9단계(45문장)에서 <strong>3초 안에 프로페셔널한 동사 문장을 꺼내는 실전 대응력 완성</strong>.
+              </p>
+              <ul class="guide-list">
+                <li><strong>1단계 (PDF 전자책)</strong>: 면접 단계별 핵심 뼈대와 감점 방지 포인트 숙지</li>
+                <li><strong>2단계 (웹앱 · 🧩 블록 조립)</strong>: 비즈니스 동사·전치사 함정 오답 제거</li>
+                <li><strong>3단계 (웹앱 · 🎙️ 직접 말하기)</strong>: 실제 면접처럼 3초 안에 입으로 말해 음성인식 통과</li>
+              </ul>
+              <button class="btn pri" id="startFromGuide" type="button" style="margin-top:6px;">지금 바로 1단계 훈련 시작하기 →</button>
+            </div>
+          `;
+        }
+        const btn = $("startFromGuide");
+        if (btn) {
+          btn.onclick = () => {
+            mode = "drill";
+            $("tabDrill").classList.add("on");
+            $("tabReview").classList.remove("on");
+            $("tabGuide").classList.remove("on");
+            renderAll();
+          };
+        }
+      }
+
       function renderAll() {
         updateProgress();
         renderUnits();
+        $("unitList").hidden = mode === "guide";
         if (mode === "drill") {
           $("drillSec").hidden = false;
           $("reviewSec").hidden = true;
+          $("guideSec").hidden = true;
           $("dock").hidden = false;
           renderDrill();
-        } else {
+        } else if (mode === "review") {
           clearThink();
           $("drillSec").hidden = true;
           $("reviewSec").hidden = false;
+          $("guideSec").hidden = true;
           $("dock").hidden = true;
           renderReview();
+        } else {
+          clearThink();
+          $("drillSec").hidden = true;
+          $("reviewSec").hidden = true;
+          $("guideSec").hidden = false;
+          $("dock").hidden = true;
+          renderGuide();
         }
       }
 
@@ -1586,12 +1767,21 @@
         mode = "drill";
         $("tabDrill").classList.add("on");
         $("tabReview").classList.remove("on");
+        $("tabGuide").classList.remove("on");
         renderAll();
       };
       $("tabReview").onclick = () => {
         mode = "review";
         $("tabReview").classList.add("on");
         $("tabDrill").classList.remove("on");
+        $("tabGuide").classList.remove("on");
+        renderAll();
+      };
+      $("tabGuide").onclick = () => {
+        mode = "guide";
+        $("tabGuide").classList.add("on");
+        $("tabDrill").classList.remove("on");
+        $("tabReview").classList.remove("on");
         renderAll();
       };
       $("timerToggle").onclick = () => {
