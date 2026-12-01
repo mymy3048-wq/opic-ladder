@@ -845,6 +845,8 @@
 
       function renderDrill() {
         clearThink();
+        pickedIndices = [];
+        stepSolved = false;
         const u = currentUnit();
         const s = currentSent();
         const st = s.steps[stepIdx];
@@ -859,7 +861,7 @@
         s.steps.forEach((item, idx) => {
           const div = document.createElement("div");
           const isCur = idx === stepIdx;
-          const isDone = idx < stepIdx || (idx === stepIdx && stepSolved);
+          const isDone = idx < stepIdx;
           const fullEn = stepFullEn(s, idx);
           div.className = `step-item${isCur ? " current" : ""}${isDone ? " done" : ""}`;
           div.innerHTML = `
@@ -883,8 +885,6 @@
             .map((w, i) => ({ w, id: i, trap: false }))
             .concat(distractors.map((w, i) => ({ w, id: 100 + i, trap: true })))
         );
-        pickedIndices = [];
-        stepSolved = false;
 
         $("msg").textContent = "";
         $("msg").className = "msg";
