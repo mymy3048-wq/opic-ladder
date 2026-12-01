@@ -1,6 +1,6 @@
 // 100% Original Speaking Ladder Data — Split into OPIc (Main) & Foreign Interview Editions
 window.SPEAKING_LADDER_DATA = {
-  "purchaseUrl": "https://kmong.com",
+  "purchaseUrl": "https://kmong.com/gig/887424",
   "validCodes": [
     "OPIC-PRO-2026",
     "LADDER-VIP-2026"
@@ -2269,7 +2269,7 @@ window.SPEAKING_LADDER_DATA = {
       "name": "오픽 IH·AL 15문제 실전 콤보",
       "shortName": "🎯 오픽 IH·AL",
       "subtitle": "Q1 자기소개 → 서베이·돌발 3콤보 → Q11~13 롤플레이 → Q14~15 AL 비교",
-      "purchaseUrl": "https://kmong.com",
+      "purchaseUrl": "https://kmong.com/gig/887424",
       "priceLabel": "9,900원",
       "ebookTitle": "오픽 IH·AL 15문제 실전 콤보 55문장"
     },
@@ -2278,7 +2278,7 @@ window.SPEAKING_LADDER_DATA = {
       "name": "외국계 영어 면접 & 실무",
       "shortName": "💼 외국계 면접",
       "subtitle": "1분 자기소개 → 지원 동기 → STAR 성과 → 압박·연봉 → 영어 회의·이메일",
-      "purchaseUrl": "https://kmong.com",
+      "purchaseUrl": "https://kmong.com/gig/887424",
       "priceLabel": "9,900원",
       "ebookTitle": "외국계 영어 면접 & 실무 45문장"
     }
