@@ -1230,47 +1230,37 @@
           .map((w) => numMap[w] || w);
       }
 
+      // Only true ASR homophones (NEVER include tense/preposition traps like work/worked, in/at, a/an!)
       const ASR_ALIASES = {
-        i: ["eye", "aye", "hi"],
-        have: ["half", "of", "ive"],
-        worked: ["walked", "work", "word", "world", "woked"],
-        firm: ["from", "form", "farm", "phone", "fun"],
-        for: ["four", "far", "fore"],
-        three: ["tree", "free", "tri"],
-        years: ["ears", "year", "here", "yours"],
-        at: ["add", "it", "hat"],
-        an: ["and", "a", "in", "on"],
-        a: ["an", "uh", "the"],
-        it: ["at", "eat", "id"],
-        to: ["two", "too", "do"],
-        into: ["in", "to", "onto"],
-        with: ["width", "we", "will"],
-        daily: ["deli", "delay", "daly"],
-        team: ["tim", "theme", "teen"],
-        busy: ["bizi", "easy", "dizzy"],
-        kind: ["find", "kinda", "pine"],
-        turn: ["ton", "ten", "torn"],
-        fixes: ["fix", "sixes", "faces"],
-        saved: ["save", "safe"],
-        five: ["file", "fine"],
-        hours: ["ours", "our", "house"],
-        weekly: ["weakly", "quickly"],
-        live: ["leave", "life", "love"],
-        cozy: ["cosy", "crazy", "rosy"],
-        cafe: ["coffee", "copy"],
-        vibe: ["five", "wife", "by"],
-        book: ["look", "cook"],
-        staff: ["stuff", "stop"],
-        rely: ["reply", "really"],
-        apps: ["abs", "acts", "app"],
-        fit: ["feet", "bit", "pit"],
-        beat: ["bit", "meet", "eat"],
-        poured: ["board", "port", "pour"],
-        grabbed: ["grab", "crab"],
-        flag: ["black", "flat"],
-        flagged: ["flag", "flaked"],
-        ship: ["sheep", "chip", "cheap"],
-        draft: ["craft", "drive"],
+        i: ["eye", "aye"],
+        have: ["half", "ive"],
+        worked: ["walked", "woked"],
+        firm: ["from", "form", "farm"],
+        for: ["four", "fore"],
+        three: ["tree", "free"],
+        years: ["ears", "yours"],
+        at: ["add"],
+        to: ["two", "too"],
+        daily: ["deli", "delay"],
+        team: ["tim", "theme"],
+        busy: ["bizi", "dizzy"],
+        kind: ["kinda"],
+        turn: ["ton", "torn"],
+        fixes: ["sixes"],
+        five: ["file"],
+        hours: ["ours"],
+        weekly: ["weakly"],
+        live: ["leave"],
+        cozy: ["cosy"],
+        cafe: ["coffee"],
+        staff: ["stuff"],
+        rely: ["reply"],
+        apps: ["abs"],
+        fit: ["feet"],
+        beat: ["bit"],
+        poured: ["board", "port"],
+        ship: ["sheep"],
+        draft: ["craft"],
       };
 
       function levenshtein(a, b) {
@@ -1291,21 +1281,23 @@
         return dp[m];
       }
 
-      function wordsSimilar(spoken, expected) {
+      function wordsSimilar(spoken, expected, trapSet) {
         if (spoken === expected) return true;
+        // Never fuzzy-match if the spoken word is an explicit distractor trap for this step!
+        if (trapSet && trapSet.has(spoken)) return false;
         const aliases = ASR_ALIASES[expected];
         if (aliases && aliases.includes(spoken)) return true;
-        // Strip common inflection differences (s/ed)
-        if (expected.length >= 4 && (spoken + "s" === expected || spoken + "ed" === expected || spoken + "d" === expected || expected + "s" === spoken)) {
-          return true;
-        }
+        // Only allow tiny typo-level edit distance on longer content words (>= 5 chars),
+        // and never confuse tense endings (-ed / -ing)
+        if (expected.endsWith("ed") && !spoken.endsWith("ed") && !spoken.endsWith("d") && !spoken.endsWith("t")) return false;
+        if (expected.endsWith("ing") && !spoken.endsWith("ing")) return false;
         const dist = levenshtein(spoken, expected);
         if (expected.length >= 7 && dist <= 2) return true;
-        if (expected.length >= 4 && dist <= 1) return true;
+        if (expected.length >= 5 && dist <= 1) return true;
         return false;
       }
 
-      function scoreWordMatch(spokenWords, expectedWords) {
+      function scoreWordMatch(spokenWords, expectedWords, trapSet) {
         if (!expectedWords.length) return { ratio: 0, matchedFlags: [] };
         const pool = spokenWords.slice();
         const flags = expectedWords.map((ew) => {
@@ -1315,8 +1307,8 @@
             pool.splice(i, 1);
             return true;
           }
-          // Phonetic / fuzzy match second
-          i = pool.findIndex((sw) => wordsSimilar(sw, ew));
+          // Phonetic / fuzzy match second (respecting trapSet)
+          i = pool.findIndex((sw) => wordsSimilar(sw, ew, trapSet));
           if (i !== -1) {
             pool.splice(i, 1);
             return true;
@@ -1327,13 +1319,13 @@
         return { ratio: hits / expectedWords.length, matchedFlags: flags };
       }
 
-      function snapTranscriptToPool(transcript, referenceWords) {
+      function snapTranscriptToPool(transcript, referenceWords, trapSet) {
         const spoken = normalizeSpeech(transcript);
         if (!spoken.length) return transcript;
         const snapped = spoken.map((sw) => {
           const exact = referenceWords.find((rw) => rw === sw);
           if (exact) return exact;
-          const fuzzy = referenceWords.find((rw) => wordsSimilar(sw, rw));
+          const fuzzy = referenceWords.find((rw) => wordsSimilar(sw, rw, trapSet));
           return fuzzy || sw;
         });
         return snapped.join(" ");
@@ -1346,6 +1338,9 @@
         const s = currentSent();
         const st = s.steps[stepIdx];
         const fullEn = stepFullEn(s, stepIdx);
+        const trapSet = new Set(
+          poolWords.filter((p) => p.trap).flatMap((p) => normalizeSpeech(p.w))
+        );
         const refWords = normalizeSpeech(
           [prefixText, st.add, s.en].concat(poolWords.map((p) => p.w)).join(" ")
         );
@@ -1356,11 +1351,11 @@
           let bestAlt = alts[0];
           let bestRatio = -1;
           for (const alt of alts) {
-            const r = scoreWordMatch(normalizeSpeech(alt), fullExpected).ratio;
+            const r = scoreWordMatch(normalizeSpeech(alt), fullExpected, null).ratio;
             if (r > bestRatio) { bestRatio = r; bestAlt = alt; }
           }
-          const shown = snapTranscriptToPool(bestAlt, fullExpected);
-          if (bestRatio >= 0.72) {
+          const shown = snapTranscriptToPool(bestAlt, fullExpected, null);
+          if (bestRatio >= 0.78) {
             $("voiceBox").className = "voice-box ok";
             $("heardBox").innerHTML = `<span class="word-ok">✓ “${shown}”</span>`;
             $("msg").className = "msg ok";
@@ -1382,14 +1377,15 @@
         for (const alt of alts) {
           const sw = normalizeSpeech(alt);
           const r = Math.max(
-            scoreWordMatch(sw, chunkExpected).ratio,
-            scoreWordMatch(sw, fullExpected).ratio
+            scoreWordMatch(sw, chunkExpected, trapSet).ratio,
+            scoreWordMatch(sw, fullExpected, trapSet).ratio
           );
           if (r > bestRatio) { bestRatio = r; bestAlt = alt; }
         }
 
-        const passThreshold = chunkExpected.length <= 2 ? 0.99 : 0.72;
-        const shown = snapTranscriptToPool(bestAlt, refWords);
+        // Strict on short steps (<= 4 words, including Step 1!): require ALL words to match!
+        const passThreshold = chunkExpected.length <= 4 ? 0.99 : 0.80;
+        const shown = snapTranscriptToPool(bestAlt, refWords, trapSet);
 
         if (bestRatio >= passThreshold) {
           $("voiceBox").className = "voice-box ok";
