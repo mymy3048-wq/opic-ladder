@@ -745,6 +745,38 @@
     .heard-hint { font-size: 12px; color: var(--muted); }
     .word-ok { color: var(--accent); font-weight: 700; }
     .word-miss { color: var(--danger); text-decoration: underline wavy var(--danger); font-weight: 700; }
+    .voice-cands-wrap {
+      width: 100%;
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .voice-cands-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .voice-cands {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .cand-chip {
+      font-family: "Outfit", "IBM Plex Sans KR", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      user-select: none;
+    }
   </style>
 </head>
 <body>
@@ -838,6 +870,10 @@
         <button id="micBtn" class="mic-btn" type="button">🎙️ 눌러서 영어로 말하기</button>
         <div class="heard-box" id="heardBox">
           <span class="heard-hint">버튼을 누르고 위 단계를 영어로 소리 내어 말해보세요.</span>
+        </div>
+        <div class="voice-cands-wrap" id="voiceCandsWrap">
+          <div class="voice-cands-label">💡 후보 단어 (함정 단어를 피해 입으로 말해보세요)</div>
+          <div class="voice-cands" id="voiceCands"></div>
         </div>
       </div>
 
@@ -1374,7 +1410,7 @@
             .concat(distractors.map((w, i) => ({ w, id: 100 + i, trap: true })))
         );
 
-        // Reset voice box UI
+        // Reset voice box UI & render shuffled candidate words (with traps)
         $("voiceBox").className = "voice-box";
         if (prefixText) {
           $("voicePrefix").textContent = `${prefixText}  +  ...`;
@@ -1383,6 +1419,14 @@
           $("voicePrefix").hidden = true;
         }
         $("heardBox").innerHTML = `<span class="heard-hint">버튼을 누르고 위 단계를 영어로 소리 내어 말해보세요.</span>`;
+        const vc = $("voiceCands");
+        vc.innerHTML = "";
+        poolWords.forEach((item) => {
+          const sp = document.createElement("span");
+          sp.className = "cand-chip";
+          sp.textContent = item.w;
+          vc.appendChild(sp);
+        });
 
         $("msg").textContent = "";
         $("msg").className = "msg";
