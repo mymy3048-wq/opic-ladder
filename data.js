@@ -2278,7 +2278,7 @@ window.SPEAKING_LADDER_DATA = {
       "name": "외국계 영어 면접 & 실무",
       "shortName": "💼 외국계 면접",
       "subtitle": "1분 자기소개 → 지원 동기 → STAR 성과 → 압박·연봉 → 영어 회의·이메일",
-      "purchaseUrl": "https://kmong.com/gig/887424",
+      "purchaseUrl": "https://kmong.com/gig/889164",
       "priceLabel": "10,000원",
       "ebookTitle": "외국계 영어 면접 & 실무 45문장"
     }
