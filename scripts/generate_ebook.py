@@ -615,8 +615,8 @@ def build_html(spec, units):
       color: {accent_dark};
       margin: 3.5px 0 5.5px;
     }}
-    .ladder-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 5px; }}
-    .ladder-step {{ background: #f1f5f9; border-radius: 6px; padding: 4px 7px; display: flex; flex-direction: column; gap: 1px; }}
+    .ladder-grid {{ display: flex; gap: 5px; margin-bottom: 5px; }}
+    .ladder-step {{ flex: 1; min-width: 0; background: #f1f5f9; border-radius: 6px; padding: 4px 6px; display: flex; flex-direction: column; gap: 1px; }}
     .st-num {{ font-family: "Outfit", sans-serif; font-size: 8.5px; font-weight: 800; color: {accent}; }}
     .st-ko {{ font-size: 9.5px; color: #475569; }}
     .st-en {{ font-family: "Outfit", sans-serif; font-size: 10px; font-weight: 700; color: #0f172a; }}

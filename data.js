@@ -133,11 +133,15 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I live in an apartment five minutes from the subway.",
           "steps": [
             {
-              "ko": "저는 아파트에 살아요",
-              "add": "I live in an apartment"
+              "ko": "저는 살아요 (핵심 동사)",
+              "add": "I live"
             },
             {
-              "ko": "+ 5분 거리에 있는",
+              "ko": "+ 아파트에",
+              "add": "in an apartment"
+            },
+            {
+              "ko": "+ 5분 거리인",
               "add": "five minutes"
             },
             {
@@ -173,15 +177,19 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I visit a local cafe to study every weekend.",
           "steps": [
             {
-              "ko": "저는 동네 카페에 가요",
-              "add": "I visit a local cafe"
+              "ko": "저는 방문해요 (핵심 동사)",
+              "add": "I visit"
             },
             {
-              "ko": "+ 공부하러",
+              "ko": "+ 동네 카페를",
+              "add": "a local cafe"
+            },
+            {
+              "ko": "+ 공부하려고",
               "add": "to study"
             },
             {
-              "ko": "+ 매주 주말마다",
+              "ko": "+ 주말마다",
               "add": "every weekend."
             }
           ],
@@ -213,16 +221,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "My neighborhood feels convenient with parks and stores nearby.",
           "steps": [
             {
-              "ko": "우리 동네는 편하게 느껴져요",
+              "ko": "우리 동네는 편리해요",
               "add": "My neighborhood feels convenient"
             },
             {
-              "ko": "+ 공원과 가게들이 있어서",
-              "add": "with parks and stores"
-            },
-            {
-              "ko": "+ 바로 근처에",
-              "add": "nearby."
+              "ko": "+ 근처에 공원과 상점이 있어",
+              "add": "with parks and stores nearby."
             }
           ],
           "point": "with + 명사 + nearby = 부대상황으로 문장을 간결하게 확장"
@@ -294,8 +298,12 @@ window.SPEAKING_LADDER_DATA = {
               "add": "an iced latte"
             },
             {
-              "ko": "+ 그리고 창가에 앉아요",
-              "add": "and sit by the window."
+              "ko": "+ 그리고 앉아요",
+              "add": "and sit"
+            },
+            {
+              "ko": "+ 창가에",
+              "add": "by the window."
             }
           ],
           "point": "sit by the window = 창가 자리에 앉다 (near보다 by가 원어민 표현)"
@@ -359,15 +367,19 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I hit the gym three times a week to unwind.",
           "steps": [
             {
-              "ko": "저는 헬스장에 가요",
-              "add": "I hit the gym"
+              "ko": "저는 가요 (핵심 동사)",
+              "add": "I hit"
+            },
+            {
+              "ko": "+ 헬스장에",
+              "add": "the gym"
             },
             {
               "ko": "+ 일주일에 세 번",
               "add": "three times a week"
             },
             {
-              "ko": "+ 긴장·스트레스를 풀려고",
+              "ko": "+ 스트레스를 풀려고",
               "add": "to unwind."
             }
           ],
@@ -520,8 +532,12 @@ window.SPEAKING_LADDER_DATA = {
               "add": "late snacks"
             },
             {
-              "ko": "+ 그리고 물을 더 마셔요",
-              "add": "and drink more water."
+              "ko": "+ 그리고 마셔요",
+              "add": "and drink"
+            },
+            {
+              "ko": "+ 물을 더 많이",
+              "add": "more water."
             }
           ],
           "point": "cut back on ~ = (음식·소비 등을) 의식적으로 줄이다"
@@ -585,15 +601,19 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I went to Jeju Island with friends last fall.",
           "steps": [
             {
-              "ko": "저는 제주도에 갔어요",
-              "add": "I went to Jeju Island"
+              "ko": "저는 갔어요 (핵심 동사)",
+              "add": "I went"
             },
             {
-              "ko": "+ 친구들과 함께",
+              "ko": "+ 제주도에",
+              "add": "to Jeju Island"
+            },
+            {
+              "ko": "+ 친구들과",
               "add": "with friends"
             },
             {
-              "ko": "+ 작년 가을에",
+              "ko": "+ 지난가을에",
               "add": "last fall."
             }
           ],
@@ -605,15 +625,19 @@ window.SPEAKING_LADDER_DATA = {
           "en": "We rented a car and drove along the coast.",
           "steps": [
             {
-              "ko": "우리는 차를 렌트했어요",
-              "add": "We rented a car"
+              "ko": "우리는 빌렸어요 (핵심 동사)",
+              "add": "We rented"
+            },
+            {
+              "ko": "+ 차 한 대를",
+              "add": "a car"
             },
             {
               "ko": "+ 그리고 운전했어요",
               "add": "and drove"
             },
             {
-              "ko": "+ 해안가를 따라",
+              "ko": "+ 해안 도로를 따라",
               "add": "along the coast."
             }
           ],
@@ -645,16 +669,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "Watching the ocean sunset made all my fatigue vanish.",
           "steps": [
             {
-              "ko": "바다 노을을 보는 것이",
+              "ko": "바다 일몰을 보는 것이",
               "add": "Watching the ocean sunset"
             },
             {
-              "ko": "+ 제 피로를 만들었어요",
-              "add": "made all my fatigue"
-            },
-            {
-              "ko": "+ 싹 사라지게",
-              "add": "vanish."
+              "ko": "+ 피로를 싹 사라지게 했어요",
+              "add": "made all my fatigue vanish."
             }
           ],
           "point": "make + 목적어 + vanish(사라지다) = 감동 표현 사역동사"
@@ -665,11 +685,15 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I would love to go back with family next spring.",
           "steps": [
             {
-              "ko": "저는 꼭 다시 가고 싶어요",
-              "add": "I would love to go back"
+              "ko": "저는 정말 원해요",
+              "add": "I would love"
             },
             {
-              "ko": "+ 가족들과 함께",
+              "ko": "+ 다시 가기를",
+              "add": "to go back"
+            },
+            {
+              "ko": "+ 가족과 함께",
               "add": "with family"
             },
             {
@@ -699,10 +723,14 @@ window.SPEAKING_LADDER_DATA = {
           "steps": [
             {
               "ko": "저는 의존해요 (핵심 동사)",
-              "add": "I rely on my phone"
+              "add": "I rely"
             },
             {
-              "ko": "+ 뉴스를 확인하기 위해",
+              "ko": "+ 제 스마트폰에",
+              "add": "on my phone"
+            },
+            {
+              "ko": "+ 뉴스를 확인하려고",
               "add": "to check news"
             },
             {
@@ -722,12 +750,8 @@ window.SPEAKING_LADDER_DATA = {
               "add": "Mobile apps speed up"
             },
             {
-              "ko": "+ 결제와",
-              "add": "payments"
-            },
-            {
-              "ko": "+ 일상 은행 업무를",
-              "add": "and daily banking."
+              "ko": "+ 결제와 일상 은행 업무를",
+              "add": "payments and daily banking."
             }
           ],
           "point": "speed up ~ = make ~ faster보다 간결한 고급 동사구"
@@ -738,16 +762,16 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I turn on silent mode when alerts pile up.",
           "steps": [
             {
-              "ko": "저는 무음 모드를 켜요",
-              "add": "I turn on silent mode"
+              "ko": "저는 켜요 (핵심 동사구)",
+              "add": "I turn on"
             },
             {
-              "ko": "+ 알림들이",
-              "add": "when alerts"
+              "ko": "+ 무음 모드를",
+              "add": "silent mode"
             },
             {
-              "ko": "+ 쌓일 때",
-              "add": "pile up."
+              "ko": "+ 알림이 쌓일 때",
+              "add": "when alerts pile up."
             }
           ],
           "point": "pile up = (알림·일이) 수북이 쌓이다 — 오픽 고득점 이디엄"
@@ -758,12 +782,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I access files anywhere using cloud storage.",
           "steps": [
             {
-              "ko": "저는 파일에 접근해요",
-              "add": "I access files"
+              "ko": "저는 접근해요 (핵심 동사)",
+              "add": "I access"
             },
             {
-              "ko": "+ 어디서나",
-              "add": "anywhere"
+              "ko": "+ 어디서나 파일에",
+              "add": "files anywhere"
             },
             {
               "ko": "+ 클라우드 저장소를 써서",
@@ -815,12 +839,8 @@ window.SPEAKING_LADDER_DATA = {
               "add": "I love autumn best"
             },
             {
-              "ko": "+ 상쾌하고 선선한",
-              "add": "for its crisp,"
-            },
-            {
-              "ko": "+ 바람 때문에",
-              "add": "cool breeze."
+              "ko": "+ 상쾌하고 선선한 바람 때문에",
+              "add": "for its crisp, cool breeze."
             }
           ],
           "point": "crisp breeze = 가을·아침의 상쾌한 바람을 묘사하는 AL 형용사"
@@ -835,12 +855,12 @@ window.SPEAKING_LADDER_DATA = {
               "add": "Rain poured suddenly,"
             },
             {
-              "ko": "+ 그래서 우산을 샀어요",
-              "add": "so I grabbed an umbrella"
+              "ko": "+ 그래서 저는 샀어요",
+              "add": "so I grabbed"
             },
             {
-              "ko": "+ 근처에서",
-              "add": "nearby."
+              "ko": "+ 근처에서 우산을",
+              "add": "an umbrella nearby."
             }
           ],
           "point": "pour + grab = rained heavily / bought보다 생생한 돌발 스토리텔링"
@@ -1037,12 +1057,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I am calling to book a table for two Saturday.",
           "steps": [
             {
-              "ko": "예약하려고 전화했어요",
-              "add": "I am calling to book"
+              "ko": "전화드렸어요 (핵심 동사)",
+              "add": "I am calling"
             },
             {
-              "ko": "+ 두 명 자리를",
-              "add": "a table for two"
+              "ko": "+ 2인 테이블을 예약하려고",
+              "add": "to book a table for two"
             },
             {
               "ko": "+ 토요일에",
@@ -1057,16 +1077,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "Could you tell me if parking is available there?",
           "steps": [
             {
-              "ko": "저에게 말씀해 주실 수 있나요",
+              "ko": "알려주실 수 있나요",
               "add": "Could you tell me"
             },
             {
-              "ko": "+ 주차가 가능한지",
-              "add": "if parking is available"
-            },
-            {
-              "ko": "+ 거기에?",
-              "add": "there?"
+              "ko": "+ 그곳에 주차가 가능한지?",
+              "add": "if parking is available there?"
             }
           ],
           "point": "Could you tell me if ~? = 공손한 질문 패턴"
@@ -1077,8 +1093,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I received a defective item and want an exchange.",
           "steps": [
             {
-              "ko": "저는 하자 있는 물건을 받았어요",
-              "add": "I received a defective item"
+              "ko": "저는 받았어요 (핵심 동사)",
+              "add": "I received"
+            },
+            {
+              "ko": "+ 불량 상품을",
+              "add": "a defective item"
             },
             {
               "ko": "+ 그리고 원해요",
@@ -1097,16 +1117,16 @@ window.SPEAKING_LADDER_DATA = {
           "en": "Could I get a full refund if it's sold out?",
           "steps": [
             {
-              "ko": "전액 환불 받을 수 있을까요",
-              "add": "Could I get a full refund"
+              "ko": "받을 수 있을까요 (동사)",
+              "add": "Could I get"
             },
             {
-              "ko": "+ 만약 그것이",
-              "add": "if it's"
+              "ko": "+ 전액 환불을",
+              "add": "a full refund"
             },
             {
-              "ko": "+ 품절이라면?",
-              "add": "sold out?"
+              "ko": "+ 만약 품절이라면?",
+              "add": "if it's sold out?"
             }
           ],
           "point": "get a full refund = 대안 제시 필수 동사구"
@@ -1150,8 +1170,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I used to shop in stores, but now I order online.",
           "steps": [
             {
-              "ko": "저는 예전에 매장에서 샀어요",
-              "add": "I used to shop in stores,"
+              "ko": "저는 예전에 쇼핑했어요",
+              "add": "I used to shop"
+            },
+            {
+              "ko": "+ 매장에서",
+              "add": "in stores,"
             },
             {
               "ko": "+ 하지만 지금은",
@@ -1194,12 +1218,8 @@ window.SPEAKING_LADDER_DATA = {
               "add": "Young people today value"
             },
             {
-              "ko": "+ 경험을",
-              "add": "experiences"
-            },
-            {
-              "ko": "+ 물건 소유보다",
-              "add": "over owning things."
+              "ko": "+ 물건 소유보다 경험을",
+              "add": "experiences over owning things."
             }
           ],
           "point": "value A over B = B보다 A를 더 가치 있게 여기다"
@@ -1267,12 +1287,8 @@ window.SPEAKING_LADDER_DATA = {
               "add": "Thank you"
             },
             {
-              "ko": "+ 저를 초대해 주셔서",
-              "add": "for having me"
-            },
-            {
-              "ko": "+ 오늘",
-              "add": "today."
+              "ko": "+ 오늘 초대해 주셔서",
+              "add": "for having me today."
             }
           ],
           "point": "Thank you for having me = 원어민 면접 첫인사 1위 표현"
@@ -1303,7 +1319,7 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I automated tasks and saved five hours weekly.",
           "steps": [
             {
-              "ko": "저는 자동화했어요 (동사)",
+              "ko": "저는 자동화했어요 (핵심 동사)",
               "add": "I automated"
             },
             {
@@ -1311,8 +1327,12 @@ window.SPEAKING_LADDER_DATA = {
               "add": "tasks"
             },
             {
-              "ko": "+ 그리고 매주 5시간 아꼈어요",
-              "add": "and saved five hours weekly."
+              "ko": "+ 그리고 아꼈어요",
+              "add": "and saved"
+            },
+            {
+              "ko": "+ 매주 5시간을",
+              "add": "five hours weekly."
             }
           ],
           "point": "automate + save + 숫자 = 면접관이 좋아하는 정량 성과 동사 조합"
@@ -1347,12 +1367,8 @@ window.SPEAKING_LADDER_DATA = {
               "add": "I want to contribute"
             },
             {
-              "ko": "+ 귀사 팀의",
-              "add": "to your team's"
-            },
-            {
-              "ko": "+ 성장에",
-              "add": "growth."
+              "ko": "+ 귀사 팀의 성장에",
+              "add": "to your team's growth."
             }
           ],
           "point": "contribute to ~ = 자기소개 마무리 정석 동사"
@@ -1400,12 +1416,8 @@ window.SPEAKING_LADDER_DATA = {
               "add": "This role aligns closely"
             },
             {
-              "ko": "+ 제 데이터 분석",
-              "add": "with my data analysis"
-            },
-            {
-              "ko": "+ 경력과",
-              "add": "background."
+              "ko": "+ 제 데이터 분석 경력과",
+              "add": "with my data analysis background."
             }
           ],
           "point": "align closely with ~ = fit well보다 전문적인 면접 핵심 동사구"
@@ -1509,8 +1521,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I found the cause and cut API calls in half.",
           "steps": [
             {
-              "ko": "저는 원인을 찾았어요",
-              "add": "I found the cause"
+              "ko": "저는 찾았어요 (핵심 동사)",
+              "add": "I found"
+            },
+            {
+              "ko": "+ 원인을",
+              "add": "the cause"
             },
             {
               "ko": "+ 그리고 API 호출을 줄였어요",
@@ -1549,8 +1565,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I set clear priorities and met the tight deadline.",
           "steps": [
             {
-              "ko": "저는 명확한 우선순위를 세웠어요",
-              "add": "I set clear priorities"
+              "ko": "저는 정했어요 (핵심 동사)",
+              "add": "I set"
+            },
+            {
+              "ko": "+ 명확한 우선순위를",
+              "add": "clear priorities"
             },
             {
               "ko": "+ 그리고 맞췄어요",
@@ -1602,16 +1622,16 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I aligned three teams around one clear launch goal.",
           "steps": [
             {
-              "ko": "저는 세 팀을 조율했어요",
-              "add": "I aligned three teams"
+              "ko": "저는 조율했어요 (핵심 동사)",
+              "add": "I aligned"
             },
             {
-              "ko": "+ 하나의 명확한",
-              "add": "around one clear"
+              "ko": "+ 세 팀을",
+              "add": "three teams"
             },
             {
-              "ko": "+ 출시 목표를 중심으로",
-              "add": "launch goal."
+              "ko": "+ 하나의 명확한 출시 목표 중심으로",
+              "add": "around one clear launch goal."
             }
           ],
           "point": "align A around B = 부서 간 이해관계를 한 목표로 모았다는 리더십 표현"
@@ -1622,8 +1642,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I built consensus with data when opinions clashed.",
           "steps": [
             {
-              "ko": "저는 공감대를 만들었어요",
-              "add": "I built consensus"
+              "ko": "저는 만들었어요 (핵심 동사)",
+              "add": "I built"
+            },
+            {
+              "ko": "+ 공감대를",
+              "add": "consensus"
             },
             {
               "ko": "+ 데이터로",
@@ -1642,12 +1666,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I mentored junior teammates weekly to help them onboard.",
           "steps": [
             {
-              "ko": "저는 멘토링했어요",
-              "add": "I mentored junior teammates"
+              "ko": "저는 멘토링했어요 (핵심 동사)",
+              "add": "I mentored"
             },
             {
-              "ko": "+ 매주",
-              "add": "weekly"
+              "ko": "+ 주니어 동료들을 매주",
+              "add": "junior teammates weekly"
             },
             {
               "ko": "+ 적응을 돕기 위해",
@@ -1824,15 +1848,19 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I underestimated the timeline and ran short on time.",
           "steps": [
             {
-              "ko": "저는 일정을 과소평가했어요",
-              "add": "I underestimated the timeline"
+              "ko": "저는 과소평가했어요 (핵심 동사)",
+              "add": "I underestimated"
             },
             {
-              "ko": "+ 그리고 시간이 부족해졌어요",
+              "ko": "+ 일정을",
+              "add": "the timeline"
+            },
+            {
+              "ko": "+ 그리고 부족해졌어요",
               "add": "and ran short"
             },
             {
-              "ko": "+ 마감에 쫓겨서",
+              "ko": "+ 시간이",
               "add": "on time."
             }
           ],
@@ -1844,8 +1872,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I flagged the issue early and proposed two backup plans.",
           "steps": [
             {
-              "ko": "저는 문제를 일찍 알렸어요",
-              "add": "I flagged the issue early"
+              "ko": "저는 알렸어요 (핵심 동사)",
+              "add": "I flagged"
+            },
+            {
+              "ko": "+ 문제를 일찍",
+              "add": "the issue early"
             },
             {
               "ko": "+ 그리고 제안했어요",
@@ -1884,8 +1916,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I turned the lesson into a checklist to prevent repeats.",
           "steps": [
             {
-              "ko": "저는 교훈을 바꿨어요",
-              "add": "I turned the lesson"
+              "ko": "저는 바꿨어요 (핵심 동사)",
+              "add": "I turned"
+            },
+            {
+              "ko": "+ 그 교훈을",
+              "add": "the lesson"
             },
             {
               "ko": "+ 체크리스트로",
@@ -1941,12 +1977,8 @@ window.SPEAKING_LADDER_DATA = {
               "add": "I aim to grow"
             },
             {
-              "ko": "+ 신뢰받는 도메인",
-              "add": "into a trusted domain"
-            },
-            {
-              "ko": "+ 전문가로 여기서",
-              "add": "expert here."
+              "ko": "+ 여기서 신뢰받는 도메인 전문가로",
+              "add": "into a trusted domain expert here."
             }
           ],
           "point": "aim to grow into ~ = '3~5년 후 목표' 질문의 가장 깔끔한 답변"
@@ -2054,12 +2086,8 @@ window.SPEAKING_LADDER_DATA = {
               "add": "Let me quickly walk you"
             },
             {
-              "ko": "+ 전체적으로 훑어보며",
-              "add": "through"
-            },
-            {
-              "ko": "+ 오늘의 핵심 안건을",
-              "add": "today's main agenda."
+              "ko": "+ 오늘 핵심 안건 전체를",
+              "add": "through today's main agenda."
             }
           ],
           "point": "walk someone through ~ = 회의·발표 오프닝 원어민 1위 동사구"
@@ -2070,8 +2098,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I agree with that approach, though we need risk checks.",
           "steps": [
             {
-              "ko": "저는 그 방향에 동의해요",
-              "add": "I agree with that approach,"
+              "ko": "저는 동의해요 (핵심 동사)",
+              "add": "I agree"
+            },
+            {
+              "ko": "+ 그 방향에",
+              "add": "with that approach,"
             },
             {
               "ko": "+ 하지만 우리는 필요해요",
@@ -2110,8 +2142,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I will handle this part and update Slack by Friday.",
           "steps": [
             {
-              "ko": "제가 이 부분을 맡을게요",
-              "add": "I will handle this part"
+              "ko": "제가 맡을게요 (핵심 동사)",
+              "add": "I will handle"
+            },
+            {
+              "ko": "+ 이 부분을",
+              "add": "this part"
             },
             {
               "ko": "+ 그리고 슬랙에 공유할게요",
@@ -2183,8 +2219,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I will highlight three key figures before diving into details.",
           "steps": [
             {
-              "ko": "저는 세 핵심 수치를 강조할게요",
-              "add": "I will highlight three key figures"
+              "ko": "저는 강조할게요 (핵심 동사)",
+              "add": "I will highlight"
+            },
+            {
+              "ko": "+ 세 가지 핵심 수치를",
+              "add": "three key figures"
             },
             {
               "ko": "+ 깊이 들어가기 전에",
@@ -2207,12 +2247,8 @@ window.SPEAKING_LADDER_DATA = {
               "add": "Sorry for the trouble;"
             },
             {
-              "ko": "+ 저희가 해결책을 보낼게요",
-              "add": "we will send a fix"
-            },
-            {
-              "ko": "+ 오늘 안으로",
-              "add": "today."
+              "ko": "+ 오늘 안으로 해결책을 보낼게요",
+              "add": "we will send a fix today."
             }
           ],
           "point": "클라이언트 사과 + 구체적 해결 기한(today)을 한 문장에 붙이는 게 핵심"
@@ -2223,16 +2259,16 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I attached the revised draft for your final approval.",
           "steps": [
             {
-              "ko": "수정된 시안을 첨부했어요",
-              "add": "I attached the revised draft"
+              "ko": "저는 첨부했어요 (핵심 동사)",
+              "add": "I attached"
             },
             {
-              "ko": "+ 귀하의 최종",
-              "add": "for your final"
+              "ko": "+ 수정된 시안을",
+              "add": "the revised draft"
             },
             {
-              "ko": "+ 승인을 위해",
-              "add": "approval."
+              "ko": "+ 귀하의 최종 승인을 위해",
+              "add": "for your final approval."
             }
           ],
           "point": "revised draft + final approval = 실무 이메일에서 매일 쓰는 정석 조합"

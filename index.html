@@ -816,7 +816,7 @@
 
     <!-- Mode Tabs -->
     <div class="seg" role="tablist">
-      <button id="tabDrill" class="on" type="button">3단계 문장 쌓기</button>
+      <button id="tabDrill" class="on" type="button">단계별 문장 쌓기</button>
       <button id="tabReview" type="button">패턴 복습</button>
       <button id="tabGuide" type="button">📖 시험·학습 가이드</button>
     </div>
@@ -940,7 +940,7 @@
   </div>
 
   <script src="voice.js?v=6"></script>
-  <script src="data.js?v=7"></script>
+  <script src="data.js?v=8"></script>
   <script>
     (function () {
       const DATA = window.SPEAKING_LADDER_DATA;
@@ -1089,7 +1089,7 @@
       function currentUnit() { return editionUnits()[unitIdx]; }
       function currentSent() { return currentUnit().sentences[sentIdx]; }
       function sentKey(u, s) { return `${u.id}_${s.no}`; }
-      function audioPath(u, s, tag) { return `audio/${u.id}_${s.no}_${tag}.mp3?v=2`; }
+      function audioPath(u, s, tag) { return `audio/${u.id}_${s.no}_${tag}.mp3?v=3`; }
 
       function updateProgress() {
         const units = editionUnits();
