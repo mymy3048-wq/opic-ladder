@@ -78,9 +78,9 @@ EDITION_SPECS = [
         "guide_title": "주제별 학습 로드맵 & 전체 목차",
         "toc_groups": [
             ("PART 1 · Q1 고정 자기소개", ["u01"]),
-            ("PART 2 · 내가 고른 서베이 주제별 챕터 (Q2~Q7)", ["u03", "u11", "u04", "u13", "u05"]),
-            ("PART 3 · 돌발 주제 & 문제 해결 챕터 (Q8~Q10)", ["u12", "u14", "u06"]),
-            ("PART 4 · 롤플레이 & AL 비교·이슈 (Q11~Q15)", ["u07", "u15"]),
+            ("PART 2 · 내가 고른 서베이 주제별 챕터 (Q2~Q7 · 10유닛)", ["u03", "u11", "u04", "u21", "u22", "u23", "u13", "u05", "u24", "u25"]),
+            ("PART 3 · 돌발 주제 & 문제 해결 챕터 (Q8~Q10 · 6유닛)", ["u12", "u14", "u26", "u27", "u28", "u06"]),
+            ("PART 4 · 롤플레이 & AL 비교·이슈 (Q11~Q15 · 3유닛)", ["u07", "u29", "u15"]),
         ],
         "cheat_title": "부록 · 오픽 IH·AL 원어민 필러 & 문장 확장 치트시트",
         "cheat_sub": "짧은 핵심 문장 사이에 아래 필러·연결어만 붙여도 답변 길이가 2배로 늘어나고 AL 원어민 톤이 살아납니다.",
@@ -534,23 +534,23 @@ def build_html(spec, units):
     .intro-goals {{ margin: 4px 0 0; padding-left: 16px; font-size: 11.5px; line-height: 1.65; color: #1e293b; }}
 
     /* Grouped TOC */
-    .toc-group {{ margin-bottom: 11px; }}
+    .toc-group {{ margin-bottom: 6px; }}
     .toc-group-title {{
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       color: #ffffff;
       background: {accent};
-      padding: 5px 10px;
-      border-radius: 7px;
-      margin-bottom: 4px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      margin-bottom: 2px;
     }}
     .toc-item {{
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
+      gap: 7px;
+      padding: 3.3px 8px;
       border-bottom: 1px solid #e2e8f0;
-      font-size: 11.5px;
+      font-size: 10.5px;
     }}
     .toc-code {{ font-family: "Outfit", sans-serif; font-weight: 800; color: {accent}; width: 52px; flex-shrink: 0; }}
     .toc-slot {{

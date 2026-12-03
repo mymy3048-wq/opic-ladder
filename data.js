@@ -1,4 +1,4 @@
-// 100% Original Speaking Ladder Data — Split into OPIc (Main) & Foreign Interview Editions
+// 100% Original Speaking Ladder Data — Split into OPIc (Main, 100 sentences) & Foreign Interview (45 sentences)
 window.SPEAKING_LADDER_DATA = {
   "purchaseUrl": "https://kmong.com/gig/887424",
   "validCodes": [
@@ -471,8 +471,339 @@ window.SPEAKING_LADDER_DATA = {
       "order": 4
     },
     {
+      "id": "u21",
+      "edition": "opic",
+      "examSlot": "Q2~4 서베이 3콤보",
+      "track": "오픽 서베이",
+      "title": "영화·넷플릭스 & 콘텐츠 감상",
+      "level": "IH ~ AL",
+      "free": false,
+      "sentences": [
+        {
+          "no": 1,
+          "ko": "저는 금요일 밤마다 집에서 영화를 봐요.",
+          "en": "I watch movies at home every Friday night.",
+          "steps": [
+            {
+              "ko": "저는 영화를 봐요 (핵심 동사)",
+              "add": "I watch movies"
+            },
+            {
+              "ko": "+ 집에서",
+              "add": "at home"
+            },
+            {
+              "ko": "+ 매주 금요일 밤마다",
+              "add": "every Friday night."
+            }
+          ],
+          "point": "every Friday night = 오픽 취미 루틴 묘사의 가장 자연스러운 시간 표현"
+        },
+        {
+          "no": 2,
+          "ko": "저는 긴장감 넘치는 스릴러와 코미디에 끌려요.",
+          "en": "I am drawn to gripping thrillers and light comedies.",
+          "steps": [
+            {
+              "ko": "저는 ~에 끌려요 (표현+전치사)",
+              "add": "I am drawn to"
+            },
+            {
+              "ko": "+ 몰입감 있는 스릴러와",
+              "add": "gripping thrillers"
+            },
+            {
+              "ko": "+ 가벼운 코미디",
+              "add": "and light comedies."
+            }
+          ],
+          "point": "be drawn to ~ = I like ~ 반복을 피하는 AL 고급 선호 표현"
+        },
+        {
+          "no": 3,
+          "ko": "저는 예매하기 전에 항상 짧은 예고편을 확인해요.",
+          "en": "I always check a short trailer before booking tickets.",
+          "steps": [
+            {
+              "ko": "저는 항상 확인해요",
+              "add": "I always check"
+            },
+            {
+              "ko": "+ 짧은 예고편을",
+              "add": "a short trailer"
+            },
+            {
+              "ko": "+ 표를 예매하기 전에",
+              "add": "before booking tickets."
+            }
+          ],
+          "point": "before + -ing = before I book보다 짧고 유창한 분사 연결"
+        },
+        {
+          "no": 4,
+          "ko": "지난주에 본 영화는 반전이 있어서 정말 인상 깊었어요.",
+          "en": "The film I saw last week had a wild plot twist.",
+          "steps": [
+            {
+              "ko": "지난주에 본 영화는",
+              "add": "The film I saw last week"
+            },
+            {
+              "ko": "+ 엄청난 반전이 있었어요",
+              "add": "had a wild plot twist."
+            }
+          ],
+          "point": "a wild plot twist = 영화 경험담에서 AL 점수를 끌어올리는 원어민 표현"
+        },
+        {
+          "no": 5,
+          "ko": "영화가 끝나면 친구와 엔딩에 대해 한참 수다를 떨어요.",
+          "en": "I chat with friends about the ending right after.",
+          "steps": [
+            {
+              "ko": "저는 ~와 수다를 떨어요 (동사+전치사)",
+              "add": "I chat with"
+            },
+            {
+              "ko": "+ 친구들",
+              "add": "friends"
+            },
+            {
+              "ko": "+ 엔딩에 대해 바로 직후에",
+              "add": "about the ending right after."
+            }
+          ],
+          "point": "chat with A about B = talk보다 편안하고 구어체다운 동사"
+        }
+      ],
+      "order": 5,
+      "code": "UNIT 05"
+    },
+    {
+      "id": "u22",
+      "edition": "opic",
+      "examSlot": "Q2~4 서베이 3콤보",
+      "track": "오픽 서베이",
+      "title": "음악 감상 & 플레이리스트·콘서트",
+      "level": "IH ~ AL",
+      "free": false,
+      "sentences": [
+        {
+          "no": 1,
+          "ko": "저는 출근하는 내내 팝 음악을 들어요.",
+          "en": "I listen to upbeat pop music on my way to work.",
+          "steps": [
+            {
+              "ko": "저는 ~를 들어요 (동사+전치사)",
+              "add": "I listen to"
+            },
+            {
+              "ko": "+ 신나는 팝 음악",
+              "add": "upbeat pop music"
+            },
+            {
+              "ko": "+ 출근하는 길에",
+              "add": "on my way to work."
+            }
+          ],
+          "point": "listen to + upbeat = listen만 단독으로 쓰는 한국인 단골 감점 방지"
+        },
+        {
+          "no": 2,
+          "ko": "기분에 따라 다른 플레이리스트를 골라 틀어요.",
+          "en": "I pick different playlists depending on my mood.",
+          "steps": [
+            {
+              "ko": "저는 골라요 (핵심 동사)",
+              "add": "I pick"
+            },
+            {
+              "ko": "+ 다른 플레이리스트들을",
+              "add": "different playlists"
+            },
+            {
+              "ko": "+ 제 기분에 따라",
+              "add": "depending on my mood."
+            }
+          ],
+          "point": "depending on my mood = 취미·음악·음식 어디나 쓰이는 만능 AL 구문"
+        },
+        {
+          "no": 3,
+          "ko": "일할 때 집중하려고 잔잔한 재즈를 틀어둬요.",
+          "en": "I put on soft jazz to stay focused at work.",
+          "steps": [
+            {
+              "ko": "저는 ~를 틀어둬요 (동사구)",
+              "add": "I put on"
+            },
+            {
+              "ko": "+ 잔잔한 재즈",
+              "add": "soft jazz"
+            },
+            {
+              "ko": "+ 일할 때 집중하려고",
+              "add": "to stay focused at work."
+            }
+          ],
+          "point": "put on music = play music보다 훨씬 원어민스러운 구어체 구동사"
+        },
+        {
+          "no": 4,
+          "ko": "작년에 갔던 라이브 콘서트는 에너지가 정말 대단했어요.",
+          "en": "The live concert I went to last year was electric.",
+          "steps": [
+            {
+              "ko": "작년에 갔던 라이브 콘서트는",
+              "add": "The live concert I went to last year"
+            },
+            {
+              "ko": "+ 정말 열기가 대단했어요",
+              "add": "was electric."
+            }
+          ],
+          "point": "electric = exciting만 반복하는 대신 쓰는 원어민 현장감 형용사"
+        },
+        {
+          "no": 5,
+          "ko": "스트레스 받을 때 좋아하는 노래를 들으면 기분이 확 풀려요.",
+          "en": "My favorite songs lift my mood whenever I feel stressed.",
+          "steps": [
+            {
+              "ko": "제가 좋아하는 노래들이",
+              "add": "My favorite songs"
+            },
+            {
+              "ko": "+ 기분을 확 띄워줘요",
+              "add": "lift my mood"
+            },
+            {
+              "ko": "+ 스트레스 받을 때마다",
+              "add": "whenever I feel stressed."
+            }
+          ],
+          "point": "lift my mood = make me feel better보다 간결한 AL 감정 표현"
+        }
+      ],
+      "order": 6,
+      "code": "UNIT 06"
+    },
+    {
+      "id": "u23",
+      "edition": "opic",
+      "examSlot": "Q2~4 서베이 3콤보",
+      "track": "오픽 서베이",
+      "title": "공원 산책 & 야외 휴식",
+      "level": "IH ~ AL",
+      "free": false,
+      "sentences": [
+        {
+          "no": 1,
+          "ko": "저는 저녁마다 집 근처 강변 공원을 산책해요.",
+          "en": "I stroll through a riverside park near home every evening.",
+          "steps": [
+            {
+              "ko": "저는 ~를 산책해요 (동사+전치사)",
+              "add": "I stroll through"
+            },
+            {
+              "ko": "+ 집 근처 강변 공원",
+              "add": "a riverside park near home"
+            },
+            {
+              "ko": "+ 매일 저녁마다",
+              "add": "every evening."
+            }
+          ],
+          "point": "stroll through = walk in보다 여유로운 산책 뉘앙스가 살아있는 AL 동사"
+        },
+        {
+          "no": 2,
+          "ko": "그 공원은 잘 닦인 산책로와 푸른 나무로 가득해요.",
+          "en": "The park is packed with shady trees and wide trails.",
+          "steps": [
+            {
+              "ko": "그 공원은 ~로 가득해요 (표현+전치사)",
+              "add": "The park is packed with"
+            },
+            {
+              "ko": "+ 그늘진 나무들과",
+              "add": "shady trees"
+            },
+            {
+              "ko": "+ 넓은 산책로들",
+              "add": "and wide trails."
+            }
+          ],
+          "point": "be packed with ~ = has many ~ 반복을 대체하는 생생한 묘사 표현"
+        },
+        {
+          "no": 3,
+          "ko": "주말에는 돗자리를 펴고 친구들과 피크닉을 즐겨요.",
+          "en": "I spread out a mat and picnic with friends on weekends.",
+          "steps": [
+            {
+              "ko": "저는 펼쳐요 (동사구)",
+              "add": "I spread out"
+            },
+            {
+              "ko": "+ 돗자리를",
+              "add": "a mat"
+            },
+            {
+              "ko": "+ 그리고 피크닉해요",
+              "add": "and picnic"
+            },
+            {
+              "ko": "+ 주말에 친구들과",
+              "add": "with friends on weekends."
+            }
+          ],
+          "point": "spread out a mat = 한국인이 영어로 말하기 막히는 피크닉 필수 표현"
+        },
+        {
+          "no": 4,
+          "ko": "가끔 벤치에 앉아 강아지들과 지나가는 사람들을 구경해요.",
+          "en": "I sometimes sit on a bench and watch people pass by.",
+          "steps": [
+            {
+              "ko": "저는 가끔 ~에 앉아요 (동사+전치사)",
+              "add": "I sometimes sit on"
+            },
+            {
+              "ko": "+ 벤치",
+              "add": "a bench"
+            },
+            {
+              "ko": "+ 그리고 지나가는 사람들을 구경해요",
+              "add": "and watch people pass by."
+            }
+          ],
+          "point": "watch people pass by = 공원·카페 묘사 어디든 넣기 좋은 자연스러운 디테일"
+        },
+        {
+          "no": 5,
+          "ko": "신선한 공기를 마시면 하루 피로가 금방 사라져요.",
+          "en": "Getting fresh air melts my daily stress away.",
+          "steps": [
+            {
+              "ko": "신선한 공기를 마시는 것이",
+              "add": "Getting fresh air"
+            },
+            {
+              "ko": "+ 하루 스트레스를 녹여 없애줘요",
+              "add": "melts my daily stress away."
+            }
+          ],
+          "point": "melt stress away = 스트레스가 사르르 풀린다는 원어민 관용 표현"
+        }
+      ],
+      "order": 7,
+      "code": "UNIT 07"
+    },
+    {
       "id": "u13",
-      "code": "UNIT 05",
+      "code": "UNIT 08",
       "track": "오픽 필수",
       "title": "건강·운동 루틴 & 스트레스 해소",
       "level": "IH ~ AL",
@@ -585,11 +916,11 @@ window.SPEAKING_LADDER_DATA = {
       ],
       "edition": "opic",
       "examSlot": "Q5~7 서베이 3콤보",
-      "order": 5
+      "order": 8
     },
     {
       "id": "u05",
-      "code": "UNIT 06",
+      "code": "UNIT 09",
       "track": "오픽 서베이",
       "title": "여행 경험 스토리텔링 (과거 시제)",
       "level": "IH ~ AL",
@@ -706,11 +1037,237 @@ window.SPEAKING_LADDER_DATA = {
       ],
       "edition": "opic",
       "examSlot": "Q5~7 최근 경험",
-      "order": 6
+      "order": 9
+    },
+    {
+      "id": "u24",
+      "edition": "opic",
+      "examSlot": "Q5~7 서베이 3콤보",
+      "track": "오픽 서베이",
+      "title": "쇼핑·패션 & 온라인 구매",
+      "level": "IH ~ AL",
+      "free": false,
+      "sentences": [
+        {
+          "no": 1,
+          "ko": "저는 계절이 바뀔 때마다 편한 옷을 쇼핑해요.",
+          "en": "I shop for comfy clothes whenever the season changes.",
+          "steps": [
+            {
+              "ko": "저는 ~를 쇼핑해요 (동사+전치사)",
+              "add": "I shop for"
+            },
+            {
+              "ko": "+ 편한 옷들",
+              "add": "comfy clothes"
+            },
+            {
+              "ko": "+ 계절이 바뀔 때마다",
+              "add": "whenever the season changes."
+            }
+          ],
+          "point": "shop for ~ = buy보다 자연스러운 쇼핑 전용 동사+전치사 세트"
+        },
+        {
+          "no": 2,
+          "ko": "결제하기 전에 항상 후기와 가격을 비교해요.",
+          "en": "I always compare reviews and prices before checking out.",
+          "steps": [
+            {
+              "ko": "저는 항상 비교해요",
+              "add": "I always compare"
+            },
+            {
+              "ko": "+ 후기와 가격들을",
+              "add": "reviews and prices"
+            },
+            {
+              "ko": "+ 결제하기 전에",
+              "add": "before checking out."
+            }
+          ],
+          "point": "check out = 온라인·오프라인 모두 쓰는 '결제하다' 원어민 표현"
+        },
+        {
+          "no": 3,
+          "ko": "신발은 꼭 매장에서 직접 신어보고 사요.",
+          "en": "I prefer to try on shoes in person before buying.",
+          "steps": [
+            {
+              "ko": "저는 ~를 입어/신어보는 걸 선호해요",
+              "add": "I prefer to try on"
+            },
+            {
+              "ko": "+ 신발들",
+              "add": "shoes"
+            },
+            {
+              "ko": "+ 사기 전에 직접",
+              "add": "in person before buying."
+            }
+          ],
+          "point": "try on + in person = 오프라인 쇼핑 이유 설명의 최강 조합"
+        },
+        {
+          "no": 4,
+          "ko": "지난달 세일 기간에 좋은 재킷을 싸게 건졌어요.",
+          "en": "I scored a great jacket on sale last month.",
+          "steps": [
+            {
+              "ko": "저는 득템했어요 (동사)",
+              "add": "I scored"
+            },
+            {
+              "ko": "+ 멋진 재킷을",
+              "add": "a great jacket"
+            },
+            {
+              "ko": "+ 지난달 세일에서",
+              "add": "on sale last month."
+            }
+          ],
+          "point": "score a jacket on sale = 싸게 득템했다는 생생한 AL 구어체 동사"
+        },
+        {
+          "no": 5,
+          "ko": "사이즈가 안 맞으면 무료 반품으로 바로 교환해요.",
+          "en": "I swap it right away with free returns if it doesn't fit.",
+          "steps": [
+            {
+              "ko": "저는 바로 교환해요",
+              "add": "I swap it right away"
+            },
+            {
+              "ko": "+ 무료 반품으로",
+              "add": "with free returns"
+            },
+            {
+              "ko": "+ 만약 안 맞으면",
+              "add": "if it doesn't fit."
+            }
+          ],
+          "point": "doesn't fit = 옷·신발 사이즈가 안 맞을 때 쓰는 가장 정확한 동사"
+        }
+      ],
+      "order": 10,
+      "code": "UNIT 10"
+    },
+    {
+      "id": "u25",
+      "edition": "opic",
+      "examSlot": "Q5~7 서베이 3콤보",
+      "track": "오픽 서베이",
+      "title": "요리·배달음식 & 식습관",
+      "level": "IH ~ AL",
+      "free": false,
+      "sentences": [
+        {
+          "no": 1,
+          "ko": "저는 평일에 주로 집에서 간단한 요리를 해 먹어요.",
+          "en": "I mostly cook simple meals at home on weekdays.",
+          "steps": [
+            {
+              "ko": "저는 주로 요리해요",
+              "add": "I mostly cook"
+            },
+            {
+              "ko": "+ 간단한 식사들을",
+              "add": "simple meals"
+            },
+            {
+              "ko": "+ 평일에 집에서",
+              "add": "at home on weekdays."
+            }
+          ],
+          "point": "cook simple meals = make food보다 자연스러운 집밥 표현"
+        },
+        {
+          "no": 2,
+          "ko": "너무 지친 날에는 앱으로 음식을 배달시켜요.",
+          "en": "I order in through a delivery app on exhausting days.",
+          "steps": [
+            {
+              "ko": "저는 배달시켜 먹어요 (동사구)",
+              "add": "I order in"
+            },
+            {
+              "ko": "+ 배달 앱을 통해",
+              "add": "through a delivery app"
+            },
+            {
+              "ko": "+ 녹초가 된 날들에",
+              "add": "on exhausting days."
+            }
+          ],
+          "point": "order in = 집으로 음식을 배달시켜 먹다 (원어민 1위 구동사)"
+        },
+        {
+          "no": 3,
+          "ko": "저는 유튜브 레시피를 따라 새로운 파스타를 만들어 봐요.",
+          "en": "I follow YouTube recipes to try out new pasta dishes.",
+          "steps": [
+            {
+              "ko": "저는 따라해요 (핵심 동사)",
+              "add": "I follow"
+            },
+            {
+              "ko": "+ 유튜브 레시피들을",
+              "add": "YouTube recipes"
+            },
+            {
+              "ko": "+ 새로운 파스타 요리를 시도하려고",
+              "add": "to try out new pasta dishes."
+            }
+          ],
+          "point": "follow recipes + try out = 요리 취미 묘사에 완벽한 동사 짝꿍"
+        },
+        {
+          "no": 4,
+          "ko": "지난 주말에는 친구들을 초대해 직접 저녁을 대접했어요.",
+          "en": "I invited friends over and cooked dinner from scratch.",
+          "steps": [
+            {
+              "ko": "저는 친구들을 집에 초대했어요",
+              "add": "I invited friends over"
+            },
+            {
+              "ko": "+ 그리고 저녁을 요리했어요",
+              "add": "and cooked dinner"
+            },
+            {
+              "ko": "+ 처음부터 직접",
+              "add": "from scratch."
+            }
+          ],
+          "point": "from scratch = 반조리 없이 재료부터 직접 요리했다는 AL 고급 표현"
+        },
+        {
+          "no": 5,
+          "ko": "직접 요리하면 식비도 아끼고 훨씬 건강하게 먹게 돼요.",
+          "en": "Cooking at home saves money and keeps my diet balanced.",
+          "steps": [
+            {
+              "ko": "집에서 요리하는 것은",
+              "add": "Cooking at home"
+            },
+            {
+              "ko": "+ 돈을 아껴주고",
+              "add": "saves money"
+            },
+            {
+              "ko": "+ 식단을 균형 있게 유지해 줘요",
+              "add": "and keeps my diet balanced."
+            }
+          ],
+          "point": "keep my diet balanced = 건강 식습관을 깔끔하게 마무리하는 표현"
+        }
+      ],
+      "order": 11,
+      "code": "UNIT 11"
     },
     {
       "id": "u12",
-      "code": "UNIT 07",
+      "code": "UNIT 12",
       "track": "오픽 필수",
       "title": "스마트폰·IT 기술 & 일상 변화",
       "level": "IH ~ AL",
@@ -819,11 +1376,11 @@ window.SPEAKING_LADDER_DATA = {
       ],
       "edition": "opic",
       "examSlot": "Q8~10 돌발 3콤보",
-      "order": 7
+      "order": 12
     },
     {
       "id": "u14",
-      "code": "UNIT 08",
+      "code": "UNIT 13",
       "track": "오픽 돌발",
       "title": "날씨·계절 & 교통 체증 돌발 대처",
       "level": "IH ~ AL",
@@ -928,11 +1485,342 @@ window.SPEAKING_LADDER_DATA = {
       ],
       "edition": "opic",
       "examSlot": "Q8~10 돌발 3콤보",
-      "order": 8
+      "order": 13
+    },
+    {
+      "id": "u26",
+      "edition": "opic",
+      "examSlot": "Q8~10 돌발 3콤보",
+      "track": "오픽 돌발",
+      "title": "은행·병원 & 생활 시설 이용",
+      "level": "IH ~ AL",
+      "free": false,
+      "sentences": [
+        {
+          "no": 1,
+          "ko": "요즘은 대부분 은행 업무를 모바일 앱으로 처리해요.",
+          "en": "I handle most banking tasks on my phone these days.",
+          "steps": [
+            {
+              "ko": "저는 처리해요 (핵심 동사)",
+              "add": "I handle"
+            },
+            {
+              "ko": "+ 대부분의 은행 업무를",
+              "add": "most banking tasks"
+            },
+            {
+              "ko": "+ 요즘 폰으로",
+              "add": "on my phone these days."
+            }
+          ],
+          "point": "handle banking tasks = 오픽 은행 돌발 질문의 가장 세련된 도입"
+        },
+        {
+          "no": 2,
+          "ko": "그래도 대출이나 카드 재발급 때문에 가끔 지점에 가요.",
+          "en": "Still, I visit a local branch for card replacements.",
+          "steps": [
+            {
+              "ko": "그래도 저는 방문해요",
+              "add": "Still, I visit"
+            },
+            {
+              "ko": "+ 동네 지점을",
+              "add": "a local branch"
+            },
+            {
+              "ko": "+ 카드 재발급 때문에",
+              "add": "for card replacements."
+            }
+          ],
+          "point": "a local branch = 은행 지점 (오픽 은행 돌발 필수 단어)"
+        },
+        {
+          "no": 3,
+          "ko": "번호표를 뽑고 차례를 기다릴 때가 가장 지루해요.",
+          "en": "Waiting for my number to be called feels endless.",
+          "steps": [
+            {
+              "ko": "제 번호가 불리길 기다리는 것은",
+              "add": "Waiting for my number to be called"
+            },
+            {
+              "ko": "+ 끝없이 길게 느껴져요",
+              "add": "feels endless."
+            }
+          ],
+          "point": "wait for my number to be called = 은행·병원 대기 묘사 만능 구문"
+        },
+        {
+          "no": 4,
+          "ko": "지난달에 감기가 심해서 동네 병원에 다녀왔어요.",
+          "en": "I went to a neighborhood clinic for a bad cold.",
+          "steps": [
+            {
+              "ko": "저는 ~에 갔어요 (동사+전치사)",
+              "add": "I went to"
+            },
+            {
+              "ko": "+ 동네 병원",
+              "add": "a neighborhood clinic"
+            },
+            {
+              "ko": "+ 심한 감기 때문에",
+              "add": "for a bad cold."
+            }
+          ],
+          "point": "clinic = 작은 동네 의원은 hospital보다 clinic이 훨씬 정확함"
+        },
+        {
+          "no": 5,
+          "ko": "예전보다 예약 앱이 잘 돼 있어서 대기 시간이 크게 줄었어요.",
+          "en": "Booking apps cut down wait times way more than before.",
+          "steps": [
+            {
+              "ko": "예약 앱들이 줄여줬어요",
+              "add": "Booking apps cut down"
+            },
+            {
+              "ko": "+ 대기 시간들을",
+              "add": "wait times"
+            },
+            {
+              "ko": "+ 예전보다 훨씬 많이",
+              "add": "way more than before."
+            }
+          ],
+          "point": "cut down wait times = 은행·병원 과거 vs 현재 비교 만능 문장"
+        }
+      ],
+      "order": 14,
+      "code": "UNIT 14"
+    },
+    {
+      "id": "u27",
+      "edition": "opic",
+      "examSlot": "Q8~10 돌발 3콤보",
+      "track": "오픽 돌발",
+      "title": "재활용·환경 보호 & 분리수거",
+      "level": "IH ~ AL",
+      "free": false,
+      "sentences": [
+        {
+          "no": 1,
+          "ko": "우리 아파트는 매주 화요일마다 분리수거를 해요.",
+          "en": "My apartment complex collects recyclables every Tuesday.",
+          "steps": [
+            {
+              "ko": "우리 아파트 단지는 수거해요",
+              "add": "My apartment complex collects"
+            },
+            {
+              "ko": "+ 재활용품들을",
+              "add": "recyclables"
+            },
+            {
+              "ko": "+ 매주 화요일마다",
+              "add": "every Tuesday."
+            }
+          ],
+          "point": "recyclables = 재활용 쓰레기 (오픽 재활용 돌발 핵심 명사)"
+        },
+        {
+          "no": 2,
+          "ko": "저는 플라스틱, 종이, 캔을 버리기 전에 깨끗이 분류해요.",
+          "en": "I sort out plastic, paper, and cans before tossing them.",
+          "steps": [
+            {
+              "ko": "저는 분류해요 (동사구)",
+              "add": "I sort out"
+            },
+            {
+              "ko": "+ 플라스틱, 종이, 캔을",
+              "add": "plastic, paper, and cans"
+            },
+            {
+              "ko": "+ 버리기 전에",
+              "add": "before tossing them."
+            }
+          ],
+          "point": "sort out + toss = separate / throw away보다 생생한 원어민 동사"
+        },
+        {
+          "no": 3,
+          "ko": "페트병은 라벨을 떼고 헹궈서 배출해야 해요.",
+          "en": "We have to rinse bottles and peel off the labels.",
+          "steps": [
+            {
+              "ko": "우리는 헹궈야 해요",
+              "add": "We have to rinse"
+            },
+            {
+              "ko": "+ 병들을",
+              "add": "bottles"
+            },
+            {
+              "ko": "+ 그리고 라벨을 떼어내요",
+              "add": "and peel off the labels."
+            }
+          ],
+          "point": "rinse + peel off labels = 한국 분리수거 디테일을 AL급으로 묘사"
+        },
+        {
+          "no": 4,
+          "ko": "일회용 컵을 줄이려고 개인 텀블러를 가지고 다녀요.",
+          "en": "I carry a tumbler to cut back on paper cups.",
+          "steps": [
+            {
+              "ko": "저는 텀블러를 들고 다녀요",
+              "add": "I carry a tumbler"
+            },
+            {
+              "ko": "+ ~를 줄이기 위해 (동사구)",
+              "add": "to cut back on"
+            },
+            {
+              "ko": "+ 종이컵들",
+              "add": "paper cups."
+            }
+          ],
+          "point": "cut back on ~ = 환경·건강 주제 모두에 통하는 만능 구동사"
+        },
+        {
+          "no": 5,
+          "ko": "귀찮을 때도 있지만 작은 습관이 환경을 지킨다고 믿어요.",
+          "en": "It takes effort, yet small habits really protect nature.",
+          "steps": [
+            {
+              "ko": "수고가 들긴 하지만,",
+              "add": "It takes effort,"
+            },
+            {
+              "ko": "+ 그럼에도 작은 습관들이",
+              "add": "yet small habits"
+            },
+            {
+              "ko": "+ 정말 자연을 지켜줘요",
+              "add": "really protect nature."
+            }
+          ],
+          "point": "It takes effort, yet ~ = 돌발 주제 마무리 의견 제시 공식"
+        }
+      ],
+      "order": 15,
+      "code": "UNIT 15"
+    },
+    {
+      "id": "u28",
+      "edition": "opic",
+      "examSlot": "Q8~10 돌발 3콤보",
+      "track": "오픽 돌발",
+      "title": "명절·기념일 & 가족 모임",
+      "level": "IH ~ AL",
+      "free": false,
+      "sentences": [
+        {
+          "no": 1,
+          "ko": "한국에서 가장 큰 명절은 추석과 설날이에요.",
+          "en": "Our biggest holidays in Korea are Chuseok and Seollal.",
+          "steps": [
+            {
+              "ko": "한국에서 가장 큰 명절은",
+              "add": "Our biggest holidays in Korea"
+            },
+            {
+              "ko": "+ 추석과 설날이에요",
+              "add": "are Chuseok and Seollal."
+            }
+          ],
+          "point": "명절 돌발 첫 문장 — 고유명사는 영어식 설명 없이 당당하게 말하기"
+        },
+        {
+          "no": 2,
+          "ko": "명절마다 온 가족이 모여 전통 음식을 함께 나눠 먹어요.",
+          "en": "My whole family gathers to share traditional dishes.",
+          "steps": [
+            {
+              "ko": "온 가족이 모여요",
+              "add": "My whole family gathers"
+            },
+            {
+              "ko": "+ 함께 나누기 위해",
+              "add": "to share"
+            },
+            {
+              "ko": "+ 전통 음식들을",
+              "add": "traditional dishes."
+            }
+          ],
+          "point": "gather to share = 명절·파티 묘사에서 가장 자연스러운 동사 조합"
+        },
+        {
+          "no": 3,
+          "ko": "오랜만에 친척들과 밀린 근황을 나누며 웃어요.",
+          "en": "We catch up with relatives and laugh over old stories.",
+          "steps": [
+            {
+              "ko": "우리는 ~와 근황을 나눠요 (동사구)",
+              "add": "We catch up with"
+            },
+            {
+              "ko": "+ 친척들",
+              "add": "relatives"
+            },
+            {
+              "ko": "+ 그리고 옛 이야기로 웃어요",
+              "add": "and laugh over old stories."
+            }
+          ],
+          "point": "catch up with ~ = 오랜만에 만나 안부를 묻다 (오픽 최애 구동사)"
+        },
+        {
+          "no": 4,
+          "ko": "연휴 동안 고속도로가 엄청 막혀서 새벽에 출발했어요.",
+          "en": "We left at dawn to avoid heavy holiday traffic.",
+          "steps": [
+            {
+              "ko": "우리는 새벽에 출발했어요",
+              "add": "We left at dawn"
+            },
+            {
+              "ko": "+ 피하기 위해",
+              "add": "to avoid"
+            },
+            {
+              "ko": "+ 극심한 명절 정체를",
+              "add": "heavy holiday traffic."
+            }
+          ],
+          "point": "leave at dawn = 명절 귀성길 경험담에 생생함을 더하는 표현"
+        },
+        {
+          "no": 5,
+          "ko": "요즘은 명절에 친척 집 대신 가족 여행을 가는 사람도 많아요.",
+          "en": "These days, many families travel instead of staying home.",
+          "steps": [
+            {
+              "ko": "요즘은 많은 가족들이",
+              "add": "These days, many families"
+            },
+            {
+              "ko": "+ 여행을 가요",
+              "add": "travel"
+            },
+            {
+              "ko": "+ 집에 머무는 대신",
+              "add": "instead of staying home."
+            }
+          ],
+          "point": "instead of -ing = 명절 문화의 과거 vs 현재 변화를 한 문장으로 압축"
+        }
+      ],
+      "order": 16,
+      "code": "UNIT 16"
     },
     {
       "id": "u06",
-      "code": "UNIT 09",
+      "code": "UNIT 17",
       "track": "오픽 돌발",
       "title": "예상치 못한 문제·실수 해결 (AL 결정타)",
       "level": "AL 핵심",
@@ -1041,11 +1929,11 @@ window.SPEAKING_LADDER_DATA = {
       ],
       "edition": "opic",
       "examSlot": "Q10·13 문제 해결",
-      "order": 9
+      "order": 17
     },
     {
       "id": "u07",
-      "code": "UNIT 10",
+      "code": "UNIT 18",
       "track": "오픽 롤플레이",
       "title": "전화 예약·문의·환불 요청 (11~13번)",
       "level": "IH ~ AL",
@@ -1154,11 +2042,124 @@ window.SPEAKING_LADDER_DATA = {
       ],
       "edition": "opic",
       "examSlot": "Q11~13 롤플레이",
-      "order": 10
+      "order": 18
+    },
+    {
+      "id": "u29",
+      "edition": "opic",
+      "examSlot": "Q11~13 롤플레이 #2",
+      "track": "오픽 롤플레이",
+      "title": "가구·가전 고장 문의 & 수리·교환 요청",
+      "level": "IH ~ AL",
+      "free": false,
+      "sentences": [
+        {
+          "no": 1,
+          "ko": "지난주에 산 노트북 문제 때문에 전화드렸습니다.",
+          "en": "I am calling about a laptop I bought last week.",
+          "steps": [
+            {
+              "ko": "~때문에 전화드렸어요 (동사+전치사)",
+              "add": "I am calling about"
+            },
+            {
+              "ko": "+ 노트북 한 대",
+              "add": "a laptop"
+            },
+            {
+              "ko": "+ 제가 지난주에 산",
+              "add": "I bought last week."
+            }
+          ],
+          "point": "I am calling about ~ = 물건·기기 고장 롤플레이 11·12번 만능 첫 문장"
+        },
+        {
+          "no": 2,
+          "ko": "갑자기 전원이 안 켜지고 화면이 계속 까맣게 나와요.",
+          "en": "It suddenly won't turn on and the screen stays blank.",
+          "steps": [
+            {
+              "ko": "갑자기 켜지지 않아요",
+              "add": "It suddenly won't turn on"
+            },
+            {
+              "ko": "+ 그리고 화면이 그대로예요",
+              "add": "and the screen stays"
+            },
+            {
+              "ko": "+ 까만 상태로",
+              "add": "blank."
+            }
+          ],
+          "point": "won't turn on = 고집스럽게 안 켜진다(고장)를 나타내는 원어민 핵심 조동사"
+        },
+        {
+          "no": 3,
+          "ko": "보증 기간 내라면 무료 수리나 새 제품 교환이 가능한가요?",
+          "en": "Can I get a free repair or swap under warranty?",
+          "steps": [
+            {
+              "ko": "받을 수 있을까요",
+              "add": "Can I get"
+            },
+            {
+              "ko": "+ 무료 수리나 교환을",
+              "add": "a free repair or swap"
+            },
+            {
+              "ko": "+ 보증 기간 내에?",
+              "add": "under warranty?"
+            }
+          ],
+          "point": "under warranty = 보증 기간 내에 (롤플레이 11번 가산점 필수 표현)"
+        },
+        {
+          "no": 4,
+          "ko": "수리에 며칠 걸린다면 대여용 기기를 빌릴 수 있을까요?",
+          "en": "Could I borrow a loaner device while it's being fixed?",
+          "steps": [
+            {
+              "ko": "제가 빌릴 수 있을까요",
+              "add": "Could I borrow"
+            },
+            {
+              "ko": "+ 대여용 기기를",
+              "add": "a loaner device"
+            },
+            {
+              "ko": "+ 수리되는 동안?",
+              "add": "while it's being fixed?"
+            }
+          ],
+          "point": "a loaner device = 수리 중 빌리는 대체 기기 (Q12 대안 제시 끝판왕)"
+        },
+        {
+          "no": 5,
+          "ko": "혹시 영수증과 신분증을 챙겨서 서비스센터로 가면 되나요?",
+          "en": "Should I bring my receipt to the service center today?",
+          "steps": [
+            {
+              "ko": "제가 챙겨가야 하나요",
+              "add": "Should I bring"
+            },
+            {
+              "ko": "+ 제 영수증을",
+              "add": "my receipt"
+            },
+            {
+              "ko": "+ 오늘 서비스센터에?",
+              "add": "to the service center today?"
+            }
+          ],
+          "point": "Should I bring ~ to ~ = 롤플레이 마무리 확인 질문 정석"
+        }
+      ],
+      "order": 19,
+      "code": "UNIT 19"
     },
     {
       "id": "u15",
-      "code": "UNIT 11",
+      "code": "UNIT 20",
       "track": "오픽 고급",
       "title": "과거 vs 현재 비교 & 사회 트렌드",
       "level": "AL 필수",
@@ -1267,7 +2268,7 @@ window.SPEAKING_LADDER_DATA = {
       ],
       "edition": "opic",
       "examSlot": "Q14~15 AL 비교·이슈",
-      "order": 11
+      "order": 20
     },
     {
       "id": "u02",
@@ -2303,7 +3304,7 @@ window.SPEAKING_LADDER_DATA = {
       "subtitle": "Q1 자기소개 → 서베이·돌발 3콤보 → Q11~13 롤플레이 → Q14~15 AL 비교",
       "purchaseUrl": "https://kmong.com/gig/887424",
       "priceLabel": "10,000원",
-      "ebookTitle": "오픽 IH·AL 15문제 실전 콤보 55문장"
+      "ebookTitle": "오픽 IH·AL 15문제 실전 콤보 100문장"
     },
     "interview": {
       "id": "interview",

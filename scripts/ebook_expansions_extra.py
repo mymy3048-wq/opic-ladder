@@ -112,6 +112,96 @@ UNIT_EXTRAS = {
             ("What change surprised you the most recently?", "How fast AI tools became part of everyday work—it saves hours every single week."),
         ],
     },
+    "u21": {
+        "traps": [
+            ("I like thriller movie very much.", "I am drawn to gripping thrillers and light comedies."),
+            ("I see trailer before I buy ticket.", "I always check a short trailer before booking tickets."),
+        ],
+        "followups": [
+            ("Do you prefer theaters or streaming at home?", "Streaming at home for comfort, though I love theaters for big sound and action scenes."),
+            ("Who is your favorite actor or director?", "I love Bong Joon-ho because his films mix dark humor with sharp social commentary."),
+        ],
+    },
+    "u22": {
+        "traps": [
+            ("I listen pop music when I go to work.", "I listen to upbeat pop music on my way to work."),
+            ("Music makes my mood good when stressed.", "My favorite songs lift my mood whenever I feel stressed."),
+        ],
+        "followups": [
+            ("Has your taste in music changed over time?", "Definitely—I used to listen mostly to loud hip-hop, but now I prefer calm indie and jazz."),
+            ("Do you play any musical instruments?", "I don't play one well yet, though I'd love to learn acoustic guitar someday."),
+        ],
+    },
+    "u23": {
+        "traps": [
+            ("I walk in riverside park every evening.", "I stroll through a riverside park near home every evening."),
+            ("The park has many trees and big road.", "The park is packed with shady trees and wide trails."),
+        ],
+        "followups": [
+            ("How does the park change with the seasons?", "In spring it's covered in cherry blossoms, while in autumn the golden leaves look amazing."),
+            ("Do you ever go to the park alone?", "Yes, solo walks with a podcast are my favorite way to clear my head after work."),
+        ],
+    },
+    "u24": {
+        "traps": [
+            ("I buy clothes when season changes.", "I shop for comfy clothes whenever the season changes."),
+            ("If size is not good, I change it.", "I swap it right away with free returns if it doesn't fit."),
+        ],
+        "followups": [
+            ("Do you follow fashion trends closely?", "Not really—I prefer timeless basics that I can mix and match for years."),
+            ("What was a shopping mistake you made recently?", "I bought a sweater online without checking the fabric, and it turned out way too itchy."),
+        ],
+    },
+    "u25": {
+        "traps": [
+            ("I order delivery food when I am tired.", "I order in through a delivery app on exhausting days."),
+            ("I cooked dinner by myself from zero.", "I invited friends over and cooked dinner from scratch."),
+        ],
+        "followups": [
+            ("What is your signature dish to cook?", "Probably garlic olive oil pasta—it takes fifteen minutes and always tastes great."),
+            ("How often do you eat out?", "Usually once or twice on weekends to try new restaurants with friends."),
+        ],
+    },
+    "u26": {
+        "traps": [
+            ("I went to hospital for cold last month.", "I went to a neighborhood clinic for a bad cold."),
+            ("Waiting my turn is very boring.", "Waiting for my number to be called feels endless."),
+        ],
+        "followups": [
+            ("Have you ever had a problem with mobile banking?", "Once my transfer limit was locked, so I had to visit a branch with my ID to reset it."),
+            ("What do you look for in a good clinic?", "Short wait times, friendly doctors, and clear explanations without rushing."),
+        ],
+    },
+    "u27": {
+        "traps": [
+            ("I separate plastic and paper before throw.", "I sort out plastic, paper, and cans before tossing them."),
+            ("We must wash bottle and remove label.", "We have to rinse bottles and peel off the labels."),
+        ],
+        "followups": [
+            ("What is the hardest part about recycling?", "Figuring out mixed packaging—like delivery boxes with tape and plastic coating."),
+            ("Have recycling rules gotten stricter recently?", "Yes, our complex added separate bins for clear PET bottles, which actually works really well."),
+        ],
+    },
+    "u28": {
+        "traps": [
+            ("All family meet and eat traditional food.", "My whole family gathers to share traditional dishes."),
+            ("We departed early morning to avoid jam.", "We left at dawn to avoid heavy holiday traffic."),
+        ],
+        "followups": [
+            ("What is your favorite holiday food?", "Definitely crispy Korean pancakes and warm rice cake soup—they always feel nostalgic."),
+            ("What do you do during the rest of the holiday?", "After seeing relatives, I usually spend the last day resting at home before work resumes."),
+        ],
+    },
+    "u29": {
+        "traps": [
+            ("My laptop does not turn on suddenly.", "It suddenly won't turn on and the screen stays blank."),
+            ("Can I borrow other laptop during repair?", "Could I borrow a loaner device while it's being fixed?"),
+        ],
+        "followups": [
+            ("[Q13 과거 경험] Have you ever returned a broken product?", "Yes, my wireless earbuds stopped charging after a week, and the store swapped them on the spot."),
+            ("What do you check before buying electronics?", "I always check the warranty period and how close the nearest service center is."),
+        ],
+    },
 
     # ── FOREIGN INTERVIEW EDITION ─────────────────────────────────────────
     "u02": {

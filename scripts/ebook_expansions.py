@@ -284,6 +284,229 @@ UNIT_EXPANSIONS = {
             ("eco-friendly habits", "digital payments / flexible work / health tech"),
         ],
     },
+    "u21": {
+        "chapter": "PART 2 · 서베이 주제 ⑤ 영화 · 넷플릭스",
+        "prompt_en": "Tell me about the types of movies you enjoy watching. What is your usual movie routine?",
+        "prompt_ko": "어떤 장르의 영화를 즐겨 보나요? 보통 영화를 보는 루틴을 알려주세요.",
+        "level_tag": "IH ~ AL 실전 확장 답변 (40~50초)",
+        "long_en": (
+            "Actually, watching movies is my favorite way to unwind after a long week. "
+            "I watch movies at home every Friday night with snacks, though I still hit the theater for big blockbusters. "
+            "I am drawn to gripping thrillers and light comedies depending on how tired I feel. "
+            "I always check a short trailer before booking tickets so I don't end up disappointed. "
+            "In fact, the film I saw last week had a wild plot twist, so I chatted with friends about the ending right after."
+        ),
+        "long_ko": (
+            "사실 영화 감상은 긴 한 주를 마치고 쉬는 제 최애 방법이에요. "
+            "매주 금요일 밤마다 집에서 간식과 함께 영화를 보고, 대작 블록버스터는 여전히 영화관에 가서 봐요. "
+            "피곤한 정도에 따라 몰입감 있는 스릴러나 가벼운 코미디에 끌려요. "
+            "실망하지 않으려고 표를 예매하기 전에 항상 짧은 예고편을 확인해요. "
+            "실제로 지난주에 본 영화는 엄청난 반전이 있어서 끝나자마자 친구들과 엔딩에 대해 한참 수다를 떨었어요."
+        ),
+        "swaps": [
+            ("gripping thrillers", "sci-fi films / romantic comedies / documentaries"),
+            ("every Friday night", "on Sunday afternoons / whenever I have free time"),
+            ("a short trailer", "audience ratings / spoiler-free reviews"),
+        ],
+    },
+    "u22": {
+        "chapter": "PART 2 · 서베이 주제 ⑥ 음악 · 콘서트",
+        "prompt_en": "What kind of music do you like listening to? Tell me about a memorable concert or listening habit.",
+        "prompt_ko": "어떤 음악을 즐겨 듣나요? 기억에 남는 콘서트나 평소 음악 감상 습관을 말해주세요.",
+        "level_tag": "IH ~ AL 실전 확장 답변 (40~50초)",
+        "long_en": (
+            "Honestly, music is playing in the background for most of my day. "
+            "I listen to upbeat pop music on my way to work to wake myself up, and I pick different playlists depending on my mood. "
+            "When I need to concentrate, I put on soft jazz to stay focused at work without getting distracted. "
+            "Speaking of live music, the live concert I went to last year was electric—everyone sang along from start to finish. "
+            "Overall, my favorite songs lift my mood whenever I feel stressed."
+        ),
+        "long_ko": (
+            "솔직히 하루 대부분 음악이 배경으로 흘러나와요. "
+            "잠을 깨려고 출근길에 신나는 팝 음악을 듣고, 기분에 따라 다른 플레이리스트를 골라 틀어요. "
+            "집중이 필요할 때는 산만해지지 않도록 일할 때 잔잔한 재즈를 틀어둬요. "
+            "라이브 음악 얘기가 나와서 말인데, 작년에 갔던 콘서트는 열기가 정말 대단해서 모두가 처음부터 끝까지 떼창했어요. "
+            "전반적으로 좋아하는 노래를 들으면 스트레스 받을 때마다 기분이 확 풀려요."
+        ),
+        "swaps": [
+            ("upbeat pop music", "indie rock / R&B / K-pop / hip-hop"),
+            ("soft jazz", "lo-fi beats / classical piano / acoustic guitar"),
+            ("live concert", "music festival / jazz bar / street busking"),
+        ],
+    },
+    "u23": {
+        "chapter": "PART 2 · 서베이 주제 ⑦ 공원 산책",
+        "prompt_en": "Describe a park you visit often. What do you usually see and do there?",
+        "prompt_ko": "자주 가는 공원을 묘사해 주세요. 그곳에서 주로 무엇을 보고 하나요?",
+        "level_tag": "IH ~ AL 실전 확장 답변 (40~50초)",
+        "long_en": (
+            "I'm really lucky to have a great green space nearby—I stroll through a riverside park near home every evening. "
+            "The park is packed with shady trees and wide trails, so it never feels too crowded even after work. "
+            "When the weather is nice, I spread out a mat and picnic with friends on weekends, grabbing coffee and bakery snacks. "
+            "On quiet days, I sometimes sit on a bench and watch people pass by with their dogs. "
+            "Honestly, getting fresh air melts my daily stress away better than anything else."
+        ),
+        "long_ko": (
+            "근처에 좋은 녹지 공간이 있어서 정말 행운이에요—매일 저녁 집 근처 강변 공원을 산책해요. "
+            "그 공원은 그늘진 나무와 넓은 산책로로 가득해서 퇴근 후에도 너무 붐비지 않아요. "
+            "날씨가 좋은 주말에는 커피와 빵을 사서 돗자리를 펴고 친구들과 피크닉을 즐겨요. "
+            "조용한 날엔 가끔 벤치에 앉아 강아지들과 지나가는 사람들을 구경하기도 해요. "
+            "솔직히 신선한 공기를 마시면 다른 어떤 것보다 하루 스트레스가 사르르 녹아내려요."
+        ),
+        "swaps": [
+            ("a riverside park", "a neighborhood park / a botanical garden / a lake trail"),
+            ("picnic with friends", "ride a bike / walk my dog / read a book"),
+            ("every evening", "every Sunday morning / right after dinner"),
+        ],
+    },
+    "u24": {
+        "chapter": "PART 2 · 서베이 주제 ⑧ 쇼핑 · 패션",
+        "prompt_en": "How do you usually shop for clothes or shoes? Tell me about a recent purchase you loved.",
+        "prompt_ko": "옷이나 신발은 보통 어떻게 쇼핑하나요? 최근 마음에 들었던 구매 경험을 말해주세요.",
+        "level_tag": "IH ~ AL 실전 확장 답변 (40~50초)",
+        "long_en": (
+            "I shop for comfy clothes whenever the season changes, mostly sticking to clean, minimal basics. "
+            "For everyday items, I always compare reviews and prices online before checking out so I get good value. "
+            "However, I prefer to try on shoes in person before buying because sizing can vary so much by brand. "
+            "Actually, I scored a great jacket on sale last month for almost half price, and I've worn it nonstop since then. "
+            "Even if I order online, I swap it right away with free returns if it doesn't fit."
+        ),
+        "long_ko": (
+            "저는 계절이 바뀔 때마다 편한 옷을 쇼핑하는데, 주로 깔끔하고 미니멀한 기본템을 고르는 편이에요. "
+            "일상 아이템은 가성비를 따지려고 결제 전에 항상 온라인 후기와 가격을 비교해요. "
+            "하지만 브랜드마다 사이즈 차이가 커서 신발은 꼭 매장에서 직접 신어보고 사요. "
+            "실제로 지난달 세일에서 멋진 재킷을 거의 반값에 득템했는데 그 뒤로 계속 입고 다녀요. "
+            "온라인으로 시켜도 안 맞으면 무료 반품으로 바로 교환해요."
+        ),
+        "swaps": [
+            ("comfy clothes", "casual wear / office outfits / athletic gear"),
+            ("a great jacket", "white sneakers / a wool coat / a leather bag"),
+            ("last month", "during Black Friday / last weekend"),
+        ],
+    },
+    "u25": {
+        "chapter": "PART 2 · 서베이 주제 ⑨ 요리 · 배달음식",
+        "prompt_en": "Do you prefer cooking at home or ordering delivery? Describe your typical eating habits.",
+        "prompt_ko": "집에서 요리하는 것과 배달음식 중 무엇을 선호하나요? 평소 식습관을 설명해 주세요.",
+        "level_tag": "IH ~ AL 실전 확장 답변 (40~50초)",
+        "long_en": (
+            "To be honest, I do a mix of both depending on my energy level! "
+            "I mostly cook simple meals at home on weekdays, like stir-fried veggies or quick rice bowls, and I follow YouTube recipes to try out new pasta dishes on weekends. "
+            "Of course, I order in through a delivery app on exhausting days when I'm too tired to wash dishes. "
+            "Just last weekend, I invited friends over and cooked dinner from scratch, and everyone loved it. "
+            "All in all, cooking at home saves money and keeps my diet balanced."
+        ),
+        "long_ko": (
+            "솔직히 체력 상태에 따라 둘 다 섞어서 해요! "
+            "평일에는 야채볶음이나 덮밥처럼 집에서 간단한 요리를 주로 해 먹고, 주말에는 유튜브 레시피를 따라 새 파스타 요리를 시도해 봐요. "
+            "물론 설거지할 힘도 없을 만큼 지친 날엔 배달 앱으로 시켜 먹어요. "
+            "바로 지난 주말에는 친구들을 초대해 처음부터 직접 저녁을 요리했는데 다들 정말 좋아했어요. "
+            "종합하면 집밥이 식비도 아끼고 식단 균형도 지켜줘요."
+        ),
+        "swaps": [
+            ("pasta dishes", "Korean stews / curry / salads / tacos"),
+            ("a delivery app", "Baemin / Coupang Eats / local takeout"),
+            ("friends", "my family / my coworkers / my partner"),
+        ],
+    },
+    "u26": {
+        "chapter": "PART 3 · 돌발 주제 ③ 은행 · 병원",
+        "prompt_en": "How often do you visit banks or clinics? How has using them changed compared to the past?",
+        "prompt_ko": "은행이나 병원은 얼마나 자주 가나요? 과거와 비교해 이용 방식이 어떻게 달라졌나요?",
+        "level_tag": "IH ~ AL 실전 확장 답변 (40~50초)",
+        "long_en": (
+            "Honestly, I handle most banking tasks on my phone these days, from transfers to checking statements. "
+            "Still, I visit a local branch once in a while for card replacements or loan consultations, and waiting for my number to be called always feels endless. "
+            "Clinics are pretty similar—last month I went to a neighborhood clinic for a bad cold and saw the doctor in ten minutes. "
+            "Compared to a few years ago, booking apps cut down wait times way more than before, which makes everyday errands so much smoother."
+        ),
+        "long_ko": (
+            "솔직히 요즘은 이체부터 명세서 확인까지 대부분의 은행 업무를 폰으로 처리해요. "
+            "그래도 카드 재발급이나 대출 상담 때문에 가끔 동네 지점에 가는데, 번호가 불리길 기다리는 시간은 늘 끝없이 느껴져요. "
+            "병원도 비슷한데 지난달 심한 감기로 동네 의원에 갔을 때 10분 만에 진료를 봤어요. "
+            "몇 년 전과 비교하면 예약 앱 덕분에 대기 시간이 훨씬 줄어서 일상 볼일이 정말 수월해졌어요."
+        ),
+        "swaps": [
+            ("card replacements", "opening an account / foreign exchange / loans"),
+            ("a bad cold", "a dental checkup / a health screening / allergies"),
+            ("ten minutes", "fifteen minutes / right on time"),
+        ],
+    },
+    "u27": {
+        "chapter": "PART 3 · 돌발 주제 ④ 재활용 · 환경",
+        "prompt_en": "How does recycling work in your neighborhood? What do you personally do to help the environment?",
+        "prompt_ko": "동네에서 분리수거는 어떻게 하나요? 환경을 위해 개인적으로 실천하는 습관이 있나요?",
+        "level_tag": "IH ~ AL 실전 확장 답변 (40~50초)",
+        "long_en": (
+            "Recycling is super strict here in Korea! My apartment complex collects recyclables every Tuesday evening. "
+            "Before taking everything downstairs, I sort out plastic, paper, and cans before tossing them into separate bins. "
+            "On top of that, we have to rinse bottles and peel off the labels so they can be processed properly. "
+            "In my daily routine, I also carry a tumbler to cut back on paper cups at cafes. "
+            "Honestly, it takes effort, yet small habits really protect nature in the long run."
+        ),
+        "long_ko": (
+            "한국은 분리수거가 정말 철저해요! 우리 아파트 단지는 매주 화요일 저녁마다 재활용품을 수거해요. "
+            "아래로 들고 내려가기 전에 플라스틱·종이·캔을 각각 분류해서 따로 버려요. "
+            "게다가 제대로 재활용되도록 페트병은 헹구고 라벨도 떼어내야 해요. "
+            "일상에서도 카페에서 종이컵을 줄이려고 개인 텀블러를 가지고 다녀요. "
+            "솔직히 수고가 들긴 하지만 작은 습관이 장기적으로 자연을 지킨다고 믿어요."
+        ),
+        "swaps": [
+            ("every Tuesday", "every Thursday / twice a week / on weekends"),
+            ("a tumbler", "a reusable eco-bag / cloth bags"),
+            ("paper cups", "plastic bags / single-use containers"),
+        ],
+    },
+    "u28": {
+        "chapter": "PART 3 · 돌발 주제 ⑤ 명절 · 가족 모임",
+        "prompt_en": "Tell me about a major holiday in your country. How do people celebrate it, and how has it changed?",
+        "prompt_ko": "한국의 대표 명절을 소개해 주세요. 어떻게 보내는지, 예전과 어떻게 달라졌는지 말해주세요.",
+        "level_tag": "IH ~ AL 실전 확장 답변 (40~50초)",
+        "long_en": (
+            "Our biggest holidays in Korea are Chuseok and Seollal, which are all about spending time with loved ones. "
+            "Every holiday, my whole family gathers to share traditional dishes like songpyeon and savory pancakes. "
+            "What I enjoy most is that we catch up with relatives and laugh over old stories late into the night. "
+            "Last Chuseok, we left at dawn to avoid heavy holiday traffic on the highway, and we arrived in half the usual time! "
+            "That said, these days many families travel instead of staying home, so holiday traditions are becoming much more relaxed."
+        ),
+        "long_ko": (
+            "한국의 가장 큰 명절은 추석과 설날인데, 사랑하는 사람들과 시간을 보내는 날이에요. "
+            "명절마다 온 가족이 모여 송편이나 전 같은 전통 음식을 함께 나눠 먹어요. "
+            "제가 제일 좋아하는 건 밤늦게까지 친척들과 근황을 나누며 옛 이야기로 웃는 시간이에요. "
+            "지난 추석엔 고속도로 명절 정체를 피하려고 새벽에 출발해서 평소 절반 시간 만에 도착했어요! "
+            "다만 요즘은 집에 머무는 대신 가족 여행을 가는 사람도 많아서 명절 분위기가 훨씬 여유로워지고 있어요."
+        ),
+        "swaps": [
+            ("songpyeon and savory pancakes", "rice cake soup (tteokguk) / braised short ribs"),
+            ("left at dawn", "took the KTX train / drove the night before"),
+            ("travel", "go camping / stay at a hotel / rest at home"),
+        ],
+    },
+    "u29": {
+        "chapter": "PART 4 · Q11~Q13 롤플레이 #2 기기 고장",
+        "prompt_en": "Q11: Call a store about a broken device and ask 3–4 questions. / Q12: Offer a practical alternative.",
+        "prompt_ko": "Q11: 고장 난 기기 문의 전화(질문 3~4개) / Q12: 수리 기간 중 실용적인 대안 요청하기",
+        "level_tag": "Q11~12 기기 고장 롤플레이 실전 대본",
+        "long_en": (
+            "[Q11 문의·질문] Hi, I am calling about a laptop I bought last week at your store. "
+            "This morning, it suddenly won't turn on and the screen stays blank even though it's fully charged. "
+            "Can I get a free repair or swap under warranty? Also, how many days does a repair usually take?\n"
+            "[Q12 대안 요청] Since I need a laptop for work every day, could I borrow a loaner device while it's being fixed? "
+            "If not, I'd prefer an immediate exchange for a new unit. Should I bring my receipt to the service center today? Thanks!"
+        ),
+        "long_ko": (
+            "[Q11 문의·질문] 안녕하세요, 지난주 귀사 매장에서 산 노트북 문제 때문에 전화드렸습니다. "
+            "오늘 아침 완전히 충전됐는데도 갑자기 전원이 안 켜지고 화면이 계속 까맣게 나와요. "
+            "보증 기간 내 무료 수리나 새 제품 교환이 가능한가요? 또 수리는 보통 며칠 걸리나요?\n"
+            "[Q12 대안 요청] 매일 업무에 노트북이 꼭 필요해서 수리되는 동안 대여용 기기를 빌릴 수 있을까요? "
+            "어렵다면 새 제품으로 즉시 교환을 원합니다. 오늘 영수증을 챙겨서 서비스센터로 가면 되나요? 감사합니다!"
+        ),
+        "swaps": [
+            ("a laptop", "a smartphone / a coffee machine / a desk chair"),
+            ("won't turn on", "makes a loud noise / stopped charging / arrived damaged"),
+            ("a loaner device", "express shipping / a full refund / store credit"),
+        ],
+    },
 
     # ── FOREIGN INTERVIEW EDITION (9 Units) ───────────────────────────────
     "u02": {
