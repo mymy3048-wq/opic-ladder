@@ -20,12 +20,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I've worked at an IT firm for three years.",
           "steps": [
             {
-              "ko": "저는 일해 왔어요 (동사+시제)",
-              "add": "I've worked"
+              "ko": "저는 ~에서 일해 왔어요 (동사+전치사)",
+              "add": "I've worked at"
             },
             {
-              "ko": "+ IT 회사에서",
-              "add": "at an IT firm"
+              "ko": "+ IT 회사",
+              "add": "an IT firm"
             },
             {
               "ko": "+ 3년 동안",
@@ -100,12 +100,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I feel satisfied with my career right now.",
           "steps": [
             {
-              "ko": "저는 만족감을 느껴요",
-              "add": "I feel satisfied"
+              "ko": "저는 ~에 만족감을 느껴요 (동사+전치사)",
+              "add": "I feel satisfied with"
             },
             {
-              "ko": "+ 제 커리어에",
-              "add": "with my career"
+              "ko": "+ 제 커리어",
+              "add": "my career"
             },
             {
               "ko": "+ 지금 현재",
@@ -133,12 +133,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I live in an apartment five minutes from the subway.",
           "steps": [
             {
-              "ko": "저는 살아요 (핵심 동사)",
-              "add": "I live"
+              "ko": "저는 ~에 살아요 (동사+전치사)",
+              "add": "I live in"
             },
             {
-              "ko": "+ 아파트에",
-              "add": "in an apartment"
+              "ko": "+ 아파트",
+              "add": "an apartment"
             },
             {
               "ko": "+ 5분 거리인",
@@ -270,15 +270,15 @@ window.SPEAKING_LADDER_DATA = {
           "en": "It stands out for rich coffee and a warm vibe.",
           "steps": [
             {
-              "ko": "그곳은 돋보여요 (동사구)",
-              "add": "It stands out"
+              "ko": "그곳은 ~로 돋보여요 (동사+전치사)",
+              "add": "It stands out for"
             },
             {
-              "ko": "+ 진한 커피와",
-              "add": "for rich coffee"
+              "ko": "+ 진한 커피",
+              "add": "rich coffee"
             },
             {
-              "ko": "+ 따뜻한 분위기로",
+              "ko": "+ 그리고 따뜻한 분위기",
               "add": "and a warm vibe."
             }
           ],
@@ -548,12 +548,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I stretch for ten minutes to start the day light.",
           "steps": [
             {
-              "ko": "저는 스트레칭해요",
-              "add": "I stretch"
+              "ko": "저는 ~동안 스트레칭해요 (동사+전치사)",
+              "add": "I stretch for"
             },
             {
-              "ko": "+ 10분 동안",
-              "add": "for ten minutes"
+              "ko": "+ 10분",
+              "add": "ten minutes"
             },
             {
               "ko": "+ 가볍게 하루를 시작하려고",
@@ -601,12 +601,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I went to Jeju Island with friends last fall.",
           "steps": [
             {
-              "ko": "저는 갔어요 (핵심 동사)",
-              "add": "I went"
+              "ko": "저는 ~에 갔어요 (동사+전치사)",
+              "add": "I went to"
             },
             {
-              "ko": "+ 제주도에",
-              "add": "to Jeju Island"
+              "ko": "+ 제주도",
+              "add": "Jeju Island"
             },
             {
               "ko": "+ 친구들과",
@@ -685,12 +685,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I would love to go back with family next spring.",
           "steps": [
             {
-              "ko": "저는 정말 원해요",
-              "add": "I would love"
+              "ko": "저는 ~하기를 정말 원해요 (동사+to)",
+              "add": "I would love to"
             },
             {
-              "ko": "+ 다시 가기를",
-              "add": "to go back"
+              "ko": "+ 다시 가기",
+              "add": "go back"
             },
             {
               "ko": "+ 가족과 함께",
@@ -722,12 +722,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I rely on my phone to check news on my commute.",
           "steps": [
             {
-              "ko": "저는 의존해요 (핵심 동사)",
-              "add": "I rely"
+              "ko": "저는 ~에 의존해요 (동사+전치사)",
+              "add": "I rely on"
             },
             {
-              "ko": "+ 제 스마트폰에",
-              "add": "on my phone"
+              "ko": "+ 제 스마트폰",
+              "add": "my phone"
             },
             {
               "ko": "+ 뉴스를 확인하려고",
@@ -835,12 +835,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I love autumn best for its crisp, cool breeze.",
           "steps": [
             {
-              "ko": "저는 가을을 제일 좋아해요",
-              "add": "I love autumn best"
+              "ko": "저는 ~때문에 가을을 제일 좋아해요",
+              "add": "I love autumn best for"
             },
             {
-              "ko": "+ 상쾌하고 선선한 바람 때문에",
-              "add": "for its crisp, cool breeze."
+              "ko": "+ 상쾌하고 선선한 바람",
+              "add": "its crisp, cool breeze."
             }
           ],
           "point": "crisp breeze = 가을·아침의 상쾌한 바람을 묘사하는 AL 형용사"
@@ -1057,12 +1057,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I am calling to book a table for two Saturday.",
           "steps": [
             {
-              "ko": "전화드렸어요 (핵심 동사)",
-              "add": "I am calling"
+              "ko": "~하려고 전화드렸어요 (동사+to)",
+              "add": "I am calling to"
             },
             {
-              "ko": "+ 2인 테이블을 예약하려고",
-              "add": "to book a table for two"
+              "ko": "+ 2인 테이블 예약하기",
+              "add": "book a table for two"
             },
             {
               "ko": "+ 토요일에",
@@ -1170,12 +1170,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I used to shop in stores, but now I order online.",
           "steps": [
             {
-              "ko": "저는 예전에 쇼핑했어요",
-              "add": "I used to shop"
+              "ko": "저는 예전에 ~에서 쇼핑했어요",
+              "add": "I used to shop in"
             },
             {
-              "ko": "+ 매장에서",
-              "add": "in stores,"
+              "ko": "+ 매장들,",
+              "add": "stores,"
             },
             {
               "ko": "+ 하지만 지금은",
@@ -1283,12 +1283,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "Thank you for having me today.",
           "steps": [
             {
-              "ko": "감사합니다 (오프닝)",
-              "add": "Thank you"
+              "ko": "~해 주셔서 감사합니다 (표현+전치사)",
+              "add": "Thank you for"
             },
             {
-              "ko": "+ 오늘 초대해 주셔서",
-              "add": "for having me today."
+              "ko": "+ 오늘 저를 초대해 주신 것",
+              "add": "having me today."
             }
           ],
           "point": "Thank you for having me = 원어민 면접 첫인사 1위 표현"
@@ -1363,12 +1363,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I want to contribute to your team's growth.",
           "steps": [
             {
-              "ko": "저는 기여하고 싶어요",
-              "add": "I want to contribute"
+              "ko": "저는 ~에 기여하고 싶어요 (동사+전치사)",
+              "add": "I want to contribute to"
             },
             {
-              "ko": "+ 귀사 팀의 성장에",
-              "add": "to your team's growth."
+              "ko": "+ 귀사 팀의 성장",
+              "add": "your team's growth."
             }
           ],
           "point": "contribute to ~ = 자기소개 마무리 정석 동사"
@@ -1412,12 +1412,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "This role aligns closely with my data analysis background.",
           "steps": [
             {
-              "ko": "이 직무는 잘 맞아요",
-              "add": "This role aligns closely"
+              "ko": "이 직무는 ~와 잘 맞아요 (동사+전치사)",
+              "add": "This role aligns closely with"
             },
             {
-              "ko": "+ 제 데이터 분석 경력과",
-              "add": "with my data analysis background."
+              "ko": "+ 제 데이터 분석 경력",
+              "add": "my data analysis background."
             }
           ],
           "point": "align closely with ~ = fit well보다 전문적인 면접 핵심 동사구"
@@ -1545,15 +1545,15 @@ window.SPEAKING_LADDER_DATA = {
           "en": "Load times improved by forty percent and bounce rates dropped.",
           "steps": [
             {
-              "ko": "로딩 속도가 개선됐어요",
-              "add": "Load times improved"
+              "ko": "로딩 속도가 ~만큼 개선됐어요 (동사+전치사)",
+              "add": "Load times improved by"
             },
             {
-              "ko": "+ 40%만큼",
-              "add": "by forty percent"
+              "ko": "+ 40퍼센트",
+              "add": "forty percent"
             },
             {
-              "ko": "+ 그리고 이탈률이 떨어졌어요",
+              "ko": "+ 그리고 이탈률이 줄었어요",
               "add": "and bounce rates dropped."
             }
           ],
@@ -1589,12 +1589,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I learned the value of fast testing through that project.",
           "steps": [
             {
-              "ko": "저는 가치를 배웠어요",
-              "add": "I learned the value"
+              "ko": "저는 ~의 가치를 배웠어요 (명사+전치사)",
+              "add": "I learned the value of"
             },
             {
-              "ko": "+ 빠른 실험의",
-              "add": "of fast testing"
+              "ko": "+ 빠른 테스트",
+              "add": "fast testing"
             },
             {
               "ko": "+ 그 프로젝트를 통해",
@@ -1779,15 +1779,15 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I listened closely to my teammate's view before responding.",
           "steps": [
             {
-              "ko": "저는 주의 깊게 들었어요",
-              "add": "I listened closely"
+              "ko": "저는 ~를 귀 기울여 들었어요 (동사+전치사)",
+              "add": "I listened closely to"
             },
             {
-              "ko": "+ 동료의 관점을",
-              "add": "to my teammate's view"
+              "ko": "+ 팀원의 의견",
+              "add": "my teammate's view"
             },
             {
-              "ko": "+ 대답하기 전에",
+              "ko": "+ 답하기 전에",
               "add": "before responding."
             }
           ],
@@ -1940,12 +1940,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "That setback taught me to stay calm under pressure.",
           "steps": [
             {
-              "ko": "그 좌절이 저를 가르쳤어요",
-              "add": "That setback taught me"
+              "ko": "그 좌절이 저에게 ~하도록 가르쳤어요",
+              "add": "That setback taught me to"
             },
             {
-              "ko": "+ 침착함을 유지하도록",
-              "add": "to stay calm"
+              "ko": "+ 침착함을 유지하기",
+              "add": "stay calm"
             },
             {
               "ko": "+ 압박 속에서도",
@@ -1973,12 +1973,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I aim to grow into a trusted domain expert here.",
           "steps": [
             {
-              "ko": "저는 성장하는 게 목표예요",
-              "add": "I aim to grow"
+              "ko": "저는 ~로 성장하는 게 목표예요 (동사+전치사)",
+              "add": "I aim to grow into"
             },
             {
-              "ko": "+ 여기서 신뢰받는 도메인 전문가로",
-              "add": "into a trusted domain expert here."
+              "ko": "+ 여기서 신뢰받는 도메인 전문가",
+              "add": "a trusted domain expert here."
             }
           ],
           "point": "aim to grow into ~ = '3~5년 후 목표' 질문의 가장 깔끔한 답변"
@@ -2082,12 +2082,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "Let me quickly walk you through today's main agenda.",
           "steps": [
             {
-              "ko": "제가 빠르게 안내해 드릴게요",
-              "add": "Let me quickly walk you"
+              "ko": "제가 빠르게 ~를 훑어봐 드릴게요 (동사구)",
+              "add": "Let me quickly walk you through"
             },
             {
-              "ko": "+ 오늘 핵심 안건 전체를",
-              "add": "through today's main agenda."
+              "ko": "+ 오늘의 핵심 안건",
+              "add": "today's main agenda."
             }
           ],
           "point": "walk someone through ~ = 회의·발표 오프닝 원어민 1위 동사구"
@@ -2098,12 +2098,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I agree with that approach, though we need risk checks.",
           "steps": [
             {
-              "ko": "저는 동의해요 (핵심 동사)",
-              "add": "I agree"
+              "ko": "저는 ~에 동의해요 (동사+전치사)",
+              "add": "I agree with"
             },
             {
-              "ko": "+ 그 방향에",
-              "add": "with that approach,"
+              "ko": "+ 그 방향,",
+              "add": "that approach,"
             },
             {
               "ko": "+ 하지만 우리는 필요해요",
@@ -2199,16 +2199,12 @@ window.SPEAKING_LADDER_DATA = {
           "en": "I am reaching out to share our latest project update.",
           "steps": [
             {
-              "ko": "연락드립니다 (이메일 오프닝)",
-              "add": "I am reaching out"
+              "ko": "~하기 위해 연락드립니다 (동사구+to)",
+              "add": "I am reaching out to"
             },
             {
-              "ko": "+ 공유드리기 위해",
-              "add": "to share"
-            },
-            {
-              "ko": "+ 최신 프로젝트 현황을",
-              "add": "our latest project update."
+              "ko": "+ 최신 프로젝트 현황 공유하기",
+              "add": "share our latest project update."
             }
           ],
           "point": "reach out to ~ = 영어 비즈니스 이메일·메신저 오프닝 1위 표현"

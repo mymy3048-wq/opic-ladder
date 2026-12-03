@@ -940,7 +940,7 @@
   </div>
 
   <script src="voice.js?v=6"></script>
-  <script src="data.js?v=8"></script>
+  <script src="data.js?v=9"></script>
   <script>
     (function () {
       const DATA = window.SPEAKING_LADDER_DATA;
@@ -1089,7 +1089,7 @@
       function currentUnit() { return editionUnits()[unitIdx]; }
       function currentSent() { return currentUnit().sentences[sentIdx]; }
       function sentKey(u, s) { return `${u.id}_${s.no}`; }
-      function audioPath(u, s, tag) { return `audio/${u.id}_${s.no}_${tag}.mp3?v=3`; }
+      function audioPath(u, s, tag) { return `audio/${u.id}_${s.no}_${tag}.mp3?v=4`; }
 
       function updateProgress() {
         const units = editionUnits();
