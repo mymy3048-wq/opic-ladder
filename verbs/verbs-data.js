@@ -1,4 +1,4 @@
-// Basic Verbs 100-DAY Personal Review Dataset (300 sentences)
+// Basic Verbs 100-DAY Personal Review Dataset (300 sentences with Korean step labels)
 window.BASIC_VERBS_DATA = {
   "chapters": [
     {
@@ -45,11 +45,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you have any pets?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "키우세요? / 가지고 있나요?",
               "add": "Do you have"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 반려동물",
               "add": "any pets?"
             }
           ],
@@ -61,15 +61,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I don't have a car, but I have a bike.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 가지고 있지 않아요",
               "add": "I don't have"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 차를,",
               "add": "a car,"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 하지만 자전거가 있어요",
               "add": "but I have a bike."
             }
           ],
@@ -81,15 +81,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you have any cash on you right now?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "가지고 계세요?",
               "add": "Do you have"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 현금 좀",
               "add": "any cash"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 지금 몸에",
               "add": "on you right now?"
             }
           ],
@@ -109,15 +109,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I just had a snack, so I'm not that hungry.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 방금 먹었어요",
               "add": "I just had"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 간식을,",
               "add": "a snack,"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그래서 그렇게 배고프지 않아요",
               "add": "so I'm not that hungry."
             }
           ],
@@ -129,15 +129,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you want to have a cup of coffee after lunch?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "마실래요? (have)",
               "add": "Do you want to have"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 커피 한 잔",
               "add": "a cup of coffee"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 점심 후에",
               "add": "after lunch?"
             }
           ],
@@ -149,15 +149,15 @@ window.BASIC_VERBS_DATA = {
           "en": "We usually have simple toast for breakfast.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리는 보통 먹어요",
               "add": "We usually have"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 간단한 토스트를",
               "add": "simple toast"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 아침 식사로",
               "add": "for breakfast."
             }
           ],
@@ -177,15 +177,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I had a weird morning yesterday.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 보냈어요",
               "add": "I had"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이상한 아침을",
               "add": "a weird morning"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 어제",
               "add": "yesterday."
             }
           ],
@@ -197,15 +197,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I had a really hectic day at work.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 보냈어요",
               "add": "I had"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 정말 정신없이 바쁜 하루를",
               "add": "a really hectic day"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 직장에서",
               "add": "at work."
             }
           ],
@@ -217,15 +217,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I had a great time with my friends.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 보냈어요",
               "add": "I had"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 즐거운 시간을",
               "add": "a great time"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 친구들과",
               "add": "with my friends."
             }
           ],
@@ -245,15 +245,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Our company is having a new-product launch today.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리 회사가 열어요",
               "add": "Our company is having"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 신제품 출시 행사를",
               "add": "a new-product launch"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오늘",
               "add": "today."
             }
           ],
@@ -265,15 +265,15 @@ window.BASIC_VERBS_DATA = {
           "en": "We are having an important team meeting at three.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리는 진행해요",
               "add": "We are having"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 중요한 팀 회의를",
               "add": "an important team meeting"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 3시에",
               "add": "at three."
             }
           ],
@@ -285,15 +285,15 @@ window.BASIC_VERBS_DATA = {
           "en": "We're having a small party at our place Saturday.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리는 열 거예요",
               "add": "We're having"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 작은 파티를",
               "add": "a small party"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 토요일 우리 집에서",
               "add": "at our place Saturday."
             }
           ],
@@ -313,15 +313,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I have some chores to do in the afternoon.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 있어요",
               "add": "I have"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 해야 할 집안일이 좀",
               "add": "some chores to do"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오후에",
               "add": "in the afternoon."
             }
           ],
@@ -333,15 +333,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I have a report to finish by tonight.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 있어요",
               "add": "I have"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 끝내야 할 보고서가",
               "add": "a report to finish"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오늘 밤까지",
               "add": "by tonight."
             }
           ],
@@ -353,15 +353,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I have a few issues to sort out this week.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 있어요",
               "add": "I have"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 해결해야 할 몇 가지 문제가",
               "add": "a few issues to sort out"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이번 주에",
               "add": "this week."
             }
           ],
@@ -381,11 +381,11 @@ window.BASIC_VERBS_DATA = {
           "en": "That old district has a charming vibe.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 오래된 동네는 지녔어요",
               "add": "That old district has"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 매력적인 분위기를",
               "add": "a charming vibe."
             }
           ],
@@ -397,11 +397,11 @@ window.BASIC_VERBS_DATA = {
           "en": "This cafe has a warm and cozy feel.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 카페는 지녔어요",
               "add": "This cafe has"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 따뜻하고 아늑한 느낌을",
               "add": "a warm and cozy feel."
             }
           ],
@@ -413,15 +413,15 @@ window.BASIC_VERBS_DATA = {
           "en": "The city has rich history and great night views.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 도시는 갖고 있어요",
               "add": "The city has"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 풍부한 역사와",
               "add": "rich history"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 멋진 야경을",
               "add": "and great night views."
             }
           ],
@@ -441,15 +441,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Thank you for having us over for dinner.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "감사합니다",
               "add": "Thank you for"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 저희를 집에 초대해 주셔서",
               "add": "having us over"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 저녁 식사에",
               "add": "for dinner."
             }
           ],
@@ -461,15 +461,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'm having some friends over this Sunday.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 초대할 거예요",
               "add": "I'm having"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 친구들을 집에",
               "add": "some friends over"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이번 일요일에",
               "add": "this Sunday."
             }
           ],
@@ -481,15 +481,15 @@ window.BASIC_VERBS_DATA = {
           "en": "We'd love to have you over anytime.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "정말 초대하고 싶어요",
               "add": "We'd love to have"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 당신을 집에",
               "add": "you over"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 언제든지",
               "add": "anytime."
             }
           ],
@@ -509,15 +509,15 @@ window.BASIC_VERBS_DATA = {
           "en": "You could have Daniel give you a ride.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "부탁할 수 있어요",
               "add": "You could have"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 다니엘이 태워주도록",
               "add": "Daniel give you"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 차를",
               "add": "a ride."
             }
           ],
@@ -529,15 +529,15 @@ window.BASIC_VERBS_DATA = {
           "en": "My manager had me check the schedule.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "매니저가 시켰어요",
               "add": "My manager had"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제가 확인하도록",
               "add": "me check"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그 일정을",
               "add": "the schedule."
             }
           ],
@@ -549,15 +549,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'll have the technician stop by tomorrow morning.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 부탁할게요",
               "add": "I'll have"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 기사님이 들르시도록",
               "add": "the technician stop by"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 내일 아침에",
               "add": "tomorrow morning."
             }
           ],
@@ -577,15 +577,15 @@ window.BASIC_VERBS_DATA = {
           "en": "My boyfriend got a ticket to the concert.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "남자친구가 구했어요",
               "add": "My boyfriend got"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 티켓을",
               "add": "a ticket"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그 콘서트",
               "add": "to the concert."
             }
           ],
@@ -597,15 +597,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I finally got my driver's license last year.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 드디어 땄어요",
               "add": "I finally got"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 운전면허를",
               "add": "my driver's license"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 작년에",
               "add": "last year."
             }
           ],
@@ -617,15 +617,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I got a job offer from that company.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 받았어요",
               "add": "I got"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 합격 통보를",
               "add": "a job offer"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그 회사에서",
               "add": "from that company."
             }
           ],
@@ -645,15 +645,15 @@ window.BASIC_VERBS_DATA = {
           "en": "You have to book way in advance to get a table there.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "예약해야 해요",
               "add": "You have to book"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 훨씬 미리",
               "add": "way in advance"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 거기 자리를 잡으려면",
               "add": "to get a table there."
             }
           ],
@@ -665,15 +665,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I arrived early to get a window seat.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 일찍 도착했어요",
               "add": "I arrived early"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 잡으려고",
               "add": "to get"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 창가 자리를",
               "add": "a window seat."
             }
           ],
@@ -685,15 +685,15 @@ window.BASIC_VERBS_DATA = {
           "en": "It's really hard to get a good hotel room on holidays.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "정말 어려워요",
               "add": "It's really hard"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 좋은 호텔 방을 잡기가",
               "add": "to get a good hotel room"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 연휴에",
               "add": "on holidays."
             }
           ],
@@ -713,15 +713,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Let's get a drink after work.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리 한잔해요",
               "add": "Let's get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 음료/술을",
               "add": "a drink"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 퇴근 후에",
               "add": "after work."
             }
           ],
@@ -733,15 +733,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Shall we get a quick bite nearby?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리 먹을까요?",
               "add": "Shall we get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 간단한 요기를",
               "add": "a quick bite"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 근처에서",
               "add": "nearby?"
             }
           ],
@@ -753,15 +753,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Let's get some dinner before the movie.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리 먹자",
               "add": "Let's get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 저녁을 좀",
               "add": "some dinner"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 영화 보기 전에",
               "add": "before the movie."
             }
           ],
@@ -781,11 +781,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Can I get a large Americano?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "주문할 수 있을까요?",
               "add": "Can I get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 라지 사이즈 아메리카노 한 잔",
               "add": "a large Americano?"
             }
           ],
@@ -797,15 +797,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Can I get a glass of water and extra napkins?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "주실 수 있나요?",
               "add": "Can I get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 물 한 잔과",
               "add": "a glass of water"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 여분의 냅킨을",
               "add": "and extra napkins?"
             }
           ],
@@ -817,15 +817,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Can I get a hot latte to go, please?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "주문할 수 있을까요?",
               "add": "Can I get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 따뜻한 라떼를",
               "add": "a hot latte"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 테이크아웃으로요",
               "add": "to go, please?"
             }
           ],
@@ -845,11 +845,11 @@ window.BASIC_VERBS_DATA = {
           "en": "We just got back last night.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리 막 돌아왔어요",
               "add": "We just got back"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 어젯밤에",
               "add": "last night."
             }
           ],
@@ -861,15 +861,15 @@ window.BASIC_VERBS_DATA = {
           "en": "What time do you usually get to the airport?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "보통 몇 시에",
               "add": "What time do you usually"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 도착하세요?",
               "add": "get to"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 공항에",
               "add": "the airport?"
             }
           ],
@@ -881,15 +881,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'll text you as soon as I get home.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "문자 보낼게요",
               "add": "I'll text you"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ ~하자마자",
               "add": "as soon as"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 집에 도착하자마자",
               "add": "I get home."
             }
           ],
@@ -909,11 +909,11 @@ window.BASIC_VERBS_DATA = {
           "en": "I don't get why she's so upset.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 이해가 안 돼요",
               "add": "I don't get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그녀가 왜 그렇게 화났는지",
               "add": "why she's so upset."
             }
           ],
@@ -925,15 +925,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I didn't quite get the joke you just told.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "잘 못 알아들었어요",
               "add": "I didn't quite get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그 농담을",
               "add": "the joke"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 방금 하신",
               "add": "you just told."
             }
           ],
@@ -945,15 +945,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Oh, I get what you mean now.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "아, 이제 이해했어요",
               "add": "Oh, I get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 무슨 말씀인지",
               "add": "what you mean"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 지금",
               "add": "now."
             }
           ],
@@ -973,15 +973,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I feel like my English is getting rusty.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "~인 것 같아요",
               "add": "I feel like"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제 영어 실력이 점점 되고 있어요",
               "add": "my English is getting"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 녹슬어",
               "add": "rusty."
             }
           ],
@@ -993,15 +993,15 @@ window.BASIC_VERBS_DATA = {
           "en": "It's getting much colder this afternoon.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "점점 되고 있어요",
               "add": "It's getting"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 훨씬 더 추워",
               "add": "much colder"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오늘 오후에",
               "add": "this afternoon."
             }
           ],
@@ -1013,15 +1013,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'm getting really hungry while waiting.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 점점 되고 있어요",
               "add": "I'm getting"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 정말 배고파",
               "add": "really hungry"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 기다리는 동안",
               "add": "while waiting."
             }
           ],
@@ -1041,15 +1041,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I get a headache if I don't drink coffee.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 두통이 생겨요",
               "add": "I get a headache"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 마시지 않으면",
               "add": "if I don't drink"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 커피를",
               "add": "coffee."
             }
           ],
@@ -1061,15 +1061,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I often get a bad cold between seasons.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 자주 걸려요",
               "add": "I often get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 심한 감기에",
               "add": "a bad cold"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 환절기마다",
               "add": "between seasons."
             }
           ],
@@ -1081,15 +1081,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I get carsick if I look at my phone.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 멀미가 나요",
               "add": "I get carsick"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 쳐다보면",
               "add": "if I look at"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 제 폰을",
               "add": "my phone."
             }
           ],
@@ -1109,15 +1109,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I need to get these groceries home.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 옮겨야 해요",
               "add": "I need to get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이 식료품들을",
               "add": "these groceries"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 집으로",
               "add": "home."
             }
           ],
@@ -1129,15 +1129,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I have to get the kids to school by eight.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 데려다줘야 해요",
               "add": "I have to get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 아이들을 학교에",
               "add": "the kids to school"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 8시까지",
               "add": "by eight."
             }
           ],
@@ -1149,15 +1149,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Can you help me get this heavy box into the trunk?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "옮기는 것 좀 도와줄래요?",
               "add": "Can you help me get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이 무거운 상자를",
               "add": "this heavy box"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 트렁크 안으로",
               "add": "into the trunk?"
             }
           ],
@@ -1177,11 +1177,11 @@ window.BASIC_VERBS_DATA = {
           "en": "This area doesn't get much sunshine.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 지역은 받지 못해요",
               "add": "This area doesn't get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 많은 햇빛을",
               "add": "much sunshine."
             }
           ],
@@ -1193,15 +1193,15 @@ window.BASIC_VERBS_DATA = {
           "en": "My living room gets plenty of sunlight in the morning.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리 거실은 받아요",
               "add": "My living room gets"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 풍부한 햇살을",
               "add": "plenty of sunlight"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 아침에",
               "add": "in the morning."
             }
           ],
@@ -1213,15 +1213,15 @@ window.BASIC_VERBS_DATA = {
           "en": "That video got tons of views overnight.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 영상은 얻었어요",
               "add": "That video got"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 엄청난 조회수를",
               "add": "tons of views"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 하룻밤 사이에",
               "add": "overnight."
             }
           ],
@@ -1241,15 +1241,15 @@ window.BASIC_VERBS_DATA = {
           "en": "We got you a spot next to us.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리가 네게 잡아뒀어",
               "add": "We got you"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 한 자리를",
               "add": "a spot"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 우리 옆에",
               "add": "next to us."
             }
           ],
@@ -1261,15 +1261,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Can I get you a cup of coffee on my way?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "사다 줄까요?",
               "add": "Can I get you"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 커피 한 잔을",
               "add": "a cup of coffee"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 가는 길에",
               "add": "on my way?"
             }
           ],
@@ -1281,15 +1281,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I got my mom a nice scarf for her birthday.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "엄마께 사드렸어요",
               "add": "I got my mom"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 멋진 스카프를",
               "add": "a nice scarf"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 생신 선물로",
               "add": "for her birthday."
             }
           ],
@@ -1309,15 +1309,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I got my hair dyed yesterday.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 머리를 했어요",
               "add": "I got my hair"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 염색",
               "add": "dyed"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 어제",
               "add": "yesterday."
             }
           ],
@@ -1329,15 +1329,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I need to get my laptop fixed this week.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 맡겨야 해요",
               "add": "I need to get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 노트북 수리를",
               "add": "my laptop fixed"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이번 주에",
               "add": "this week."
             }
           ],
@@ -1349,15 +1349,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I got my car washed yesterday afternoon.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 차를 맡겼어요",
               "add": "I got my car"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 세차",
               "add": "washed"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 어제 오후에",
               "add": "yesterday afternoon."
             }
           ],
@@ -1377,15 +1377,15 @@ window.BASIC_VERBS_DATA = {
           "en": "How can I get my kids to eat vegetables?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "어떻게 설득하죠?",
               "add": "How can I get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 애들이 먹도록",
               "add": "my kids to eat"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 채소를",
               "add": "vegetables?"
             }
           ],
@@ -1397,15 +1397,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I finally got my friend to join the gym.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "겨우 설득했어요",
               "add": "I finally got"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 친구가 등록하도록",
               "add": "my friend to join"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 헬스장에",
               "add": "the gym."
             }
           ],
@@ -1417,15 +1417,15 @@ window.BASIC_VERBS_DATA = {
           "en": "It was tough to get everyone to try the new tool.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "설득하기 어려웠어요",
               "add": "It was tough to get"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 모두가 써보도록",
               "add": "everyone to try"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 새 툴을",
               "add": "the new tool."
             }
           ],
@@ -1445,15 +1445,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I can make you steamed galbi, if you want.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "만들어 드릴 수 있어요",
               "add": "I can make you"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 갈비찜을,",
               "add": "steamed galbi,"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 원하시면",
               "add": "if you want."
             }
           ],
@@ -1465,15 +1465,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I make homemade pancakes every Sunday morning.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 만들어요",
               "add": "I make"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 수제 팬케이크를",
               "add": "homemade pancakes"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 매주 일요일 아침마다",
               "add": "every Sunday morning."
             }
           ],
@@ -1485,11 +1485,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Hang on, I'll make you a warm cup of tea.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "잠깐만요, 타드릴게요",
               "add": "Hang on, I'll make you"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 따뜻한 차 한 잔을",
               "add": "a warm cup of tea."
             }
           ],
@@ -1509,11 +1509,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Having children has made me a better husband.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "아이를 낳은 것이 나를 만들었어요",
               "add": "Having children has made me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 더 좋은 남편으로",
               "add": "a better husband."
             }
           ],
@@ -1525,11 +1525,11 @@ window.BASIC_VERBS_DATA = {
           "en": "That project made me a stronger leader.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 프로젝트가 나를 만들었어요",
               "add": "That project made me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 더 강한 리더로",
               "add": "a stronger leader."
             }
           ],
@@ -1541,11 +1541,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Your kind words made my whole day.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "네 친절한 말이 만들었어",
               "add": "Your kind words made"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 오늘 내 하루를 행복하게",
               "add": "my whole day."
             }
           ],
@@ -1565,15 +1565,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I made myself go to the gym today.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 억지로 자신을 움직였어요",
               "add": "I made myself"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 헬스장에 가도록",
               "add": "go to the gym"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오늘",
               "add": "today."
             }
           ],
@@ -1585,15 +1585,15 @@ window.BASIC_VERBS_DATA = {
           "en": "That movie made me cry so hard.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 영화가 나를 만들었어요",
               "add": "That movie made me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 울게",
               "add": "cry"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 너무 심하게",
               "add": "so hard."
             }
           ],
@@ -1605,15 +1605,15 @@ window.BASIC_VERBS_DATA = {
           "en": "The rain made us change our weekend plans.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "비 때문에 우리는 어쩔 수 없이",
               "add": "The rain made us"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 바꿨어요",
               "add": "change"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 주말 계획을",
               "add": "our weekend plans."
             }
           ],
@@ -1633,11 +1633,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Sitting in traffic makes me feel anxious.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "교통 체증에 갇혀 있으면",
               "add": "Sitting in traffic makes me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 불안한 기분이 들어요",
               "add": "feel anxious."
             }
           ],
@@ -1649,11 +1649,11 @@ window.BASIC_VERBS_DATA = {
           "en": "This song always makes me feel calm.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 노래는 항상 나를",
               "add": "This song always makes me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 차분하게 느끼게 해줘요",
               "add": "feel calm."
             }
           ],
@@ -1665,11 +1665,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Tight deadlines make me feel a bit stressed.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "촉박한 마감은 나를",
               "add": "Tight deadlines make me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 조금 스트레스 받게 해요",
               "add": "feel a bit stressed."
             }
           ],
@@ -1689,11 +1689,11 @@ window.BASIC_VERBS_DATA = {
           "en": "They made it to the finals.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그들이 해냈어요",
               "add": "They made it"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 결승 진출을",
               "add": "to the finals."
             }
           ],
@@ -1705,15 +1705,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Sorry, I don't think I can make it tonight.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "미안하지만 안 될 것 같아요",
               "add": "Sorry, I don't think"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제가 참석하기가",
               "add": "I can make it"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오늘 밤에",
               "add": "tonight."
             }
           ],
@@ -1725,15 +1725,15 @@ window.BASIC_VERBS_DATA = {
           "en": "We barely made it onto the train in time.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리 간신히 해냈어요",
               "add": "We barely made it"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 기차에 올라타기를",
               "add": "onto the train"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 제시간에",
               "add": "in time."
             }
           ],
@@ -1753,11 +1753,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Those two would make a great couple.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저 둘은 될 거예요",
               "add": "Those two would make"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 멋진 커플이",
               "add": "a great couple."
             }
           ],
@@ -1769,11 +1769,11 @@ window.BASIC_VERBS_DATA = {
           "en": "He would make an awesome team leader.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그는 될 거예요",
               "add": "He would make"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 훌륭한 팀장이",
               "add": "an awesome team leader."
             }
           ],
@@ -1785,11 +1785,11 @@ window.BASIC_VERBS_DATA = {
           "en": "This mug would make a lovely housewarming gift.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 머그컵은 딱 좋겠네요",
               "add": "This mug would make"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 사랑스러운 집들이 선물로",
               "add": "a lovely housewarming gift."
             }
           ],
@@ -1809,15 +1809,15 @@ window.BASIC_VERBS_DATA = {
           "en": "If we can't finish, we can take the leftovers home.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "다 못 먹으면,",
               "add": "If we can't finish,"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 가져가도 돼요",
               "add": "we can take"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 남은 음식을 집으로",
               "add": "the leftovers home."
             }
           ],
@@ -1829,15 +1829,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Take an umbrella with you just in case.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우산을 챙겨 가세요",
               "add": "Take an umbrella"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 함께",
               "add": "with you"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 혹시 모르니",
               "add": "just in case."
             }
           ],
@@ -1849,15 +1849,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I took my parents to a nice restaurant last weekend.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "부모님을 모시고 갔어요",
               "add": "I took my parents"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 좋은 식당에",
               "add": "to a nice restaurant"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 지난 주말에",
               "add": "last weekend."
             }
           ],
@@ -1877,11 +1877,11 @@ window.BASIC_VERBS_DATA = {
           "en": "That kindergarten doesn't take kids under five.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 유치원은 받지 않아요",
               "add": "That kindergarten doesn't take"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 5세 미만 아이들을",
               "add": "kids under five."
             }
           ],
@@ -1893,11 +1893,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Sorry, this shop only takes cash.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "죄송하지만 이 가게는 받아요",
               "add": "Sorry, this shop only takes"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 현금만",
               "add": "cash."
             }
           ],
@@ -1909,11 +1909,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Does this clinic take walk-in patients?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 병원은 받아주나요?",
               "add": "Does this clinic take"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 예약 없는 환자를",
               "add": "walk-in patients?"
             }
           ],
@@ -1933,15 +1933,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Kevin doesn't take advice from anyone.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "케빈은 받아들이지 않아요",
               "add": "Kevin doesn't take"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 조언을",
               "add": "advice"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 누구에게서도",
               "add": "from anyone."
             }
           ],
@@ -1953,15 +1953,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'm glad I took your advice and booked early.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "받아서 다행이야",
               "add": "I'm glad I took"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 네 조언을",
               "add": "your advice"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그리고 일찍 예약하길",
               "add": "and booked early."
             }
           ],
@@ -1973,15 +1973,15 @@ window.BASIC_VERBS_DATA = {
           "en": "She takes tough feedback really well.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그녀는 받아들여요",
               "add": "She takes"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 날카로운 피드백을",
               "add": "tough feedback"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 정말 잘",
               "add": "really well."
             }
           ],
@@ -2001,11 +2001,11 @@ window.BASIC_VERBS_DATA = {
           "en": "It takes a lot to make me angry.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "꽤 많이 필요해요",
               "add": "It takes a lot"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 나를 화나게 하려면",
               "add": "to make me angry."
             }
           ],
@@ -2017,15 +2017,15 @@ window.BASIC_VERBS_DATA = {
           "en": "It takes steady practice to speak a language well.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "필요해요",
               "add": "It takes"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 꾸준한 연습이",
               "add": "steady practice"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 언어를 잘 말하려면",
               "add": "to speak a language well."
             }
           ],
@@ -2037,15 +2037,15 @@ window.BASIC_VERBS_DATA = {
           "en": "It takes real honesty to build team trust.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "필요해요",
               "add": "It takes"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 진정한 정직함이",
               "add": "real honesty"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 팀 신뢰를 쌓으려면",
               "add": "to build team trust."
             }
           ],
@@ -2065,15 +2065,15 @@ window.BASIC_VERBS_DATA = {
           "en": "It took me months to finish reading that book.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저에게 걸렸어요",
               "add": "It took me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 몇 달이",
               "add": "months"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그 책을 다 읽는 데",
               "add": "to finish reading that book."
             }
           ],
@@ -2085,15 +2085,15 @@ window.BASIC_VERBS_DATA = {
           "en": "It takes me thirty minutes to get to work.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저에게 걸려요",
               "add": "It takes me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 30분이",
               "add": "thirty minutes"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 출근하는 데",
               "add": "to get to work."
             }
           ],
@@ -2105,15 +2105,15 @@ window.BASIC_VERBS_DATA = {
           "en": "How long will it take to finish this report?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "얼마나 걸릴까요?",
               "add": "How long will it take"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 끝내는 데",
               "add": "to finish"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이 보고서를",
               "add": "this report?"
             }
           ],
@@ -2133,11 +2133,11 @@ window.BASIC_VERBS_DATA = {
           "en": "She didn't take it well.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그녀는 받아들이지 않았어요",
               "add": "She didn't take"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그걸 좋게",
               "add": "it well."
             }
           ],
@@ -2149,15 +2149,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Please don't take my comment personally.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "받아들이지 마세요",
               "add": "Please don't take"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제 말을",
               "add": "my comment"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 개인적으로",
               "add": "personally."
             }
           ],
@@ -2169,15 +2169,15 @@ window.BASIC_VERBS_DATA = {
           "en": "He took the sudden change very calmly.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그는 받아들였어요",
               "add": "He took"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 갑작스러운 변화를",
               "add": "the sudden change"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 매우 침착하게",
               "add": "very calmly."
             }
           ],
@@ -2197,15 +2197,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I do a lot of admin work at my job.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 해요",
               "add": "I do"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 많은 행정 업무를",
               "add": "a lot of admin work"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 제 직장에서",
               "add": "at my job."
             }
           ],
@@ -2217,15 +2217,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I usually do the laundry on Sunday afternoons.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 보통 해요",
               "add": "I usually do"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 빨래를",
               "add": "the laundry"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 일요일 오후에",
               "add": "on Sunday afternoons."
             }
           ],
@@ -2237,15 +2237,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I did thorough research before the presentation.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 했어요",
               "add": "I did"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 철저한 조사를",
               "add": "thorough research"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 발표 전에",
               "add": "before the presentation."
             }
           ],
@@ -2265,15 +2265,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I don't like to play golf, but I have to for my job.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 안 좋아해요",
               "add": "I don't like"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 골프 치는 걸,",
               "add": "to play golf,"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 하지만 일 때문에 해야 해요",
               "add": "but I have to for my job."
             }
           ],
@@ -2285,15 +2285,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I like reading books at a quiet cafe.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 좋아해요",
               "add": "I like"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 책 읽는 걸",
               "add": "reading books"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 조용한 카페에서",
               "add": "at a quiet cafe."
             }
           ],
@@ -2305,15 +2305,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you like spicy food or mild dishes?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "좋아하세요?",
               "add": "Do you like"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 매운 음식을",
               "add": "spicy food"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 아니면 담백한 요리를",
               "add": "or mild dishes?"
             }
           ],
@@ -2333,11 +2333,11 @@ window.BASIC_VERBS_DATA = {
           "en": "I haven't seen you for a while.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "당신을 못 뵀네요",
               "add": "I haven't seen you"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 한동안",
               "add": "for a while."
             }
           ],
@@ -2349,15 +2349,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I went to see a doctor yesterday.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 보러 갔어요",
               "add": "I went to see"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 의사 선생님을",
               "add": "a doctor"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 어제",
               "add": "yesterday."
             }
           ],
@@ -2369,15 +2369,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Oh, I see why you made that call.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "아, 이제 알겠어요",
               "add": "Oh, I see"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 왜 내렸는지",
               "add": "why you made"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그 결정을",
               "add": "that call."
             }
           ],
@@ -2397,11 +2397,11 @@ window.BASIC_VERBS_DATA = {
           "en": "I know the owner.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 알아요",
               "add": "I know"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 사장님을",
               "add": "the owner."
             }
           ],
@@ -2413,15 +2413,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you know any good restaurants around here?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "아시는 곳 있나요?",
               "add": "Do you know"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 맛있는 식당을",
               "add": "any good restaurants"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이 근처에",
               "add": "around here?"
             }
           ],
@@ -2433,15 +2433,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I don't know when the project will wrap up.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 몰라요",
               "add": "I don't know"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그 프로젝트가 언제",
               "add": "when the project"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 끝날지",
               "add": "will wrap up."
             }
           ],
@@ -2461,11 +2461,11 @@ window.BASIC_VERBS_DATA = {
           "en": "This diet really worked for me.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 식단이 정말 효과 있었어요",
               "add": "This diet really worked"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 저에게",
               "add": "for me."
             }
           ],
@@ -2477,11 +2477,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Does two o'clock Tuesday work for you?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "화요일 2시가",
               "add": "Does two o'clock Tuesday"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 괜찮으세요?",
               "add": "work for you?"
             }
           ],
@@ -2493,11 +2493,11 @@ window.BASIC_VERBS_DATA = {
           "en": "This charger hasn't worked since last night.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 충전기가 작동 안 해요",
               "add": "This charger hasn't worked"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 어젯밤부터",
               "add": "since last night."
             }
           ],
@@ -2517,11 +2517,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Dating doesn't work that way anymore.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "연애는 돌아가지 않아요",
               "add": "Dating doesn't work"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 더 이상 그런 식으로",
               "add": "that way anymore."
             }
           ],
@@ -2533,15 +2533,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you know how our approval process works?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "어떻게 돌아가는지 아세요?",
               "add": "Do you know how"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 우리 승인 절차가",
               "add": "our approval process"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 작동하는지",
               "add": "works?"
             }
           ],
@@ -2553,15 +2553,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'm glad everything worked out in the end.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "다행이에요",
               "add": "I'm glad"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 모든 게 잘 풀려서",
               "add": "everything worked out"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 결국에는",
               "add": "in the end."
             }
           ],
@@ -2581,11 +2581,11 @@ window.BASIC_VERBS_DATA = {
           "en": "I'm glad to hear your trip went well.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "들어서 기뻐요",
               "add": "I'm glad to hear"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 여행이 잘 됐다니",
               "add": "your trip went well."
             }
           ],
@@ -2597,15 +2597,15 @@ window.BASIC_VERBS_DATA = {
           "en": "How did your English interview go this morning?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "어떻게 됐어요?",
               "add": "How did"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 영어 면접이",
               "add": "your English interview"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오늘 아침에",
               "add": "go this morning?"
             }
           ],
@@ -2617,11 +2617,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Luckily, the presentation went smoothly as planned.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "다행히 발표가 진행됐어요",
               "add": "Luckily, the presentation went"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 계획대로 순조롭게",
               "add": "smoothly as planned."
             }
           ],
@@ -2641,11 +2641,11 @@ window.BASIC_VERBS_DATA = {
           "en": "The screen went dark for some reason.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "화면이 깜깜해졌어요",
               "add": "The screen went dark"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 왠지 모르게",
               "add": "for some reason."
             }
           ],
@@ -2657,11 +2657,11 @@ window.BASIC_VERBS_DATA = {
           "en": "The milk went bad because I left it out.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우유가 상해버렸어요",
               "add": "The milk went bad"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 밖에 두어서",
               "add": "because I left it out."
             }
           ],
@@ -2673,11 +2673,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Something went wrong right before the launch.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "뭔가 잘못됐어요",
               "add": "Something went wrong"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 출시 바로 직전에",
               "add": "right before the launch."
             }
           ],
@@ -2697,11 +2697,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Food trash goes in this yellow bag.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "음식물 쓰레기는 들어가요",
               "add": "Food trash goes"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이 노란 봉투에",
               "add": "in this yellow bag."
             }
           ],
@@ -2713,15 +2713,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Where do these plates go?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "어디에 들어가나요?",
               "add": "Where do"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이 접시들이",
               "add": "these plates"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 제자리가",
               "add": "go?"
             }
           ],
@@ -2733,11 +2733,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Extra towels go on the top shelf.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "여분의 수건은 놓여요",
               "add": "Extra towels go"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 맨 위 선반에",
               "add": "on the top shelf."
             }
           ],
@@ -2757,15 +2757,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you want a ride to the station?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "원하세요?",
               "add": "Do you want"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 차 태워주는 걸",
               "add": "a ride"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 역까지",
               "add": "to the station?"
             }
           ],
@@ -2777,15 +2777,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you want me to open the window?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 해드릴까요?",
               "add": "Do you want me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 여는 걸",
               "add": "to open"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 창문을",
               "add": "the window?"
             }
           ],
@@ -2797,15 +2797,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I just want to relax quietly during my vacation.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 그저 원해요",
               "add": "I just want"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 조용히 쉬기를",
               "add": "to relax quietly"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 휴가 동안",
               "add": "during my vacation."
             }
           ],
@@ -2825,15 +2825,15 @@ window.BASIC_VERBS_DATA = {
           "en": "The website says the item is out of stock.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "웹사이트에 나와 있어요",
               "add": "The website says"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그 상품이",
               "add": "the item is"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 품절이라고",
               "add": "out of stock."
             }
           ],
@@ -2845,15 +2845,15 @@ window.BASIC_VERBS_DATA = {
           "en": "The sign says no parking here.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "표지판에 쓰여 있어요",
               "add": "The sign says"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 주차 금지라고",
               "add": "no parking"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 여기에",
               "add": "here."
             }
           ],
@@ -2865,15 +2865,15 @@ window.BASIC_VERBS_DATA = {
           "en": "The forecast says it will rain tomorrow afternoon.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "일기예보에 나와 있어요",
               "add": "The forecast says"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 비가 올 거라고",
               "add": "it will rain"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 내일 오후에",
               "add": "tomorrow afternoon."
             }
           ],
@@ -2893,11 +2893,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Let me walk you out.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 해드릴게요",
               "add": "Let me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 배웅해 드리기",
               "add": "walk you out."
             }
           ],
@@ -2909,15 +2909,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Let me check my calendar real quick.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 볼게요",
               "add": "Let me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제 일정표를",
               "add": "check my calendar"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 아주 빠르게",
               "add": "real quick."
             }
           ],
@@ -2929,15 +2929,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Let me carry that heavy bag for you.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 들어드릴게요",
               "add": "Let me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그 무거운 가방을",
               "add": "carry that heavy bag"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 당신을 위해",
               "add": "for you."
             }
           ],
@@ -2957,15 +2957,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Could you let me finish my sentence, please?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 하게 해주시겠어요?",
               "add": "Could you let me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제 문장을 끝마치도록,",
               "add": "finish my sentence,"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 제발",
               "add": "please?"
             }
           ],
@@ -2977,15 +2977,15 @@ window.BASIC_VERBS_DATA = {
           "en": "This cafe lets people bring their dogs inside.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 카페는 허용해요",
               "add": "This cafe lets"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 사람들이 데려오도록",
               "add": "people bring"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 강아지를 안에",
               "add": "their dogs inside."
             }
           ],
@@ -2997,15 +2997,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Please let me know as soon as you decide.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제발 저에게",
               "add": "Please let me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 알려주세요",
               "add": "know"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 결정하자마자",
               "add": "as soon as you decide."
             }
           ],
@@ -3025,15 +3025,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I can't let nasty comments discourage me.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "내버려 둘 수 없어요",
               "add": "I can't let"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 악플들이",
               "add": "nasty comments"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 나를 기죽게 하도록",
               "add": "discourage me."
             }
           ],
@@ -3045,15 +3045,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Don't let one small mistake ruin your day.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "내버려 두지 마세요",
               "add": "Don't let"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 작은 실수 하나가",
               "add": "one small mistake"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 하루를 망치게",
               "add": "ruin your day."
             }
           ],
@@ -3065,15 +3065,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I won't let nerves hold me back.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "내버려 두지 않을 거예요",
               "add": "I won't let"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 긴장감이",
               "add": "nerves"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 내 발목을 잡게",
               "add": "hold me back."
             }
           ],
@@ -3093,11 +3093,11 @@ window.BASIC_VERBS_DATA = {
           "en": "This song gives me chills.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 노래는 저에게 줘요",
               "add": "This song gives me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 소름을",
               "add": "chills."
             }
           ],
@@ -3109,11 +3109,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Too much noise gives me a terrible headache.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "너무 많은 소음은 저에게 줘요",
               "add": "Too much noise gives me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 지독한 두통을",
               "add": "a terrible headache."
             }
           ],
@@ -3125,11 +3125,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Your warm support gave me a huge boost.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "네 따뜻한 응원이 나에게 줬어",
               "add": "Your warm support gave me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 큰 힘을",
               "add": "a huge boost."
             }
           ],
@@ -3149,15 +3149,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Let me give you a quick update on the project.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 공유드릴게요",
               "add": "Let me give you"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 빠른 현황을",
               "add": "a quick update"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 프로젝트에 대한",
               "add": "on the project."
             }
           ],
@@ -3169,15 +3169,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Give me a quick call when you arrive.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저에게 주세요",
               "add": "Give me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 짧은 전화 한 통을",
               "add": "a quick call"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 도착하시면",
               "add": "when you arrive."
             }
           ],
@@ -3189,15 +3189,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Could you give me a hand with this box?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저에게 빌려주실래요?",
               "add": "Could you give me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 도움의 손길을",
               "add": "a hand"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이 상자 옮기는 데",
               "add": "with this box?"
             }
           ],
@@ -3217,11 +3217,11 @@ window.BASIC_VERBS_DATA = {
           "en": "You can keep the omelet pan.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그냥 가지셔도 돼요",
               "add": "You can keep"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그 오믈렛 팬을",
               "add": "the omelet pan."
             }
           ],
@@ -3233,15 +3233,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Please keep your receipt just in case.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "꼭 보관해 두세요",
               "add": "Please keep"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 영수증을",
               "add": "your receipt"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 혹시 모르니",
               "add": "just in case."
             }
           ],
@@ -3253,11 +3253,11 @@ window.BASIC_VERBS_DATA = {
           "en": "You can keep the change.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그냥 가지셔도 됩니다",
               "add": "You can keep"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 잔돈은",
               "add": "the change."
             }
           ],
@@ -3277,15 +3277,15 @@ window.BASIC_VERBS_DATA = {
           "en": "This website keeps giving me an error message.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 웹사이트가 계속",
               "add": "This website keeps"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 저에게 띄워요",
               "add": "giving me"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오류 메시지를",
               "add": "an error message."
             }
           ],
@@ -3297,15 +3297,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I keep forgetting where I put my keys.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 계속",
               "add": "I keep"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 까먹어요",
               "add": "forgetting"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 열쇠를 어디 뒀는지",
               "add": "where I put my keys."
             }
           ],
@@ -3317,15 +3317,15 @@ window.BASIC_VERBS_DATA = {
           "en": "If you keep practicing daily, you'll improve fast.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "만약 계속",
               "add": "If you keep"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 매일 연습하면,",
               "add": "practicing daily,"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 금방 실력이 늘 거예요",
               "add": "you'll improve fast."
             }
           ],
@@ -3345,15 +3345,15 @@ window.BASIC_VERBS_DATA = {
           "en": "How do you keep your bathroom so clean?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "어떻게 유지하세요?",
               "add": "How do you keep"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 욕실을",
               "add": "your bathroom"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그렇게 깨끗하게",
               "add": "so clean?"
             }
           ],
@@ -3365,15 +3365,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I use an ice pack to keep my lunch fresh.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "보냉백을 써요",
               "add": "I use an ice pack"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 유지하려고",
               "add": "to keep"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 점심을 신선하게",
               "add": "my lunch fresh."
             }
           ],
@@ -3385,15 +3385,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'll keep you posted on any changes.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "계속 알려드릴게요",
               "add": "I'll keep you"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 소식을",
               "add": "posted"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 변경 사항에 대해",
               "add": "on any changes."
             }
           ],
@@ -3413,15 +3413,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'm leaving on the first flight out tomorrow.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 떠나요",
               "add": "I'm leaving"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 첫 비행기로",
               "add": "on the first flight"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 내일 출발하는",
               "add": "out tomorrow."
             }
           ],
@@ -3433,15 +3433,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I left home at seven to beat traffic.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 집을 나섰어요",
               "add": "I left home"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 7시에",
               "add": "at seven"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 정체를 피하려고",
               "add": "to beat traffic."
             }
           ],
@@ -3453,15 +3453,15 @@ window.BASIC_VERBS_DATA = {
           "en": "The train leaves in ten minutes, so let's hurry.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "기차가 출발해요",
               "add": "The train leaves"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 10분 뒤에,",
               "add": "in ten minutes,"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그러니 서둘러요",
               "add": "so let's hurry."
             }
           ],
@@ -3481,15 +3481,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I left you some pizza over there.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 남겨뒀어",
               "add": "I left you"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 피자 좀",
               "add": "some pizza"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 저기에",
               "add": "over there."
             }
           ],
@@ -3501,15 +3501,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I accidentally left my umbrella on the subway.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "실수로 두고 내렸어요",
               "add": "I accidentally left"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제 우산을",
               "add": "my umbrella"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 지하철에",
               "add": "on the subway."
             }
           ],
@@ -3521,15 +3521,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'll leave a quick message at the front desk.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "남겨둘게요",
               "add": "I'll leave"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 짧은 메모를",
               "add": "a quick message"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 프런트 데스크에",
               "add": "at the front desk."
             }
           ],
@@ -3549,15 +3549,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you want me to leave the door open?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 해드릴까요?",
               "add": "Do you want me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그대로 두기",
               "add": "to leave"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 문을 열어 둔 채로",
               "add": "the door open?"
             }
           ],
@@ -3569,15 +3569,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Don't leave the lights on when you walk out.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그대로 두지 마세요",
               "add": "Don't leave"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 불을 켜 둔 채로",
               "add": "the lights on"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 나갈 때",
               "add": "when you walk out."
             }
           ],
@@ -3589,15 +3589,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Please leave me alone for a few minutes.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저를 내버려 둬요",
               "add": "Please leave me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 혼자",
               "add": "alone"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 몇 분 동안만",
               "add": "for a few minutes."
             }
           ],
@@ -3617,15 +3617,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you mind if I bring Nick with me?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "괜찮을까요?",
               "add": "Do you mind"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제가 데려가도",
               "add": "if I bring"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 닉을 저와 함께",
               "add": "Nick with me?"
             }
           ],
@@ -3637,15 +3637,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Please bring your laptop to the meeting.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "챙겨 오세요",
               "add": "Please bring"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 노트북을",
               "add": "your laptop"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 회의에",
               "add": "to the meeting."
             }
           ],
@@ -3657,11 +3657,11 @@ window.BASIC_VERBS_DATA = {
           "en": "This photo brings back happy college memories.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 사진이 떠올리게 해요",
               "add": "This photo brings back"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 즐거운 대학 시절 추억을",
               "add": "happy college memories."
             }
           ],
@@ -3681,15 +3681,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'm heading down to Busan this weekend.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 내려갈 거예요",
               "add": "I'm heading down to"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 부산으로",
               "add": "Busan"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이번 주말에",
               "add": "this weekend."
             }
           ],
@@ -3701,15 +3701,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'm about to head home right now.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 막 향하려 해요",
               "add": "I'm about to head"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 집으로",
               "add": "home"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 지금 당장",
               "add": "right now."
             }
           ],
@@ -3721,15 +3721,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'll send an email before we head out for lunch.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "메일 하나 보낼게요",
               "add": "I'll send an email"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 우리가 나가기 전에",
               "add": "before we head out"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 점심 먹으러",
               "add": "for lunch."
             }
           ],
@@ -3749,11 +3749,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Are you coming with us to the party?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리랑 같이 갈 거예요?",
               "add": "Are you coming with us"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 파티에",
               "add": "to the party?"
             }
           ],
@@ -3765,11 +3765,11 @@ window.BASIC_VERBS_DATA = {
           "en": "I'm coming right over, just wait five minutes.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "지금 바로 그쪽으로 갈게요,",
               "add": "I'm coming right over,"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 5분만 기다려요",
               "add": "just wait five minutes."
             }
           ],
@@ -3781,11 +3781,11 @@ window.BASIC_VERBS_DATA = {
           "en": "This set menu comes with salad and soup.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 세트 메뉴에는 같이 나와요",
               "add": "This set menu comes with"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 샐러드와 수프가",
               "add": "salad and soup."
             }
           ],
@@ -3805,11 +3805,11 @@ window.BASIC_VERBS_DATA = {
           "en": "They put me on the waiting list.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그들이 저를 올려줬어요",
               "add": "They put me on"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 대기자 명단에",
               "add": "the waiting list."
             }
           ],
@@ -3821,11 +3821,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Please put me on the Friday meeting invite.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제 이름도 넣어주세요",
               "add": "Please put me on"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 금요일 회의 초대에",
               "add": "the Friday meeting invite."
             }
           ],
@@ -3837,15 +3837,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Hold on, I'll put you through to the manager.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "잠시만요, 연결해 드릴게요",
               "add": "Hold on, I'll put you"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ ~에게로",
               "add": "through to"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 담당자분",
               "add": "the manager."
             }
           ],
@@ -3865,11 +3865,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Nasty comments always put me in a bad mood.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "악플은 늘 저를 만들어요",
               "add": "Nasty comments always put me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 기분 나쁜 상태로",
               "add": "in a bad mood."
             }
           ],
@@ -3881,11 +3881,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Upbeat morning music puts me in a great mood.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "신나는 아침 음악이 나를",
               "add": "Upbeat morning music puts me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 기분 좋게 해줘요",
               "add": "in a great mood."
             }
           ],
@@ -3897,11 +3897,11 @@ window.BASIC_VERBS_DATA = {
           "en": "That sudden question put me in a tough spot.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 갑작스러운 질문이 나를",
               "add": "That sudden question put me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 난처한 입장에 놓이게 했어요",
               "add": "in a tough spot."
             }
           ],
@@ -3921,11 +3921,11 @@ window.BASIC_VERBS_DATA = {
           "en": "This suit feels expensive.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 정장은 느껴져요",
               "add": "This suit feels"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 비싸게",
               "add": "expensive."
             }
           ],
@@ -3937,15 +3937,15 @@ window.BASIC_VERBS_DATA = {
           "en": "This cotton shirt feels super soft and comfy.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 면 티셔츠는 느껴져요",
               "add": "This cotton shirt feels"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 엄청 부드럽고",
               "add": "super soft"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 편하게",
               "add": "and comfy."
             }
           ],
@@ -3957,11 +3957,11 @@ window.BASIC_VERBS_DATA = {
           "en": "This morning already feels like autumn.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "오늘 아침은 벌써 느껴져요",
               "add": "This morning already feels"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 가을처럼",
               "add": "like autumn."
             }
           ],
@@ -3981,15 +3981,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I can't believe you've already turned thirty.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "믿을 수가 없어",
               "add": "I can't believe"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 네가 벌써 됐어",
               "add": "you've already turned"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 서른 살이",
               "add": "thirty."
             }
           ],
@@ -4001,15 +4001,15 @@ window.BASIC_VERBS_DATA = {
           "en": "The park leaves turn golden yellow in autumn.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "공원 나뭇잎이 변해요",
               "add": "The park leaves turn"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 황금빛 노란색으로",
               "add": "golden yellow"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 가을에",
               "add": "in autumn."
             }
           ],
@@ -4021,15 +4021,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Turn right at the corner and you'll see the cafe.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "오른쪽으로 도세요",
               "add": "Turn right"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 모퉁이에서",
               "add": "at the corner"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그러면 카페가 보여요",
               "add": "and you'll see the cafe."
             }
           ],
@@ -4049,15 +4049,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Is it OK if I move the fan away from me?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 옮겨도 괜찮을까요?",
               "add": "Is it OK if I move"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 선풍기를",
               "add": "the fan"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 저한테서 멀리",
               "add": "away from me?"
             }
           ],
@@ -4069,15 +4069,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Can we move Thursday's meeting to Friday?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리가 옮길 수 있을까요?",
               "add": "Can we move"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 목요일 회의를",
               "add": "Thursday's meeting"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 금요일로",
               "add": "to Friday?"
             }
           ],
@@ -4089,15 +4089,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I moved into a new apartment near work last year.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 이사 들어갔어요",
               "add": "I moved into"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 새 아파트로",
               "add": "a new apartment"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 작년 회사 근처에",
               "add": "near work last year."
             }
           ],
@@ -4117,11 +4117,11 @@ window.BASIC_VERBS_DATA = {
           "en": "The gift shop is run by nuns.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 기념품 가게는 운영돼요",
               "add": "The gift shop is run"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 수녀님들에 의해",
               "add": "by nuns."
             }
           ],
@@ -4133,15 +4133,15 @@ window.BASIC_VERBS_DATA = {
           "en": "My aunt runs a small bakery in town.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리 이모는 운영하세요",
               "add": "My aunt runs"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 작은 빵집을",
               "add": "a small bakery"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 동네에서",
               "add": "in town."
             }
           ],
@@ -4153,11 +4153,11 @@ window.BASIC_VERBS_DATA = {
           "en": "This bus runs every ten minutes.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 버스는 운행돼요",
               "add": "This bus runs"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 10분마다",
               "add": "every ten minutes."
             }
           ],
@@ -4177,15 +4177,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I've never tried acupuncture before.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 해본 적이 없어요",
               "add": "I've never tried"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 침술(침)을",
               "add": "acupuncture"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 전에",
               "add": "before."
             }
           ],
@@ -4197,15 +4197,15 @@ window.BASIC_VERBS_DATA = {
           "en": "You should definitely try black pork in Jeju.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "꼭 먹어보세요",
               "add": "You should definitely try"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 흑돼지를",
               "add": "black pork"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 제주도에서",
               "add": "in Jeju."
             }
           ],
@@ -4217,15 +4217,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I tried this app and found it super handy.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 써봤어요",
               "add": "I tried"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이 앱을",
               "add": "this app"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그리고 엄청 편했어요",
               "add": "and found it super handy."
             }
           ],
@@ -4245,11 +4245,11 @@ window.BASIC_VERBS_DATA = {
           "en": "It's so hot I can't stand it.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "너무 더워서",
               "add": "It's so hot"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 도저히 못 참겠어요",
               "add": "I can't stand it."
             }
           ],
@@ -4261,15 +4261,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I can't stand crowded subways during rush hour.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 못 참겠어요",
               "add": "I can't stand"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 사람 많은 지하철을",
               "add": "crowded subways"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 출근 시간에",
               "add": "during rush hour."
             }
           ],
@@ -4281,11 +4281,11 @@ window.BASIC_VERBS_DATA = {
           "en": "She can't stand waiting in long lines.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그녀는 못 참아요",
               "add": "She can't stand"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 긴 줄에서 기다리는 걸",
               "add": "waiting in long lines."
             }
           ],
@@ -4305,11 +4305,11 @@ window.BASIC_VERBS_DATA = {
           "en": "The handle on my favorite cup broke.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제일 좋아하는 컵 손잡이가",
               "add": "The handle on my favorite cup"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 부러졌어요",
               "add": "broke."
             }
           ],
@@ -4321,15 +4321,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I dropped my phone and the screen broke.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "폰을 떨어뜨렸는데",
               "add": "I dropped my phone"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 액정이",
               "add": "and the screen"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 깨졌어요",
               "add": "broke."
             }
           ],
@@ -4341,11 +4341,11 @@ window.BASIC_VERBS_DATA = {
           "en": "The air conditioner broke down on the hottest day.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "에어컨이 고장 났어요",
               "add": "The air conditioner broke down"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 가장 더운 날에",
               "add": "on the hottest day."
             }
           ],
@@ -4365,15 +4365,15 @@ window.BASIC_VERBS_DATA = {
           "en": "My tooth hurts when I drink cold water.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제 이가 아파요",
               "add": "My tooth hurts"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 마실 때",
               "add": "when I drink"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 찬물을",
               "add": "cold water."
             }
           ],
@@ -4385,15 +4385,15 @@ window.BASIC_VERBS_DATA = {
           "en": "My lower back hurts from sitting too long.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "허리가 아파요",
               "add": "My lower back hurts"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 앉아 있어서",
               "add": "from sitting"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 너무 오래",
               "add": "too long."
             }
           ],
@@ -4405,11 +4405,11 @@ window.BASIC_VERBS_DATA = {
           "en": "These new shoes hurt my heels.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 새 신발이 아프게 해요",
               "add": "These new shoes hurt"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제 발뒤꿈치를",
               "add": "my heels."
             }
           ],
@@ -4429,15 +4429,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I noticed you never eat anything at lunch.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 눈치챘어요",
               "add": "I noticed"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 절대 안 드시는 걸",
               "add": "you never eat"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 점심에 아무것도",
               "add": "anything at lunch."
             }
           ],
@@ -4449,15 +4449,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Did you change your hair? I noticed right away!",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "머리 바꾸셨네요?",
               "add": "Did you change your hair?"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제가 알아봤어요",
               "add": "I noticed"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 바로!",
               "add": "right away!"
             }
           ],
@@ -4469,15 +4469,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I noticed a small typo right before submitting.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 발견했어요",
               "add": "I noticed"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 작은 오타 하나를",
               "add": "a small typo"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 제출 바로 직전에",
               "add": "right before submitting."
             }
           ],
@@ -4497,15 +4497,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I expect an answer by tomorrow.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 기대/요구합니다",
               "add": "I expect"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 답변을",
               "add": "an answer"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 내일까지",
               "add": "by tomorrow."
             }
           ],
@@ -4517,15 +4517,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I didn't expect this movie to be so funny.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 예상 못 했어요",
               "add": "I didn't expect"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이 영화가",
               "add": "this movie"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이렇게 웃길 줄은",
               "add": "to be so funny."
             }
           ],
@@ -4537,15 +4537,15 @@ window.BASIC_VERBS_DATA = {
           "en": "We expect this summer to be hotter than usual.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리는 예상해요",
               "add": "We expect"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 올여름이",
               "add": "this summer"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 예년보다 더 더울 거라고",
               "add": "to be hotter than usual."
             }
           ],
@@ -4565,11 +4565,11 @@ window.BASIC_VERBS_DATA = {
           "en": "I just can't believe we lost.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "정말 믿을 수 없어요",
               "add": "I just can't believe"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 우리가 졌다는 걸",
               "add": "we lost."
             }
           ],
@@ -4581,15 +4581,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I lost one of my earbuds at the cafe.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 잃어버렸어요",
               "add": "I lost"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이어폰 한쪽을",
               "add": "one of my earbuds"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 카페에서",
               "add": "at the cafe."
             }
           ],
@@ -4601,15 +4601,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I completely lost track of time while working.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 완전히 잃어버렸어요",
               "add": "I completely lost"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 시간 감각을",
               "add": "track of time"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 일하는 동안",
               "add": "while working."
             }
           ],
@@ -4629,15 +4629,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I have to catch the bus at seven a.m.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 타야 해요",
               "add": "I have to catch"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 버스를",
               "add": "the bus"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 아침 7시에",
               "add": "at seven a.m."
             }
           ],
@@ -4649,11 +4649,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Sorry, I didn't catch your name.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "죄송하지만 못 알아들었어요",
               "add": "Sorry, I didn't catch"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 성함을",
               "add": "your name."
             }
           ],
@@ -4665,15 +4665,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I need to catch up on some sleep this weekend.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 보충해야 해요",
               "add": "I need to catch up on"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 잠을 좀",
               "add": "some sleep"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이번 주말에",
               "add": "this weekend."
             }
           ],
@@ -4693,11 +4693,11 @@ window.BASIC_VERBS_DATA = {
           "en": "It costs too much.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그건 비용이 들어요",
               "add": "It costs"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 너무 많이",
               "add": "too much."
             }
           ],
@@ -4709,15 +4709,15 @@ window.BASIC_VERBS_DATA = {
           "en": "How much does a flight to Jeju usually cost?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "얼마나",
               "add": "How much does"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제주 항공권이",
               "add": "a flight to Jeju"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 보통 드나요?",
               "add": "usually cost?"
             }
           ],
@@ -4729,11 +4729,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Repairing the car cost me more than I expected.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "차 수리하는 데 들었어요",
               "add": "Repairing the car cost me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 예상보다 훨씬 많이",
               "add": "more than I expected."
             }
           ],
@@ -4753,11 +4753,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Twenty thousand won is the most I can offer.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "2만 원이",
               "add": "Twenty thousand won is"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제가 제시할 수 있는 최대예요",
               "add": "the most I can offer."
             }
           ],
@@ -4769,15 +4769,15 @@ window.BASIC_VERBS_DATA = {
           "en": "The hotel offers free breakfast to all guests.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 호텔은 제공해요",
               "add": "The hotel offers"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 무료 조식을",
               "add": "free breakfast"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 모든 투숙객에게",
               "add": "to all guests."
             }
           ],
@@ -4789,15 +4789,15 @@ window.BASIC_VERBS_DATA = {
           "en": "She kindly offered to drive me to the airport.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그녀가 친절히 제안했어요",
               "add": "She kindly offered"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 차로 태워주겠다고",
               "add": "to drive me"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 공항까지",
               "add": "to the airport."
             }
           ],
@@ -4817,11 +4817,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Losing weight requires discipline.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "체중 감량은 필요로 해요",
               "add": "Losing weight requires"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 꾸준한 절제를",
               "add": "discipline."
             }
           ],
@@ -4833,15 +4833,15 @@ window.BASIC_VERBS_DATA = {
           "en": "This role requires at least three years of experience.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 직무는 요구해요",
               "add": "This role requires"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 최소 3년을",
               "add": "at least three years"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 경력의",
               "add": "of experience."
             }
           ],
@@ -4853,11 +4853,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Does this app require a separate sign-up?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 앱은 필요로 하나요?",
               "add": "Does this app require"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 별도 회원가입을",
               "add": "a separate sign-up?"
             }
           ],
@@ -4877,15 +4877,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I gained a lot of confidence at the workshop.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 얻었어요",
               "add": "I gained"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 많은 자신감을",
               "add": "a lot of confidence"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 워크숍에서",
               "add": "at the workshop."
             }
           ],
@@ -4897,15 +4897,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I gained valuable hands-on experience on that project.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 쌓았어요",
               "add": "I gained"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 귀중한 실무 경험을",
               "add": "valuable hands-on experience"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그 프로젝트에서",
               "add": "on that project."
             }
           ],
@@ -4917,15 +4917,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I gained a little weight over the winter.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 늘었어요",
               "add": "I gained"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 살이 조금",
               "add": "a little weight"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 겨울 동안",
               "add": "over the winter."
             }
           ],
@@ -4945,15 +4945,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Didn't you mention that you have friends in Osaka?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "언급하지 않으셨나요?",
               "add": "Didn't you mention"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 친구가 있다고",
               "add": "that you have friends"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오사카에",
               "add": "in Osaka?"
             }
           ],
@@ -4965,11 +4965,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Oh, I forgot to mention one quick detail.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "아, 깜빡하고 말 못 했어요",
               "add": "Oh, I forgot to mention"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 한 가지 짧은 내용을",
               "add": "one quick detail."
             }
           ],
@@ -4981,15 +4981,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I already mentioned that issue to my manager.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 이미 언급했어요",
               "add": "I already mentioned"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그 문제를",
               "add": "that issue"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 팀장님께",
               "add": "to my manager."
             }
           ],
@@ -5009,11 +5009,11 @@ window.BASIC_VERBS_DATA = {
           "en": "I can't handle people like her.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 감당 못 해요",
               "add": "I can't handle"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그녀 같은 사람은",
               "add": "people like her."
             }
           ],
@@ -5025,15 +5025,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Don't worry, I can handle this task myself.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "걱정 마세요, 제가 처리할게요",
               "add": "Don't worry, I can handle"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이 업무를",
               "add": "this task"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 혼자서",
               "add": "myself."
             }
           ],
@@ -5045,11 +5045,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Can you handle really spicy food?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "감당할 수 있어요?",
               "add": "Can you handle"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 정말 매운 음식을",
               "add": "really spicy food?"
             }
           ],
@@ -5069,11 +5069,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Iced coffee sells year-round.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "아이스 커피는 팔려요",
               "add": "Iced coffee sells"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 일 년 내내",
               "add": "year-round."
             }
           ],
@@ -5085,11 +5085,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Those limited sneakers sold out in five minutes.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 한정판 운동화가 매진됐어요",
               "add": "Those limited sneakers sold out"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 5분 만에",
               "add": "in five minutes."
             }
           ],
@@ -5101,15 +5101,15 @@ window.BASIC_VERBS_DATA = {
           "en": "That new novel is selling like crazy right now.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 신작 소설이 팔리고 있어요",
               "add": "That new novel is selling"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 미친 듯이",
               "add": "like crazy"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 지금",
               "add": "right now."
             }
           ],
@@ -5129,11 +5129,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Bow ties don't suit me.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "나비넥타이는 안 어울려요",
               "add": "Bow ties don't suit"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 저한테",
               "add": "me."
             }
           ],
@@ -5145,11 +5145,11 @@ window.BASIC_VERBS_DATA = {
           "en": "That dark green coat really suits you!",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 짙은 녹색 코트가 정말 어울려요",
               "add": "That dark green coat really suits"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 당신에게!",
               "add": "you!"
             }
           ],
@@ -5161,15 +5161,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Which time suits you better, morning or afternoon?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "어느 시간이 맞나요?",
               "add": "Which time suits"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 당신에게 더 잘,",
               "add": "you better,"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오전 아니면 오후?",
               "add": "morning or afternoon?"
             }
           ],
@@ -5189,15 +5189,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'm very sorry for missing our meetup yesterday.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "정말 죄송해요",
               "add": "I'm very sorry for"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 모임에 못 나가서",
               "add": "missing our meetup"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 어제",
               "add": "yesterday."
             }
           ],
@@ -5209,15 +5209,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I almost missed the last train home.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "하마터면 놓칠 뻔했어요",
               "add": "I almost missed"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 막차를",
               "add": "the last train"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 집으로 가는",
               "add": "home."
             }
           ],
@@ -5229,15 +5229,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I really miss Korean food while living abroad.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 정말 그리워요",
               "add": "I really miss"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 한국 음식이",
               "add": "Korean food"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 외국에 살면서",
               "add": "while living abroad."
             }
           ],
@@ -5257,15 +5257,15 @@ window.BASIC_VERBS_DATA = {
           "en": "The game finished four to three in extra innings.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "경기가 끝났어요",
               "add": "The game finished"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 4대 3으로",
               "add": "four to three"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 연장전에서",
               "add": "in extra innings."
             }
           ],
@@ -5277,11 +5277,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Today's meeting finished earlier than expected.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "오늘 회의가 끝났어요",
               "add": "Today's meeting finished"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 예상보다 일찍",
               "add": "earlier than expected."
             }
           ],
@@ -5293,15 +5293,15 @@ window.BASIC_VERBS_DATA = {
           "en": "She finished second in the marathon.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그녀가 완주했어요",
               "add": "She finished"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 2등으로",
               "add": "second"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 마라톤에서",
               "add": "in the marathon."
             }
           ],
@@ -5321,15 +5321,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I can't finish this cake— it's too sweet.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 다 못 먹겠어요",
               "add": "I can't finish"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이 케이크를—",
               "add": "this cake—"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 너무 달아요",
               "add": "it's too sweet."
             }
           ],
@@ -5341,15 +5341,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Let me finish this email before lunch.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 끝낼게요",
               "add": "Let me finish"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이 이메일을",
               "add": "this email"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 점심 전에",
               "add": "before lunch."
             }
           ],
@@ -5361,15 +5361,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I finally finished watching that whole series.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 드디어 끝냈어요",
               "add": "I finally finished"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 보는 걸",
               "add": "watching"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그 드라마 전편을",
               "add": "that whole series."
             }
           ],
@@ -5389,11 +5389,11 @@ window.BASIC_VERBS_DATA = {
           "en": "These mugs belong in this cupboard.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "이 머그컵들은 제자리가 여기예요",
               "add": "These mugs belong in"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이 찬장 안",
               "add": "this cupboard."
             }
           ],
@@ -5405,11 +5405,11 @@ window.BASIC_VERBS_DATA = {
           "en": "That laptop belongs to the company.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 노트북은 속해 있어요",
               "add": "That laptop belongs to"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 회사 소유로",
               "add": "the company."
             }
           ],
@@ -5421,15 +5421,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I finally feel like I belong here.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "드디어 느껴져요",
               "add": "I finally feel like"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 내가 속했다는 게",
               "add": "I belong"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 여기에",
               "add": "here."
             }
           ],
@@ -5449,15 +5449,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I wish I could afford to buy a place around here.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "여유가 있었으면 좋겠어요",
               "add": "I wish I could afford to"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 집을 살",
               "add": "buy a place"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이 근처에",
               "add": "around here."
             }
           ],
@@ -5469,15 +5469,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I can't afford to take a day off right now.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 여유가 없어요",
               "add": "I can't afford to"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 하루 휴가를 낼",
               "add": "take a day off"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 지금 당장",
               "add": "right now."
             }
           ],
@@ -5489,15 +5489,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I can finally afford a new laptop this month.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 드디어 여유가 생겼어요",
               "add": "I can finally afford"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 새 노트북을 살",
               "add": "a new laptop"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이번 달에",
               "add": "this month."
             }
           ],
@@ -5517,11 +5517,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Please grab a seat and we'll get started.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "자리 잡으세요",
               "add": "Please grab a seat"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그러면 바로 시작할게요",
               "add": "and we'll get started."
             }
           ],
@@ -5533,11 +5533,11 @@ window.BASIC_VERBS_DATA = {
           "en": "I'll grab a quick coffee before the meeting.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "얼른 커피 한 잔 사 올게요",
               "add": "I'll grab a quick coffee"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 회의 전에",
               "add": "before the meeting."
             }
           ],
@@ -5549,15 +5549,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Hold on, let me grab my coat and wallet.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "잠깐만요, 얼른 챙길게요",
               "add": "Hold on, let me grab"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제 외투와",
               "add": "my coat"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 지갑을",
               "add": "and wallet."
             }
           ],
@@ -5577,15 +5577,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'm not sure if we can fix our marriage.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "잘 모르겠어요",
               "add": "I'm not sure"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 우리가 회복할 수 있을지",
               "add": "if we can fix"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 결혼 생활을",
               "add": "our marriage."
             }
           ],
@@ -5597,15 +5597,15 @@ window.BASIC_VERBS_DATA = {
           "en": "The engineers will fix that bug by this afternoon.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "개발팀이 고쳐줄 거예요",
               "add": "The engineers will fix"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그 버그를",
               "add": "that bug"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오늘 오후까지",
               "add": "by this afternoon."
             }
           ],
@@ -5617,11 +5617,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Wait a second, let me fix this wobbly chair.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "잠깐만요, 제가 고쳐볼게요",
               "add": "Wait a second, let me fix"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이 흔들리는 의자를",
               "add": "this wobbly chair."
             }
           ],
@@ -5641,11 +5641,11 @@ window.BASIC_VERBS_DATA = {
           "en": "I think they got what they deserve.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그들은 얻었다고 봐요",
               "add": "I think they got"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 마땅히 받아야 할 걸",
               "add": "what they deserve."
             }
           ],
@@ -5657,15 +5657,15 @@ window.BASIC_VERBS_DATA = {
           "en": "You worked so hard— you deserve a real break.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "너무 고생했으니—",
               "add": "You worked so hard—"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 자격이 있어요",
               "add": "you deserve"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 진짜 휴식을",
               "add": "a real break."
             }
           ],
@@ -5677,15 +5677,15 @@ window.BASIC_VERBS_DATA = {
           "en": "The whole team deserves credit for this launch.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "팀 전체가 받을 만해요",
               "add": "The whole team deserves"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 공로를",
               "add": "credit"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이번 출시에 대해",
               "add": "for this launch."
             }
           ],
@@ -5705,15 +5705,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I wouldn't mind staying at this hotel.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "나쁘지 않을 것 같아요",
               "add": "I wouldn't mind"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 묵는 것이",
               "add": "staying"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 이 호텔에서",
               "add": "at this hotel."
             }
           ],
@@ -5725,15 +5725,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you mind if I close the window?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "괜찮으실까요?",
               "add": "Do you mind"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제가 닫아도",
               "add": "if I close"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 창문을",
               "add": "the window?"
             }
           ],
@@ -5745,15 +5745,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I don't mind waiting, so take your time.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 상관없어요",
               "add": "I don't mind"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 기다리는 건,",
               "add": "waiting,"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그러니 천천히 오세요",
               "add": "so take your time."
             }
           ],
@@ -5773,15 +5773,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I booked us a room at the hotel for our anniversary.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리 방을 예약했어요",
               "add": "I booked us a room"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 호텔에",
               "add": "at the hotel"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 기념일에 맞춰",
               "add": "for our anniversary."
             }
           ],
@@ -5793,15 +5793,15 @@ window.BASIC_VERBS_DATA = {
           "en": "You should book a table ahead for the weekend.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "예약하는 게 좋아요",
               "add": "You should book"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 미리 테이블을",
               "add": "a table ahead"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 주말에",
               "add": "for the weekend."
             }
           ],
@@ -5813,15 +5813,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I already booked round-trip flights to Jeju.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 이미 예매했어요",
               "add": "I already booked"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 왕복 항공권을",
               "add": "round-trip flights"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 제주도행",
               "add": "to Jeju."
             }
           ],
@@ -5841,15 +5841,15 @@ window.BASIC_VERBS_DATA = {
           "en": "You always seem busy with something.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "당신은 항상 보여요",
               "add": "You always seem"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 바빠",
               "add": "busy"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 뭔가로",
               "add": "with something."
             }
           ],
@@ -5861,15 +5861,15 @@ window.BASIC_VERBS_DATA = {
           "en": "That proposal seems pretty reasonable to me.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 제안은 보여요",
               "add": "That proposal seems"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 꽤 합리적으로",
               "add": "pretty reasonable"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 저에게",
               "add": "to me."
             }
           ],
@@ -5881,15 +5881,15 @@ window.BASIC_VERBS_DATA = {
           "en": "You seem in a really good mood today!",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "당신은 보여요",
               "add": "You seem"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 기분이 아주 좋아",
               "add": "in a really good mood"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오늘!",
               "add": "today!"
             }
           ],
@@ -5909,15 +5909,15 @@ window.BASIC_VERBS_DATA = {
           "en": "It really bothers me when my laptop is slow.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "정말 거슬리고 신경 쓰여요",
               "add": "It really bothers me"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 제 노트북이",
               "add": "when my laptop"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 느려질 때",
               "add": "is slow."
             }
           ],
@@ -5929,11 +5929,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Sorry to bother you while you're busy.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "방해해서 죄송합니다",
               "add": "Sorry to bother you"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 바쁘실 텐데",
               "add": "while you're busy."
             }
           ],
@@ -5945,11 +5945,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Doesn't that loud noise bother you?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그 시끄러운 소음이",
               "add": "Doesn't that loud noise"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 신경 쓰이지 않으세요?",
               "add": "bother you?"
             }
           ],
@@ -5969,11 +5969,11 @@ window.BASIC_VERBS_DATA = {
           "en": "He never bothers texting back.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그는 절대 애써 안 해요",
               "add": "He never bothers"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 답장하는 걸",
               "add": "texting back."
             }
           ],
@@ -5985,15 +5985,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Don't bother washing the car— it might rain.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "굳이 하지 마세요",
               "add": "Don't bother"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 세차하는 걸—",
               "add": "washing the car—"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 비 올지도 몰라요",
               "add": "it might rain."
             }
           ],
@@ -6005,11 +6005,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Don't bother calling; just drop me a text.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "굳이 전화할 필요 없어요;",
               "add": "Don't bother calling;"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그냥 문자만 남겨주세요",
               "add": "just drop me a text."
             }
           ],
@@ -6029,15 +6029,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Can you spare a moment to help me with something?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "잠깐 시간 내주실 수 있나요?",
               "add": "Can you spare a moment"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 저를 도와줄",
               "add": "to help me"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 어떤 일로",
               "add": "with something?"
             }
           ],
@@ -6049,15 +6049,15 @@ window.BASIC_VERBS_DATA = {
           "en": "If you can spare five minutes, I'll walk you through it.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "만약 내주실 수 있다면",
               "add": "If you can spare"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 5분만,",
               "add": "five minutes,"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 빠르게 설명드릴게요",
               "add": "I'll walk you through it."
             }
           ],
@@ -6069,15 +6069,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you have a spare charger I could borrow?",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "혹시 있으세요?",
               "add": "Do you have"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 여분의 충전기가",
               "add": "a spare charger"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 제가 빌릴 수 있는",
               "add": "I could borrow?"
             }
           ],
@@ -6097,15 +6097,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Don't eat candy before dinner— you'll ruin your appetite!",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저녁 전에 사탕 먹지 마—",
               "add": "Don't eat candy before dinner—"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 망쳐버릴 거야",
               "add": "you'll ruin"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 입맛을!",
               "add": "your appetite!"
             }
           ],
@@ -6117,11 +6117,11 @@ window.BASIC_VERBS_DATA = {
           "en": "The sudden downpour ruined our outdoor picnic.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "갑작스러운 폭우가 망쳤어요",
               "add": "The sudden downpour ruined"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 야외 피크닉을",
               "add": "our outdoor picnic."
             }
           ],
@@ -6133,15 +6133,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I spilled coffee and ruined my new white shirt.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "커피를 쏟아서",
               "add": "I spilled coffee"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 망쳐버렸어요",
               "add": "and ruined"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 새 흰 셔츠를",
               "add": "my new white shirt."
             }
           ],
@@ -6161,15 +6161,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I don't owe the bank anything.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 빚지지 않았어요",
               "add": "I don't owe"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 은행에",
               "add": "the bank"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 아무것도",
               "add": "anything."
             }
           ],
@@ -6181,15 +6181,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Thanks for helping today— I owe you one!",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "오늘 도와줘서 고마워—",
               "add": "Thanks for helping today—"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 내가 신세 졌어",
               "add": "I owe you"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 한 번!",
               "add": "one!"
             }
           ],
@@ -6201,15 +6201,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I still owe you for coffee from last time.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "내가 아직 갚아야 해",
               "add": "I still owe you"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 커피값을",
               "add": "for coffee"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 저번에 낸",
               "add": "from last time."
             }
           ],
@@ -6229,15 +6229,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I quit caffeine for a week.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 끊었어요",
               "add": "I quit"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 카페인을",
               "add": "caffeine"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 일주일 동안",
               "add": "for a week."
             }
           ],
@@ -6249,15 +6249,15 @@ window.BASIC_VERBS_DATA = {
           "en": "He quit his job last year to start a business.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "그는 회사를 그만뒀어요",
               "add": "He quit his job"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 작년에",
               "add": "last year"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 사업을 시작하려고",
               "add": "to start a business."
             }
           ],
@@ -6269,11 +6269,11 @@ window.BASIC_VERBS_DATA = {
           "en": "Even when it's tough, I'm not going to quit.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "아무리 힘들어도,",
               "add": "Even when it's tough,"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 저는 포기하지 않을 거예요",
               "add": "I'm not going to quit."
             }
           ],
@@ -6293,11 +6293,11 @@ window.BASIC_VERBS_DATA = {
           "en": "I'll arrange for someone to pick you up.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 마련해 둘게요",
               "add": "I'll arrange for"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 누군가 당신을 데리러 가도록",
               "add": "someone to pick you up."
             }
           ],
@@ -6309,15 +6309,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I'll arrange a client meeting for next week.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "제가 일정을 잡아둘게요",
               "add": "I'll arrange"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 클라이언트 미팅을",
               "add": "a client meeting"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 다음 주에",
               "add": "for next week."
             }
           ],
@@ -6329,15 +6329,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I arranged an airport pickup through the hotel.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 수배해 뒀어요",
               "add": "I arranged"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 공항 픽업을",
               "add": "an airport pickup"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 호텔을 통해",
               "add": "through the hotel."
             }
           ],
@@ -6357,11 +6357,11 @@ window.BASIC_VERBS_DATA = {
           "en": "I never skip leg day.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "저는 절대 거르지 않아요",
               "add": "I never skip"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 하체 운동 날을",
               "add": "leg day."
             }
           ],
@@ -6373,15 +6373,15 @@ window.BASIC_VERBS_DATA = {
           "en": "I overslept and skipped breakfast this morning.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "늦잠 자서",
               "add": "I overslept"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 걸렀어요",
               "add": "and skipped"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 오늘 아침 식사를",
               "add": "breakfast this morning."
             }
           ],
@@ -6393,15 +6393,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Let's skip this part and move on.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "우리 건너뛰어요",
               "add": "Let's skip"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 이 부분을",
               "add": "this part"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 그리고 다음으로 넘어가요",
               "add": "and move on."
             }
           ],
@@ -6421,15 +6421,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Don't spoil the movie! I haven't seen it yet.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "스포하지 마!",
               "add": "Don't spoil"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 그 영화를!",
               "add": "the movie!"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 나 아직 안 봤단 말이야",
               "add": "I haven't seen it yet."
             }
           ],
@@ -6441,15 +6441,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Keep it quiet so we don't spoil the surprise.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "비밀 지켜줘",
               "add": "Keep it quiet"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 우리가 망치지 않게",
               "add": "so we don't spoil"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 깜짝 파티를",
               "add": "the surprise."
             }
           ],
@@ -6461,15 +6461,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Food spoils fast in summer if left out.",
           "steps": [
             {
-              "ko": "핵심 동사·표현 시작",
+              "ko": "음식이 빨리 상해요",
               "add": "Food spoils fast"
             },
             {
-              "ko": "+ 이어 붙이기 2",
+              "ko": "+ 여름에는",
               "add": "in summer"
             },
             {
-              "ko": "+ 이어 붙이기 3",
+              "ko": "+ 밖에 두면",
               "add": "if left out."
             }
           ],
