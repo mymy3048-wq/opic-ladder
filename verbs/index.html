@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>기본동사 100-DAY 복습 드릴 — Basic Verbs Ladder</title>
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" />
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #0f7b6c;
+      --green-soft: #e6f5f2;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1118;
+        --surface: #131c26;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --line: #233040;
+        --accent: #60a5fa;
+        --accent-dark: #3b82f6;
+        --accent-soft: #17253a;
+        --green: #2dd4bf;
+        --green-soft: #112e2b;
+        --amber: #fbbf24;
+        --amber-soft: #2e210e;
+        --danger: #f87171;
+        --danger-soft: #2c1518;
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 16px 16px 128px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    /* Range & Filter Control Box */
+    .range-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .range-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .range-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .range-inputs input {
+      width: 62px;
+      padding: 5px 8px;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      text-align: center;
+    }
+    .presets {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .chip-btn {
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    .chip-btn.on {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-top: 1px dashed var(--line);
+      padding-top: 9px;
+    }
+    .bar-bg { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.25s ease; width: 0%; }
+
+    /* Tabs */
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--line);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg button {
+      font: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg button.on {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Main Drill Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .meta-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .sense-bar {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 6px 11px;
+      border-radius: 9px;
+    }
+    .controls-mini { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+    .btn.pri { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+    .btn.pri:hover { background: var(--accent-dark); }
+
+    /* Target Korean */
+    .ko-target {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      padding: 4px 2px;
+      transition: background 0.2s ease, border-color 0.2s ease, padding 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ko-target.focusing {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      padding: 12px 14px;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    /* Ladder */
+    .ladder {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+      transition: opacity 0.2s ease;
+    }
+    .ladder.dimmed { opacity: 0.42; }
+    .step-item {
+      border-radius: 10px;
+      padding: 8px 11px;
+      background: var(--bg);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-item.current { background: var(--accent-soft); border: 1px solid var(--accent); }
+    .step-item.done { background: var(--green-soft); }
+    .step-ko { font-weight: 600; font-size: 12.5px; color: var(--muted); }
+    .step-item.current .step-ko { color: var(--accent); }
+    .step-en { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 14px; color: var(--ink); margin-top: 2px; }
+
+    /* Think Countdown */
+    .think {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .think.reading { background: var(--accent-soft); color: var(--accent); }
+    .ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 3px solid currentColor;
+      display: grid;
+      place-items: center;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Mode Switcher */
+    .input-mode-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mode-pills { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; }
+    .mode-pills button {
+      font: inherit; font-size: 12px; font-weight: 700; border: 0; border-radius: 7px;
+      padding: 6px 11px; background: transparent; color: var(--muted); cursor: pointer;
+    }
+    .mode-pills button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+
+    /* Builder & Tiles */
+    .built {
+      min-height: 56px;
+      border: 1.5px dashed var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      background: var(--bg);
+    }
+    .built.ok { border-color: var(--green); border-style: solid; background: var(--green-soft); }
+    .built.err { border-color: var(--danger); border-style: solid; background: var(--danger-soft); }
+    .built-placeholder { font-size: 13px; color: var(--muted); }
+    .tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tile {
+      font-family: "Outfit", "IBM Plex Sans KR", sans-serif;
+      font-size: 15px; font-weight: 600; padding: 8px 13px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .tile.used { opacity: 0.28; pointer-events: none; }
+    .tile.in-built { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .tile.locked-prefix { background: var(--green-soft); border-color: transparent; color: var(--green); cursor: default; font-weight: 700; box-shadow: none; }
+
+    /* Voice Box */
+    .voice-box {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 14px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      text-align: center;
+    }
+    .voice-box.ok { border-color: var(--green); background: var(--green-soft); }
+    .voice-box.err { border-color: var(--danger); background: var(--danger-soft); }
+    .voice-prefix { font-family: "Outfit", sans-serif; font-size: 14px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 5px 12px; border-radius: 8px; }
+    .mic-btn {
+      font: inherit; font-size: 15px; font-weight: 700; border: 0; border-radius: 999px;
+      padding: 13px 24px; background: var(--accent); color: #fff; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .mic-btn.listening { background: var(--danger); animation: micPulse 1.2s infinite; }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.22); }
+      50% { box-shadow: 0 0 0 11px rgba(220, 38, 38, 0.06); }
+    }
+    .heard-box { font-family: "Outfit", "IBM Plex Sans KR", sans-serif; font-size: 15px; font-weight: 600; min-height: 24px; }
+    .heard-hint { font-size: 12px; color: var(--muted); }
+    .word-ok { color: var(--green); font-weight: 700; }
+    .word-miss { color: var(--danger); font-weight: 700; }
+    .voice-cands-wrap { width: 100%; border-top: 1px dashed var(--line); padding-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .voice-cands-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .voice-cands { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .cand-chip { font-family: "Outfit", "IBM Plex Sans KR", sans-serif; font-size: 14px; font-weight: 600; padding: 6px 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+
+    .msg { font-size: 14px; font-weight: 700; min-height: 20px; }
+    .msg.ok { color: var(--green); }
+    .msg.err { color: var(--danger); }
+    .point { border-radius: 12px; background: var(--green-soft); padding: 12px 14px; font-size: 13px; line-height: 1.6; }
+    .point strong { color: var(--green); display: block; margin-bottom: 3px; }
+
+    /* TOC / Index Tab */
+    .ch-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .ch-head { font-size: 13.5px; font-weight: 800; color: var(--accent); padding: 4px 2px; border-bottom: 2px solid var(--accent); }
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .day-card:hover { border-color: var(--accent); }
+    .day-card.in-range { border-left: 4px solid var(--accent); }
+    .day-badge { font-family: "Outfit", sans-serif; font-size: 11px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 6px; }
+    .day-verb { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 14px; margin-left: 6px; }
+    .day-sense { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .day-done { font-family: "Outfit", sans-serif; font-size: 12px; font-weight: 800; color: var(--green); flex-shrink: 0; }
+
+    /* Bottom Dock */
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: var(--surface); border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); z-index: 30;
+    }
+    .dock-in { max-width: 700px; margin: 0 auto; display: grid; grid-template-columns: 48px 1fr 1fr 1.5fr; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-icon">BV</div>
+        <div>
+          <div class="brand-title">기본동사 100-DAY 복습 드릴</div>
+          <div class="brand-sub">내 진도 범위 선택 · 쓰임새별 300문장 영작 &amp; 말하기</div>
+        </div>
+      </div>
+      <button id="hideVerbToggle" class="btn sm" type="button">동사 힌트: 보임</button>
+    </header>
+
+    <!-- Progress Range Selector -->
+    <div class="range-box">
+      <div class="range-top">
+        <div class="range-inputs">
+          <span>진도 범위</span>
+          <label>DAY <input id="dayFrom" type="number" min="1" max="100" value="1" /></label>
+          <span>~</span>
+          <label>DAY <input id="dayTo" type="number" min="1" max="100" value="10" /></label>
+          <button id="applyRangeBtn" class="btn sm pri" type="button">적용</button>
+        </div>
+        <span style="font-size:12px;color:var(--muted);">
+          범위 진도 <strong id="rangeDone" style="color:var(--ink);">0</strong> / <span id="rangeTotal">30</span>
+        </span>
+      </div>
+      <div class="presets" id="presetBar">
+        <button class="chip-btn" data-from="1" data-to="10" type="button">DAY 1~10</button>
+        <button class="chip-btn" data-from="1" data-to="34" type="button">CH.1 (1~34)</button>
+        <button class="chip-btn" data-from="35" data-to="56" type="button">CH.2 (35~56)</button>
+        <button class="chip-btn" data-from="57" data-to="72" type="button">CH.3 (57~72)</button>
+        <button class="chip-btn" data-from="73" data-to="88" type="button">CH.4 (73~88)</button>
+        <button class="chip-btn" data-from="89" data-to="100" type="button">CH.5 (89~100)</button>
+        <button class="chip-btn" data-from="1" data-to="100" type="button">전체 (1~100)</button>
+      </div>
+      <div class="order-row">
+        <div class="presets">
+          <button id="ordSeq" class="chip-btn on" type="button">순서대로</button>
+          <button id="ordRand" class="chip-btn" type="button">🎲 랜덤 복습</button>
+          <button id="ordUndone" class="chip-btn" type="button">❌ 미완료만</button>
+        </div>
+        <span style="font-size:11.5px;color:var(--muted);">전체 누적 <strong id="allDone">0</strong> / 300</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+
+    <!-- Mode Tabs -->
+    <div class="seg" role="tablist">
+      <button id="tabDrill" class="on" type="button">단계별 문장 복습</button>
+      <button id="tabToc" type="button">📚 100-DAY 목차 &amp; 진도</button>
+    </div>
+
+    <!-- DRILL SECTION -->
+    <section id="drillSec" class="card">
+      <div class="card-meta">
+        <span class="meta-tag" id="dayBadge">DAY 1 · HAVE ①</span>
+        <div class="controls-mini">
+          <button id="timerToggle" class="btn sm" type="button">3초 생각: 켜짐</button>
+          <button id="speakBtn" class="btn sm" type="button">🔊 듣기</button>
+          <span id="queueCounter" style="font-size:12px;font-weight:700;color:var(--muted);">1 / 30</span>
+        </div>
+      </div>
+
+      <div class="sense-bar" id="senseBar">쓰임새: 소유하다 · 가지고 있다</div>
+
+      <div class="ko-target" id="koTarget"></div>
+
+      <div class="ladder" id="ladder"></div>
+
+      <div class="think" id="thinkBox" hidden>
+        <div class="ring" id="thinkSec">3</div>
+        <div id="thinkText" style="flex:1;">블록 없이 먼저 입으로 말해보세요!</div>
+        <button id="skipThink" class="btn sm" type="button">바로 보기</button>
+      </div>
+
+      <div class="input-mode-row">
+        <div class="mode-pills">
+          <button id="modeTilesBtn" class="on" type="button">🧩 블록 조립</button>
+          <button id="modeVoiceBtn" type="button">🎙️ 직접 말하기</button>
+        </div>
+        <span id="voiceTip" style="font-size:11px;color:var(--muted);">한국어 의미에 맞는 기본동사를 떠올려 보세요</span>
+      </div>
+
+      <div class="built" id="built"></div>
+      <div class="tiles" id="tiles"></div>
+
+      <div class="voice-box" id="voiceBox" hidden>
+        <div class="voice-prefix" id="voicePrefix" hidden></div>
+        <button id="micBtn" class="mic-btn" type="button">🎙️ 눌러서 영어로 말하기</button>
+        <div class="heard-box" id="heardBox"><span class="heard-hint">버튼을 누르고 영어로 말해보세요.</span></div>
+        <div class="voice-cands-wrap" id="voiceCandsWrap">
+          <div class="voice-cands-label">💡 후보 단어 (함정 단어를 피해 입으로 말해보세요)</div>
+          <div class="voice-cands" id="voiceCands"></div>
+        </div>
+      </div>
+
+      <div class="msg" id="msg"></div>
+      <div class="point" id="pointBox" hidden></div>
+    </section>
+
+    <!-- 100-DAY TOC SECTION -->
+    <section id="tocSec" hidden></section>
+  </div>
+
+  <div class="dock" id="dock">
+    <div class="dock-in">
+      <button class="btn" id="prevBtn" type="button" aria-label="이전 문장">◀</button>
+      <button class="btn" id="undoBtn" type="button">지우기</button>
+      <button class="btn" id="hintBtn" type="button">힌트</button>
+      <button class="btn pri" id="checkBtn" type="button">확인</button>
+    </div>
+  </div>
+
+  <script src="../voice.js?v=6"></script>
+  <script src="verbs-data.js?v=1"></script>
+  <script>
+    (function () {
+      const DATA = window.BASIC_VERBS_DATA;
+      const STORAGE_DONE = "bv_done_v1";
+      const STORAGE_RANGE = "bv_range_v1";
+      const STORAGE_INPUT = "bv_input_v1";
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+      let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || "[]"));
+      const savedRange = JSON.parse(localStorage.getItem(STORAGE_RANGE) || '{"from":1,"to":10,"order":"seq"}');
+      let dayFrom = Math.max(1, Math.min(100, savedRange.from || 1));
+      let dayTo = Math.max(dayFrom, Math.min(100, savedRange.to || 10));
+      let orderMode = savedRange.order || "seq"; // 'seq' | 'rand' | 'undone'
+      let hideVerbHint = false;
+
+      let tabMode = "drill"; // 'drill' | 'toc'
+      let inputMode = localStorage.getItem(STORAGE_INPUT) === "voice" ? "voice" : "tiles";
+      let useTimer = true;
+
+      let queue = [];
+      let qIdx = 0;
+      let stepIdx = 0;
+      let targetWords = [];
+      let prefixText = "";
+      let poolWords = [];
+      let pickedIndices = [];
+      let stepSolved = false;
+      let thinkHandle = null;
+      let isReadingIntro = false;
+      let activeRec = null;
+      let isListening = false;
+      let recSeq = 0;
+      let recStartTimer = null;
+      let voiceHintLevel = 0;
+
+      const $ = (id) => document.getElementById(id);
+
+      const TRAP_PAIRS = {
+        have: ["do", "make", "get"], had: ["did", "got", "made"], has: ["is", "does", "gets"],
+        get: ["take", "make", "have"], got: ["took", "made", "did"], getting: ["becoming", "making", "doing"],
+        make: ["do", "get", "take"], made: ["did", "got", "took"],
+        take: ["get", "bring", "do"], took: ["got", "made", "brought"],
+        do: ["make", "have", "take"], did: ["made", "had", "got"],
+        go: ["come", "get", "turn"], went: ["came", "got", "turned"], goes: ["puts", "comes", "gets"],
+        let: ["make", "have", "allow"], give: ["take", "bring", "send"], keep: ["hold", "stay", "leave"],
+        leave: ["let", "forget", "go"], left: ["forgot", "let", "went"], bring: ["take", "carry", "get"],
+        put: ["place", "make", "give"], feel: ["look", "seem", "am"], feels: ["looks", "is", "gets"],
+        turn: ["change", "go", "get"], move: ["change", "take", "shift"], run: ["work", "go", "open"],
+        try: ["do", "eat", "use"], stand: ["bear", "hold", "stay"], break: ["cut", "hurt", "drop"],
+        broke: ["broken", "cut", "hurt"], hurt: ["pain", "ache", "sick"], hurts: ["pains", "aches", "sick"],
+        notice: ["see", "look", "know"], expect: ["wait", "hope", "think"], lose: ["miss", "drop", "fail"],
+        catch: ["take", "grab", "hold"], cost: ["pay", "spend", "take"], costs: ["pays", "spends", "takes"],
+        offer: ["give", "suggest", "pay"], require: ["need", "ask", "want"], gain: ["get", "win", "take"],
+        mention: ["say", "tell", "speak"], handle: ["do", "make", "work"], sell: ["buy", "sale", "sold"],
+        sells: ["sales", "sold", "buys"], suit: ["fit", "match", "good"], miss: ["lose", "skip", "pass"],
+        finish: ["end", "stop", "close"], belong: ["fit", "go", "own"], afford: ["buy", "pay", "spend"],
+        grab: ["take", "catch", "hold"], fix: ["make", "change", "repair"], deserve: ["need", "want", "worth"],
+        mind: ["care", "worry", "think"], book: ["order", "reserve", "take"], seem: ["look", "feel", "be"],
+        bother: ["worry", "annoy", "care"], spare: ["give", "save", "spend"], ruin: ["break", "spoil", "hurt"],
+        owe: ["pay", "borrow", "lend"], quit: ["stop", "leave", "end"], arrange: ["make", "plan", "set"],
+        skip: ["miss", "pass", "jump"], spoil: ["ruin", "break", "waste"],
+        at: ["in", "on", "to"], in: ["at", "on", "into"], on: ["in", "at", "by"],
+        for: ["to", "during", "of"], to: ["for", "at", "in"], with: ["by", "to", "for"],
+        from: ["of", "at", "since"], of: ["for", "from", "in"],
+      };
+      const GENERIC_TRAPS = ["do", "make", "get", "take", "have", "go", "in", "at", "on", "for", "to", "with"];
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function buildDistractors(words) {
+        const lowerSet = new Set(words.map((w) => w.toLowerCase().replace(/[.,?!—]/g, "")));
+        const picked = [];
+        const tryAdd = (c) => {
+          const clean = c.toLowerCase().replace(/[.,?!—]/g, "");
+          if (!lowerSet.has(clean) && !picked.some((p) => p.toLowerCase() === c.toLowerCase())) picked.push(c);
+        };
+        for (const w of words) {
+          const pairs = TRAP_PAIRS[w.toLowerCase().replace(/[.,?!—]/g, "")];
+          if (pairs) {
+            for (const c of pairs) { tryAdd(c); if (picked.length >= 4) break; }
+          }
+          if (picked.length >= 4) break;
+        }
+        const want = Math.max(3, Math.min(4, 6 - words.length));
+        for (const g of shuffle(GENERIC_TRAPS)) {
+          if (picked.length >= want) break;
+          tryAdd(g);
+        }
+        return picked.slice(0, Math.max(3, want));
+      }
+
+      function sentKey(dayObj, sent) { return `d${dayObj.day}_${sent.no}`; }
+      function stepFullEn(sent, idx) { return sent.steps.slice(0, idx + 1).map((x) => x.add).join(" "); }
+      function stepPrefixEn(sent, idx) { return idx <= 0 ? "" : sent.steps.slice(0, idx).map((x) => x.add).join(" "); }
+
+      function saveRange() {
+        localStorage.setItem(STORAGE_RANGE, JSON.stringify({ from: dayFrom, to: dayTo, order: orderMode }));
+      }
+
+      function buildQueue(resetIdx = true) {
+        const items = [];
+        DATA.days.forEach((d) => {
+          if (d.day >= dayFrom && d.day <= dayTo) {
+            d.sentences.forEach((s) => {
+              if (orderMode === "undone" && doneSet.has(sentKey(d, s))) return;
+              items.push({ dayObj: d, sent: s });
+            });
+          }
+        });
+        queue = orderMode === "rand" ? shuffle(items) : items;
+        if (resetIdx) { qIdx = 0; stepIdx = 0; }
+        else if (qIdx >= queue.length) { qIdx = 0; stepIdx = 0; }
+      }
+
+      function updateProgressUI() {
+        $("dayFrom").value = String(dayFrom);
+        $("dayTo").value = String(dayTo);
+        $("ordSeq").classList.toggle("on", orderMode === "seq");
+        $("ordRand").classList.toggle("on", orderMode === "rand");
+        $("ordUndone").classList.toggle("on", orderMode === "undone");
+        Array.from($("presetBar").children).forEach((b) => {
+          const f = Number(b.dataset.from), t = Number(b.dataset.to);
+          b.classList.toggle("on", f === dayFrom && t === dayTo);
+        });
+
+        let rTotal = 0, rDone = 0;
+        DATA.days.forEach((d) => {
+          if (d.day >= dayFrom && d.day <= dayTo) {
+            d.sentences.forEach((s) => {
+              rTotal++;
+              if (doneSet.has(sentKey(d, s))) rDone++;
+            });
+          }
+        });
+        $("rangeDone").textContent = String(rDone);
+        $("rangeTotal").textContent = String(rTotal);
+        $("allDone").textContent = String(doneSet.size);
+        $("barFill").style.width = `${rTotal ? Math.round((rDone / rTotal) * 100) : 0}%`;
+      }
+
+      // Speech recognition helpers (same strict candidate-word engine)
+      function normalizeSpeech(str) {
+        const numMap = { "0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","30":"thirty" };
+        const contr = [
+          [/\bi've\b/g,"i have"],[/\bi'm\b/g,"i am"],[/\bi'll\b/g,"i will"],[/\bi'd\b/g,"i would"],
+          [/\bit's\b/g,"it is"],[/\bthat's\b/g,"that is"],[/\bwe're\b/g,"we are"],[/\bwe'll\b/g,"we will"],
+          [/\bwe'd\b/g,"we would"],[/\byou're\b/g,"you are"],[/\byou've\b/g,"you have"],[/\byou'll\b/g,"you will"],
+          [/\bshe's\b/g,"she is"],[/\bhe's\b/g,"he is"],[/\bdon't\b/g,"do not"],[/\bdoesn't\b/g,"does not"],
+          [/\bdidn't\b/g,"did not"],[/\bcan't\b/g,"can not"],[/\bcannot\b/g,"can not"],[/\bwon't\b/g,"will not"],
+          [/\bwouldn't\b/g,"would not"],[/\bhaven't\b/g,"have not"],[/\bhasn't\b/g,"has not"],[/\blet's\b/g,"let us"]
+        ];
+        let s = (str || "").toLowerCase().replace(/[’`]/g, "'");
+        contr.forEach(([re, rep]) => { s = s.replace(re, rep); });
+        return s.replace(/[^a-z0-9\s]/g, " ").trim().split(/\s+/).filter(Boolean).map((w) => numMap[w] || w);
+      }
+
+      function levenshtein(a, b) {
+        if (a === b) return 0;
+        const m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        const dp = Array.from({ length: m + 1 }, (_, i) => i);
+        for (let j = 1; j <= n; j++) {
+          let prev = dp[0]; dp[0] = j;
+          for (let i = 1; i <= m; i++) {
+            const tmp = dp[i];
+            dp[i] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[i], dp[i - 1]);
+            prev = tmp;
+          }
+        }
+        return dp[m];
+      }
+
+      function wordsSimilar(spoken, expected, trapSet) {
+        if (spoken === expected) return true;
+        if (trapSet && trapSet.has(spoken)) return false;
+        if (expected.endsWith("ed") && !spoken.endsWith("ed") && !spoken.endsWith("d") && !spoken.endsWith("t")) return false;
+        if (expected.endsWith("ing") && !spoken.endsWith("ing")) return false;
+        const dist = levenshtein(spoken, expected);
+        if (expected.length >= 7 && dist <= 2) return true;
+        if (expected.length >= 5 && dist <= 1) return true;
+        return false;
+      }
+
+      function scoreWordMatch(spokenWords, expectedWords, trapSet) {
+        if (!expectedWords.length) return 0;
+        const pool = spokenWords.slice();
+        let hits = 0;
+        for (const ew of expectedWords) {
+          let i = pool.indexOf(ew);
+          if (i === -1) i = pool.findIndex((sw) => wordsSimilar(sw, ew, trapSet));
+          if (i !== -1) { pool.splice(i, 1); hits++; }
+        }
+        return hits / expectedWords.length;
+      }
+
+      function filterToAllowedWords(transcript, allowedWords, trapSet) {
+        const spoken = normalizeSpeech(transcript);
+        const kept = [];
+        for (const sw of spoken) {
+          const m = allowedWords.find((aw) => aw === sw) || allowedWords.find((aw) => wordsSimilar(sw, aw, trapSet));
+          if (m) kept.push(m);
+        }
+        return kept.join(" ");
+      }
+
+      function currentItem() { return queue[qIdx] || null; }
+
+      function stopListening(graceful) {
+        recSeq += 1;
+        if (recStartTimer) { clearTimeout(recStartTimer); recStartTimer = null; }
+        if (activeRec) {
+          const r = activeRec; activeRec = null;
+          try { r.onresult = null; r.onerror = null; r.onend = null; if (graceful) r.stop(); else r.abort(); } catch (e) {}
+        }
+        isListening = false;
+        const cur = currentItem();
+        const isFinalPractice = stepSolved && cur && stepIdx === cur.sent.steps.length - 1;
+        $("micBtn").classList.remove("listening");
+        $("micBtn").textContent = isFinalPractice ? "🎙️ 완성 문장 전체 말해보기" : "🎙️ 눌러서 영어로 말하기";
+      }
+
+      function syncInputArea(reveal) {
+        const isVoice = inputMode === "voice";
+        $("modeTilesBtn").classList.toggle("on", !isVoice);
+        $("modeVoiceBtn").classList.toggle("on", isVoice);
+        $("built").hidden = isVoice;
+        $("tiles").hidden = isVoice || !reveal;
+        $("voiceBox").hidden = !isVoice || !reveal;
+        $("undoBtn").disabled = isVoice;
+        const cur = currentItem();
+        if (!stepSolved && cur) {
+          if (isVoice && targetWords.length > 0 && voiceHintLevel >= targetWords.length) {
+            $("checkBtn").textContent = stepIdx < cur.sent.steps.length - 1 ? `STEP ${stepIdx + 2} 넘어가기 →` : "다음 문장 →";
+          } else {
+            $("checkBtn").textContent = isVoice ? "🎙️ 말하기" : "확인";
+          }
+        }
+      }
+
+      function setFocusPhase(isReading) {
+        $("koTarget").classList.toggle("focusing", isReading);
+        $("ladder").classList.toggle("dimmed", isReading);
+        Array.from($("ladder").children).forEach((el, idx) => {
+          el.classList.toggle("current", !isReading && idx === stepIdx);
+        });
+      }
+
+      function clearThink() {
+        stopListening(false);
+        if (thinkHandle) { clearInterval(thinkHandle); thinkHandle = null; }
+        if (isReadingIntro) { isReadingIntro = false; if (window.stopSpeaking) window.stopSpeaking(); }
+        setFocusPhase(false);
+        $("thinkBox").classList.remove("reading");
+        $("thinkBox").hidden = true;
+      }
+
+      function startCountdown() {
+        setFocusPhase(false);
+        syncInputArea(false);
+        $("thinkBox").classList.remove("reading");
+        $("thinkBox").hidden = false;
+        $("thinkText").textContent = inputMode === "voice" ? "3초 뒤 마이크가 열립니다. 먼저 떠올려 보세요!" : "블록 없이 먼저 입으로 말해보세요!";
+        let left = 3;
+        $("thinkSec").textContent = String(left);
+        thinkHandle = setInterval(() => {
+          left -= 1;
+          if (left <= 0) { clearThink(); syncInputArea(true); }
+          else $("thinkSec").textContent = String(left);
+        }, 1000);
+      }
+
+      function renderBuilder() {
+        const built = $("built");
+        built.className = "built";
+        built.innerHTML = "";
+        if (prefixText) {
+          const pre = document.createElement("span");
+          pre.className = "tile locked-prefix";
+          pre.textContent = prefixText;
+          built.appendChild(pre);
+        }
+        if (pickedIndices.length === 0) {
+          const ph = document.createElement("span");
+          ph.className = "built-placeholder";
+          ph.textContent = prefixText ? "뒤에 이어질 블록만 골라 추가하세요." : "함정 단어를 피해 핵심 동사 블록을 순서대로 누르세요.";
+          built.appendChild(ph);
+        } else {
+          pickedIndices.forEach((poolIdx, pos) => {
+            const b = document.createElement("button");
+            b.type = "button"; b.className = "tile in-built"; b.textContent = poolWords[poolIdx].w;
+            b.onclick = () => { if (stepSolved) return; pickedIndices.splice(pos, 1); renderBuilder(); };
+            built.appendChild(b);
+          });
+        }
+        const tiles = $("tiles");
+        tiles.innerHTML = "";
+        poolWords.forEach((item, poolIdx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `tile${pickedIndices.includes(poolIdx) ? " used" : ""}`;
+          b.textContent = item.w;
+          b.onclick = () => { if (stepSolved) return; pickedIndices.push(poolIdx); renderBuilder(); };
+          tiles.appendChild(b);
+        });
+      }
+
+      function renderDrill() {
+        clearThink();
+        pickedIndices = [];
+        stepSolved = false;
+        voiceHintLevel = 0;
+
+        const cur = currentItem();
+        if (!cur) {
+          $("dayBadge").textContent = `DAY ${dayFrom} ~ ${dayTo}`;
+          $("senseBar").textContent = "선택한 범위의 미완료 문장을 모두 완료했습니다! 🎉";
+          $("koTarget").textContent = "다른 DAY 범위를 선택하거나 '순서대로 / 랜덤 복습'으로 전환해 보세요.";
+          $("ladder").innerHTML = "";
+          $("built").innerHTML = "";
+          $("tiles").innerHTML = "";
+          $("voiceBox").hidden = true;
+          $("msg").textContent = "";
+          $("pointBox").hidden = true;
+          return;
+        }
+
+        const { dayObj: d, sent: s } = cur;
+        const st = s.steps[stepIdx];
+        const shouldReadKoIntro = useTimer && stepIdx === 0;
+
+        $("dayBadge").textContent = hideVerbHint ? `DAY ${d.day} · 동사 숨김` : `DAY ${d.day} · ${d.verb}`;
+        $("senseBar").textContent = hideVerbHint ? "💡 한국어 문장의 의미만 보고 알맞은 기본동사를 떠올려 보세요" : `쓰임새: ${d.sense}`;
+        $("queueCounter").textContent = `${qIdx + 1} / ${queue.length}`;
+        $("koTarget").textContent = s.ko;
+
+        const lad = $("ladder");
+        lad.innerHTML = "";
+        s.steps.forEach((item, idx) => {
+          const div = document.createElement("div");
+          const isCur = !shouldReadKoIntro && idx === stepIdx;
+          const isDone = idx < stepIdx;
+          const fullEn = stepFullEn(s, idx);
+          div.className = `step-item${isCur ? " current" : ""}${isDone ? " done" : ""}`;
+          div.innerHTML = `
+            <div>
+              <div class="step-ko">STEP ${idx + 1}. ${item.ko}</div>
+              ${isDone ? `<div class="step-en">${idx === 0 ? item.add : "+ " + item.add}</div>` : ""}
+            </div>
+            ${isDone ? `<button class="btn sm" type="button" data-say="${idx}">🔊</button>` : ""}
+          `;
+          const sb = div.querySelector("[data-say]");
+          if (sb) sb.onclick = () => window.speakEnglish(fullEn);
+          lad.appendChild(div);
+        });
+
+        prefixText = stepPrefixEn(s, stepIdx);
+        targetWords = st.add.trim().split(/\s+/);
+        const distractors = buildDistractors(targetWords);
+        poolWords = shuffle(
+          targetWords.map((w, i) => ({ w, id: i, trap: false }))
+            .concat(distractors.map((w, i) => ({ w, id: 100 + i, trap: true })))
+        );
+
+        $("voiceBox").className = "voice-box";
+        if (prefixText) { $("voicePrefix").textContent = `${prefixText}  +  ...`; $("voicePrefix").hidden = false; }
+        else $("voicePrefix").hidden = true;
+        $("heardBox").innerHTML = `<span class="heard-hint">버튼을 누르고 위 단계를 영어로 소리 내어 말해보세요.</span>`;
+        $("voiceCandsWrap").hidden = false;
+        const vc = $("voiceCands");
+        vc.innerHTML = "";
+        poolWords.forEach((item) => {
+          const sp = document.createElement("span");
+          sp.className = "cand-chip"; sp.textContent = item.w;
+          vc.appendChild(sp);
+        });
+
+        $("msg").textContent = "";
+        $("msg").className = "msg";
+        $("pointBox").hidden = true;
+        $("checkBtn").textContent = inputMode === "voice" ? "🎙️ 말하기" : "확인";
+
+        renderBuilder();
+
+        if (shouldReadKoIntro) {
+          isReadingIntro = true;
+          setFocusPhase(true);
+          syncInputArea(false);
+          $("thinkBox").classList.add("reading");
+          $("thinkBox").hidden = false;
+          $("thinkSec").textContent = "🔊";
+          $("thinkText").textContent = "전체 문장을 한국어로 먼저 들어보세요...";
+          window.speakKorean(s.ko, () => {
+            if (!isReadingIntro) return;
+            isReadingIntro = false;
+            startCountdown();
+          });
+        } else if (useTimer) {
+          startCountdown();
+        } else {
+          setFocusPhase(false);
+          syncInputArea(true);
+        }
+      }
+
+      function markStepSolved() {
+        const cur = currentItem();
+        if (!cur) return;
+        const { dayObj: d, sent: s } = cur;
+        const st = s.steps[stepIdx];
+        const fullEn = stepFullEn(s, stepIdx);
+
+        stepSolved = true;
+        if (inputMode === "tiles") $("built").classList.add("ok");
+        else $("voiceBox").classList.add("ok");
+        $("msg").className = "msg ok";
+        const isFinalStep = stepIdx === s.steps.length - 1;
+        $("msg").textContent = isFinalStep ? "완벽합니다! 완성 문장을 소리 내어 따라 읽어보세요." : "정답! 다음 조각을 이어 붙여보세요.";
+        window.speakEnglish(fullEn);
+
+        if (isFinalStep) {
+          doneSet.add(sentKey(d, s));
+          localStorage.setItem(STORAGE_DONE, JSON.stringify([...doneSet]));
+          updateProgressUI();
+          $("dayBadge").textContent = `DAY ${d.day} · ${d.verb}`;
+          $("senseBar").textContent = `쓰임새: ${d.sense}`;
+          $("pointBox").innerHTML = `<strong>🎯 ${d.verb} 핵심 포인트</strong>${s.point}`;
+          $("pointBox").hidden = false;
+          $("checkBtn").textContent = "다음 문장 →";
+          if (inputMode === "voice") {
+            $("voicePrefix").textContent = s.en;
+            $("voicePrefix").hidden = false;
+            $("voiceCandsWrap").hidden = true;
+            $("micBtn").textContent = "🎙️ 완성 문장 전체 말해보기";
+            $("heardBox").innerHTML = `<span class="heard-hint">완성된 전체 문장을 한 번에 말해보세요!</span>`;
+          }
+        } else {
+          $("checkBtn").textContent = `STEP ${stepIdx + 2} 이어 붙이기 →`;
+        }
+
+        const ladItems = $("ladder").children;
+        if (ladItems[stepIdx]) {
+          ladItems[stepIdx].classList.add("done");
+          if (!ladItems[stepIdx].querySelector(".step-en")) {
+            const enDiv = document.createElement("div");
+            enDiv.className = "step-en";
+            enDiv.textContent = stepIdx === 0 ? st.add : "+ " + st.add;
+            ladItems[stepIdx].firstElementChild.appendChild(enDiv);
+          }
+        }
+      }
+
+      function advanceStep() {
+        const cur = currentItem();
+        if (!cur) return;
+        if (stepIdx < cur.sent.steps.length - 1) {
+          stepIdx += 1;
+          renderDrill();
+        } else {
+          if (orderMode === "undone") {
+            buildQueue(false);
+          } else {
+            qIdx = (qIdx + 1) % queue.length;
+          }
+          stepIdx = 0;
+          renderDrill();
+        }
+      }
+
+      function evaluateSpeech(alternatives) {
+        const cur = currentItem();
+        if (!cur) return;
+        const s = cur.sent;
+        const st = s.steps[stepIdx];
+        const fullEn = stepFullEn(s, stepIdx);
+        const trapSet = new Set(poolWords.filter((p) => p.trap).flatMap((p) => normalizeSpeech(p.w)));
+        const allowedWords = Array.from(new Set(normalizeSpeech([prefixText, st.add, s.en].concat(poolWords.map((p) => p.w)).join(" "))));
+
+        if (stepSolved && stepIdx === s.steps.length - 1) {
+          const fullExp = normalizeSpeech(s.en);
+          let bestAlt = alternatives[0], bestR = -1;
+          for (const a of alternatives) {
+            const r = scoreWordMatch(normalizeSpeech(a), fullExp, null);
+            if (r > bestR) { bestR = r; bestAlt = a; }
+          }
+          if (bestR >= 0.78) {
+            $("voiceBox").className = "voice-box ok";
+            $("heardBox").innerHTML = `<span class="word-ok">✓ “${s.en}”</span>`;
+            $("msg").className = "msg ok";
+            $("msg").textContent = "완벽합니다! 완성된 전체 문장을 자연스럽게 말했어요! 🎉";
+          } else {
+            const f = filterToAllowedWords(bestAlt, fullExp, null);
+            $("voiceBox").className = "voice-box err";
+            $("heardBox").innerHTML = f ? `인식된 단어: <strong>“${f}”</strong>` : `<span class="word-miss">문장 단어가 정확히 인식되지 않았습니다.</span>`;
+            $("msg").className = "msg err";
+            $("msg").textContent = "다시 말해보거나 아래 버튼으로 다음 문장으로 넘어가도 됩니다.";
+          }
+          return;
+        }
+
+        const chunkExp = normalizeSpeech(st.add);
+        const fullExp = normalizeSpeech(fullEn);
+        let bestAlt = alternatives[0], bestR = -1, matchedFull = false;
+        for (const a of alternatives) {
+          const sw = normalizeSpeech(a);
+          const rc = scoreWordMatch(sw, chunkExp, trapSet);
+          const rf = scoreWordMatch(sw, fullExp, trapSet);
+          const r = Math.max(rc, rf);
+          if (r > bestR) { bestR = r; bestAlt = a; matchedFull = rf > rc; }
+        }
+        const passThreshold = chunkExp.length <= 4 ? 0.99 : 0.80;
+        if (bestR >= passThreshold) {
+          $("voiceBox").className = "voice-box ok";
+          $("heardBox").innerHTML = `<span class="word-ok">✓ “${matchedFull ? fullEn : st.add}”</span>`;
+          markStepSolved();
+        } else {
+          const f = filterToAllowedWords(bestAlt, allowedWords, trapSet);
+          $("voiceBox").className = "voice-box err";
+          $("heardBox").innerHTML = f
+            ? `인식된 후보 단어: <strong>“${f}”</strong><div class="heard-hint" style="margin-top:4px;">후보 단어를 보고 다시 말하거나 힌트를 눌러 보세요.</div>`
+            : `<span class="word-miss">후보 목록의 단어가 인식되지 않았습니다.</span>`;
+          $("msg").className = "msg err";
+          $("msg").textContent = "조금 달라요! 다시 말해보거나 힌트를 눌러 보세요.";
+        }
+      }
+
+      function startListening() {
+        const cur = currentItem();
+        if (!cur) return;
+        const isFinalPractice = stepSolved && stepIdx === cur.sent.steps.length - 1;
+        if (stepSolved && !isFinalPractice) return;
+        if (!SpeechRec) {
+          $("heardBox").innerHTML = `<span class="word-miss">이 브라우저는 음성 인식을 지원하지 않습니다.</span>`;
+          return;
+        }
+        if (isListening) { stopListening(true); return; }
+        clearThink();
+        if (window.stopSpeaking) window.stopSpeaking();
+        syncInputArea(true);
+
+        const mySeq = ++recSeq;
+        isListening = true;
+        $("voiceBox").className = "voice-box";
+        $("micBtn").classList.add("listening");
+        $("micBtn").textContent = isFinalPractice ? "⏹ 듣는 중... 전체 문장을 말하세요" : "⏹ 듣는 중... 영어로 말하세요";
+        $("heardBox").innerHTML = `<span class="heard-hint">듣고 있습니다...</span>`;
+
+        recStartTimer = setTimeout(() => {
+          recStartTimer = null;
+          if (mySeq !== recSeq) return;
+          const rec = new SpeechRec();
+          rec.lang = "en-US";
+          rec.continuous = false;
+          rec.interimResults = true;
+          rec.maxAlternatives = 5;
+          activeRec = rec;
+          let latestAlts = [], handled = false;
+          rec.onresult = (ev) => {
+            if (mySeq !== recSeq || handled) return;
+            const lastRes = ev.results[ev.results.length - 1];
+            const isFinal = !!(lastRes && lastRes.isFinal);
+            const altSet = [];
+            let primary = "";
+            for (let i = 0; i < ev.results.length; i++) primary += (i ? " " : "") + ev.results[i][0].transcript;
+            if (primary.trim()) altSet.push(primary.trim());
+            if (lastRes) {
+              for (let k = 0; k < lastRes.length; k++) {
+                const t = (lastRes[k].transcript || "").trim();
+                if (t && !altSet.includes(t)) altSet.push(t);
+              }
+            }
+            latestAlts = altSet;
+            if (latestAlts[0]) {
+              const allowedLive = Array.from(new Set(normalizeSpeech([prefixText, cur.sent.steps[stepIdx].add, cur.sent.en].concat(poolWords.map((p) => p.w)).join(" "))));
+              const f = filterToAllowedWords(latestAlts[0], allowedLive, null);
+              $("heardBox").innerHTML = f ? `“${f}”` : `<span class="heard-hint">듣고 있습니다...</span>`;
+            }
+            if (isFinal && latestAlts.length) {
+              handled = true; stopListening(true); evaluateSpeech(latestAlts);
+            }
+          };
+          rec.onerror = (ev) => {
+            if (mySeq !== recSeq || handled) return;
+            handled = true; stopListening(false);
+            $("heardBox").innerHTML = `<span class="word-miss">음성 인식 오류(${ev.error}). 다시 시도해 주세요.</span>`;
+          };
+          rec.onend = () => {
+            if (mySeq !== recSeq || handled) return;
+            handled = true; stopListening(true);
+            if (latestAlts.length) evaluateSpeech(latestAlts);
+          };
+          try { rec.start(); } catch (e) { if (mySeq === recSeq) stopListening(false); }
+        }, 120);
+      }
+
+      function renderToc() {
+        const box = $("tocSec");
+        box.innerHTML = "";
+        DATA.chapters.forEach((ch) => {
+          const grp = document.createElement("div");
+          grp.className = "ch-group";
+          grp.innerHTML = `<div class="ch-head">${ch.title} (DAY ${ch.from}~${ch.to})</div>`;
+          DATA.days.filter((d) => d.ch === ch.id).forEach((d) => {
+            const doneCnt = d.sentences.filter((s) => doneSet.has(sentKey(d, s))).length;
+            const inRange = d.day >= dayFrom && d.day <= dayTo;
+            const card = document.createElement("div");
+            card.className = `day-card${inRange ? " in-range" : ""}`;
+            card.innerHTML = `
+              <div>
+                <div><span class="day-badge">DAY ${d.day}</span><span class="day-verb">${d.verb}</span></div>
+                <div class="day-sense">${d.sense}</div>
+              </div>
+              <div class="day-done">${doneCnt} / ${d.sentences.length}</div>
+            `;
+            card.onclick = () => {
+              dayFrom = d.day;
+              dayTo = Math.max(d.day, dayTo);
+              if (dayFrom > dayTo) dayTo = d.day;
+              saveRange();
+              buildQueue(true);
+              tabMode = "drill";
+              $("tabDrill").classList.add("on");
+              $("tabToc").classList.remove("on");
+              renderAll();
+            };
+            grp.appendChild(card);
+          });
+          box.appendChild(grp);
+        });
+      }
+
+      function renderAll() {
+        updateProgressUI();
+        if (tabMode === "drill") {
+          $("drillSec").hidden = false;
+          $("tocSec").hidden = true;
+          $("dock").hidden = false;
+          renderDrill();
+        } else {
+          clearThink();
+          $("drillSec").hidden = true;
+          $("tocSec").hidden = false;
+          $("dock").hidden = true;
+          renderToc();
+        }
+      }
+
+      // Bindings
+      $("applyRangeBtn").onclick = () => {
+        let f = Math.max(1, Math.min(100, parseInt($("dayFrom").value, 10) || 1));
+        let t = Math.max(1, Math.min(100, parseInt($("dayTo").value, 10) || f));
+        if (f > t) [f, t] = [t, f];
+        dayFrom = f; dayTo = t;
+        saveRange(); buildQueue(true); renderAll();
+      };
+      Array.from($("presetBar").children).forEach((b) => {
+        b.onclick = () => {
+          dayFrom = Number(b.dataset.from);
+          dayTo = Number(b.dataset.to);
+          saveRange(); buildQueue(true); renderAll();
+        };
+      });
+      $("ordSeq").onclick = () => { orderMode = "seq"; saveRange(); buildQueue(true); renderAll(); };
+      $("ordRand").onclick = () => { orderMode = "rand"; saveRange(); buildQueue(true); renderAll(); };
+      $("ordUndone").onclick = () => { orderMode = "undone"; saveRange(); buildQueue(true); renderAll(); };
+      $("hideVerbToggle").onclick = () => {
+        hideVerbHint = !hideVerbHint;
+        $("hideVerbToggle").textContent = `동사 힌트: ${hideVerbHint ? "숨김" : "보임"}`;
+        renderDrill();
+      };
+      $("tabDrill").onclick = () => { tabMode = "drill"; $("tabDrill").classList.add("on"); $("tabToc").classList.remove("on"); renderAll(); };
+      $("tabToc").onclick = () => { tabMode = "toc"; $("tabToc").classList.add("on"); $("tabDrill").classList.remove("on"); renderAll(); };
+      $("timerToggle").onclick = () => {
+        useTimer = !useTimer;
+        $("timerToggle").textContent = `3초 생각: ${useTimer ? "켜짐" : "꺼짐"}`;
+        if (!useTimer) { clearThink(); syncInputArea(true); }
+      };
+      $("skipThink").onclick = () => { clearThink(); syncInputArea(true); };
+      $("speakBtn").onclick = () => { const cur = currentItem(); if (cur) window.speakEnglish(stepFullEn(cur.sent, stepIdx)); };
+      $("modeTilesBtn").onclick = () => { stopListening(false); inputMode = "tiles"; localStorage.setItem(STORAGE_INPUT, inputMode); syncInputArea($("thinkBox").hidden); };
+      $("modeVoiceBtn").onclick = () => { stopListening(false); inputMode = "voice"; localStorage.setItem(STORAGE_INPUT, inputMode); syncInputArea($("thinkBox").hidden); };
+      $("micBtn").onclick = startListening;
+      $("prevBtn").onclick = () => { if (qIdx > 0) { qIdx -= 1; stepIdx = 0; renderDrill(); } };
+      $("undoBtn").onclick = () => { if (!stepSolved) { pickedIndices.pop(); renderBuilder(); } };
+      $("hintBtn").onclick = () => {
+        const cur = currentItem();
+        if (!cur || stepSolved) return;
+        clearThink(); syncInputArea(true);
+        if (inputMode === "voice") {
+          voiceHintLevel = Math.min(targetWords.length, voiceHintLevel + 1);
+          const rev = targetWords.slice(0, voiceHintLevel).join(" ");
+          const mask = targetWords.slice(voiceHintLevel).map(() => "___").join(" ");
+          const full = voiceHintLevel >= targetWords.length;
+          $("heardBox").innerHTML = `<span class="word-ok">${rev}</span>${mask ? " " + mask : ""}<div class="heard-hint" style="margin-top:4px;">${full ? "전체 정답 공개! 말해보거나 아래 버튼으로 넘어가세요." : "힌트를 보고 말해보세요!"}</div>`;
+          if (full) $("checkBtn").textContent = stepIdx < cur.sent.steps.length - 1 ? `STEP ${stepIdx + 2} 넘어가기 →` : "다음 문장 →";
+          return;
+        }
+        let validLen = 0;
+        while (validLen < pickedIndices.length && poolWords[pickedIndices[validLen]].w === targetWords[validLen]) validLen++;
+        pickedIndices = pickedIndices.slice(0, validLen);
+        if (validLen < targetWords.length) {
+          const needed = targetWords[validLen];
+          const idx = poolWords.findIndex((item, i) => item.w === needed && !pickedIndices.includes(i));
+          if (idx !== -1) pickedIndices.push(idx);
+        }
+        renderBuilder();
+      };
+      $("checkBtn").onclick = () => {
+        const cur = currentItem();
+        if (!cur) return;
+        if (stepSolved) { advanceStep(); return; }
+        if (inputMode === "voice") {
+          if (targetWords.length > 0 && voiceHintLevel >= targetWords.length) {
+            if (stepIdx === cur.sent.steps.length - 1) {
+              doneSet.add(sentKey(cur.dayObj, cur.sent));
+              localStorage.setItem(STORAGE_DONE, JSON.stringify([...doneSet]));
+              updateProgressUI();
+            }
+            advanceStep(); return;
+          }
+          startListening(); return;
+        }
+        clearThink(); syncInputArea(true);
+        if (pickedIndices.map((i) => poolWords[i].w).join(" ") === targetWords.join(" ")) markStepSolved();
+        else { $("built").classList.add("err"); $("msg").className = "msg err"; $("msg").textContent = "함정 단어가 섞였거나 어순이 다릅니다!"; }
+      };
+
+      buildQueue(true);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
