@@ -470,9 +470,22 @@
       <div class="card-meta">
         <span class="meta-tag" id="dayBadge">DAY 1 · HAVE ①</span>
         <div class="controls-mini">
+          <button id="ytBtn" class="btn sm" type="button" title="유튜브에서 이 DAY 강의 찾기">📺 유튜브</button>
+          <button id="addCustomBtn" class="btn sm" type="button" title="책/유튜브 예문 내 기기에 추가">+ 내 예문</button>
           <button id="timerToggle" class="btn sm" type="button">3초 생각: 켜짐</button>
           <button id="speakBtn" class="btn sm" type="button">🔊 듣기</button>
           <span id="queueCounter" style="font-size:12px;font-weight:700;color:var(--muted);">1 / 30</span>
+        </div>
+      </div>
+
+      <!-- Private Custom Sentence Drawer (localStorage only) -->
+      <div id="customBox" hidden style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:12px;font-weight:700;color:var(--accent);">📝 현재 DAY에 책/유튜브 예문 추가 (내 기기에만 비공개 저장)</div>
+        <input id="customKo" type="text" placeholder="한국어 뜻 (예: 어제 머리 염색했어요.)" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;" />
+        <input id="customEn" type="text" placeholder="영어 문장 — 끊고 싶은 곳을 | 로 구분 (예: I got my hair | dyed yesterday.)" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;" />
+        <div style="display:flex;gap:6px;justify-content:flex-end;">
+          <button id="cancelCustomBtn" class="btn sm" type="button">취소</button>
+          <button id="saveCustomBtn" class="btn sm pri" type="button">저장하고 바로 복습</button>
         </div>
       </div>
 
@@ -534,9 +547,16 @@
       const STORAGE_DONE = "bv_done_v1";
       const STORAGE_RANGE = "bv_range_v1";
       const STORAGE_INPUT = "bv_input_v1";
+      const STORAGE_CUSTOM = "bv_custom_v1";
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
       let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || "[]"));
+      const customByDay = JSON.parse(localStorage.getItem(STORAGE_CUSTOM) || "{}");
+      // Merge any user-added private book/YouTube examples into DATA.days
+      DATA.days.forEach((d) => {
+        const extras = customByDay[d.day];
+        if (Array.isArray(extras)) d.sentences.push(...extras);
+      });
       const savedRange = JSON.parse(localStorage.getItem(STORAGE_RANGE) || '{"from":1,"to":10,"order":"seq"}');
       let dayFrom = Math.max(1, Math.min(100, savedRange.from || 1));
       let dayTo = Math.max(dayFrom, Math.min(100, savedRange.to || 10));
@@ -1214,6 +1234,49 @@
       };
       $("skipThink").onclick = () => { clearThink(); syncInputArea(true); };
       $("speakBtn").onclick = () => { const cur = currentItem(); if (cur) window.speakEnglish(stepFullEn(cur.sent, stepIdx)); };
+      $("ytBtn").onclick = () => {
+        const cur = currentItem();
+        const q = cur ? `김재우의 기본동사 100 DAY ${cur.dayObj.day} ${cur.dayObj.verb.replace(/[①-⑬]/g, "").trim()}` : "김재우의 기본동사 100";
+        window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, "_blank", "noopener");
+      };
+      $("addCustomBtn").onclick = () => {
+        $("customBox").hidden = !$("customBox").hidden;
+        if (!$("customBox").hidden) $("customKo").focus();
+      };
+      $("cancelCustomBtn").onclick = () => { $("customBox").hidden = true; };
+      $("saveCustomBtn").onclick = () => {
+        const cur = currentItem();
+        if (!cur) return;
+        const ko = $("customKo").value.trim();
+        const rawEn = $("customEn").value.trim();
+        if (!ko || !rawEn) return;
+        const parts = rawEn.includes("|")
+          ? rawEn.split("|").map((x) => x.trim()).filter(Boolean)
+          : (() => {
+              const ws = rawEn.split(/\s+/);
+              if (ws.length <= 4) return [ws.slice(0, 2).join(" "), ws.slice(2).join(" ")].filter(Boolean);
+              const cut = Math.min(3, Math.floor(ws.length / 2));
+              return [ws.slice(0, cut).join(" "), ws.slice(cut).join(" ")].filter(Boolean);
+            })();
+        const newSent = {
+          no: cur.dayObj.sentences.length + 1,
+          ko,
+          en: parts.join(" "),
+          steps: parts.map((add, i) => ({ ko: i === 0 ? "핵심 동사·표현 시작" : `+ 이어 붙이기 ${i + 1}`, add })),
+          point: `내가 추가한 DAY ${cur.dayObj.day} (${cur.dayObj.verb}) 책/유튜브 예문`,
+        };
+        cur.dayObj.sentences.push(newSent);
+        if (!Array.isArray(customByDay[cur.dayObj.day])) customByDay[cur.dayObj.day] = [];
+        customByDay[cur.dayObj.day].push(newSent);
+        localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customByDay));
+        $("customKo").value = "";
+        $("customEn").value = "";
+        $("customBox").hidden = true;
+        buildQueue(false);
+        const newPos = queue.findIndex((x) => x.dayObj.day === cur.dayObj.day && x.sent.no === newSent.no);
+        if (newPos !== -1) { qIdx = newPos; stepIdx = 0; }
+        renderAll();
+      };
       $("modeTilesBtn").onclick = () => { stopListening(false); inputMode = "tiles"; localStorage.setItem(STORAGE_INPUT, inputMode); syncInputArea($("thinkBox").hidden); };
       $("modeVoiceBtn").onclick = () => { stopListening(false); inputMode = "voice"; localStorage.setItem(STORAGE_INPUT, inputMode); syncInputArea($("thinkBox").hidden); };
       $("micBtn").onclick = startListening;
