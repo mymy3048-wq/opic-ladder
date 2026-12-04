@@ -1,4 +1,4 @@
-// Basic Verbs 100-DAY Personal Review Dataset (300 sentences with Korean step labels)
+// Basic Verbs 100-DAY Personal Review Dataset (300 sentences with verb+preposition collocation chunking)
 window.BASIC_VERBS_DATA = {
   "chapters": [
     {
@@ -1689,12 +1689,12 @@ window.BASIC_VERBS_DATA = {
           "en": "They made it to the finals.",
           "steps": [
             {
-              "ko": "그들이 해냈어요",
-              "add": "They made it"
+              "ko": "그들이 ~까지 해냈어요 (동사+전치사)",
+              "add": "They made it to"
             },
             {
-              "ko": "+ 결승 진출을",
-              "add": "to the finals."
+              "ko": "+ 결승전",
+              "add": "the finals."
             }
           ],
           "point": "make it to ~ = 목표/장소에 마침내 도달하다"
@@ -1725,12 +1725,12 @@ window.BASIC_VERBS_DATA = {
           "en": "We barely made it onto the train in time.",
           "steps": [
             {
-              "ko": "우리 간신히 해냈어요",
-              "add": "We barely made it"
+              "ko": "우리 간신히 ~에 올라탔어요 (동사+전치사)",
+              "add": "We barely made it onto"
             },
             {
-              "ko": "+ 기차에 올라타기를",
-              "add": "onto the train"
+              "ko": "+ 기차",
+              "add": "the train"
             },
             {
               "ko": "+ 제시간에",
@@ -1829,12 +1829,8 @@ window.BASIC_VERBS_DATA = {
           "en": "Take an umbrella with you just in case.",
           "steps": [
             {
-              "ko": "우산을 챙겨 가세요",
-              "add": "Take an umbrella"
-            },
-            {
-              "ko": "+ 함께",
-              "add": "with you"
+              "ko": "우산을 함께 챙겨 가세요 (동사+전치사)",
+              "add": "Take an umbrella with you"
             },
             {
               "ko": "+ 혹시 모르니",
@@ -1849,12 +1845,12 @@ window.BASIC_VERBS_DATA = {
           "en": "I took my parents to a nice restaurant last weekend.",
           "steps": [
             {
-              "ko": "부모님을 모시고 갔어요",
-              "add": "I took my parents"
+              "ko": "부모님을 ~에 모시고 갔어요 (동사+전치사)",
+              "add": "I took my parents to"
             },
             {
-              "ko": "+ 좋은 식당에",
-              "add": "to a nice restaurant"
+              "ko": "+ 좋은 식당",
+              "add": "a nice restaurant"
             },
             {
               "ko": "+ 지난 주말에",
@@ -2105,15 +2101,15 @@ window.BASIC_VERBS_DATA = {
           "en": "How long will it take to finish this report?",
           "steps": [
             {
-              "ko": "얼마나 걸릴까요?",
-              "add": "How long will it take"
+              "ko": "~하는 데 얼마나 걸릴까요? (동사+to)",
+              "add": "How long will it take to"
             },
             {
-              "ko": "+ 끝내는 데",
-              "add": "to finish"
+              "ko": "+ 끝내기",
+              "add": "finish"
             },
             {
-              "ko": "+ 이 보고서를",
+              "ko": "+ 이 보고서를?",
               "add": "this report?"
             }
           ],
@@ -2265,12 +2261,12 @@ window.BASIC_VERBS_DATA = {
           "en": "I don't like to play golf, but I have to for my job.",
           "steps": [
             {
-              "ko": "저는 안 좋아해요",
-              "add": "I don't like"
+              "ko": "저는 ~하는 걸 안 좋아해요 (동사+to)",
+              "add": "I don't like to"
             },
             {
-              "ko": "+ 골프 치는 걸,",
-              "add": "to play golf,"
+              "ko": "+ 골프 치기,",
+              "add": "play golf,"
             },
             {
               "ko": "+ 하지만 일 때문에 해야 해요",
@@ -2461,12 +2457,12 @@ window.BASIC_VERBS_DATA = {
           "en": "This diet really worked for me.",
           "steps": [
             {
-              "ko": "이 식단이 정말 효과 있었어요",
-              "add": "This diet really worked"
+              "ko": "이 식단이 ~에게 정말 효과 있었어요 (동사+전치사)",
+              "add": "This diet really worked for"
             },
             {
-              "ko": "+ 저에게",
-              "add": "for me."
+              "ko": "+ 저",
+              "add": "me."
             }
           ],
           "point": "work for + 사람 = ~에게 효과가 있다/잘 맞다"
@@ -2697,12 +2693,12 @@ window.BASIC_VERBS_DATA = {
           "en": "Food trash goes in this yellow bag.",
           "steps": [
             {
-              "ko": "음식물 쓰레기는 들어가요",
-              "add": "Food trash goes"
+              "ko": "음식물 쓰레기는 ~에 들어가요 (동사+전치사)",
+              "add": "Food trash goes in"
             },
             {
-              "ko": "+ 이 노란 봉투에",
-              "add": "in this yellow bag."
+              "ko": "+ 이 노란 봉투",
+              "add": "this yellow bag."
             }
           ],
           "point": "물건이 어디에 놓이는지 말할 때 go in/on"
@@ -2733,12 +2729,12 @@ window.BASIC_VERBS_DATA = {
           "en": "Extra towels go on the top shelf.",
           "steps": [
             {
-              "ko": "여분의 수건은 놓여요",
-              "add": "Extra towels go"
+              "ko": "여분의 수건은 ~에 놓여요 (동사+전치사)",
+              "add": "Extra towels go on"
             },
             {
-              "ko": "+ 맨 위 선반에",
-              "add": "on the top shelf."
+              "ko": "+ 맨 위 선반",
+              "add": "the top shelf."
             }
           ],
           "point": "제자리를 설명하는 실생활 핵심 go"
@@ -2777,15 +2773,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you want me to open the window?",
           "steps": [
             {
-              "ko": "제가 해드릴까요?",
-              "add": "Do you want me"
+              "ko": "제가 ~하기를 원하세요? (동사+to)",
+              "add": "Do you want me to"
             },
             {
-              "ko": "+ 여는 걸",
-              "add": "to open"
+              "ko": "+ 열기",
+              "add": "open"
             },
             {
-              "ko": "+ 창문을",
+              "ko": "+ 창문을?",
               "add": "the window?"
             }
           ],
@@ -2797,12 +2793,12 @@ window.BASIC_VERBS_DATA = {
           "en": "I just want to relax quietly during my vacation.",
           "steps": [
             {
-              "ko": "저는 그저 원해요",
-              "add": "I just want"
+              "ko": "저는 그저 ~하고 싶어요 (동사+to)",
+              "add": "I just want to"
             },
             {
-              "ko": "+ 조용히 쉬기를",
-              "add": "to relax quietly"
+              "ko": "+ 조용히 쉬기",
+              "add": "relax quietly"
             },
             {
               "ko": "+ 휴가 동안",
@@ -3413,12 +3409,12 @@ window.BASIC_VERBS_DATA = {
           "en": "I'm leaving on the first flight out tomorrow.",
           "steps": [
             {
-              "ko": "저는 떠나요",
-              "add": "I'm leaving"
+              "ko": "저는 ~를 타고 떠나요 (동사+전치사)",
+              "add": "I'm leaving on"
             },
             {
-              "ko": "+ 첫 비행기로",
-              "add": "on the first flight"
+              "ko": "+ 첫 비행기",
+              "add": "the first flight"
             },
             {
               "ko": "+ 내일 출발하는",
@@ -3453,12 +3449,12 @@ window.BASIC_VERBS_DATA = {
           "en": "The train leaves in ten minutes, so let's hurry.",
           "steps": [
             {
-              "ko": "기차가 출발해요",
-              "add": "The train leaves"
+              "ko": "기차가 ~뒤에 출발해요 (동사+전치사)",
+              "add": "The train leaves in"
             },
             {
-              "ko": "+ 10분 뒤에,",
-              "add": "in ten minutes,"
+              "ko": "+ 10분,",
+              "add": "ten minutes,"
             },
             {
               "ko": "+ 그러니 서둘러요",
@@ -3549,15 +3545,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Do you want me to leave the door open?",
           "steps": [
             {
-              "ko": "제가 해드릴까요?",
-              "add": "Do you want me"
+              "ko": "제가 ~하기를 원하세요? (동사+to)",
+              "add": "Do you want me to"
             },
             {
               "ko": "+ 그대로 두기",
-              "add": "to leave"
+              "add": "leave"
             },
             {
-              "ko": "+ 문을 열어 둔 채로",
+              "ko": "+ 문을 열어 둔 채로?",
               "add": "the door open?"
             }
           ],
@@ -3749,12 +3745,12 @@ window.BASIC_VERBS_DATA = {
           "en": "Are you coming with us to the party?",
           "steps": [
             {
-              "ko": "우리랑 같이 갈 거예요?",
-              "add": "Are you coming with us"
+              "ko": "우리랑 같이 ~에 갈 거예요? (동사+전치사)",
+              "add": "Are you coming with us to"
             },
             {
-              "ko": "+ 파티에",
-              "add": "to the party?"
+              "ko": "+ 파티?",
+              "add": "the party?"
             }
           ],
           "point": "상대방 쪽으로 함께 갈 때는 go가 아니라 come!"
@@ -3837,12 +3833,8 @@ window.BASIC_VERBS_DATA = {
           "en": "Hold on, I'll put you through to the manager.",
           "steps": [
             {
-              "ko": "잠시만요, 연결해 드릴게요",
-              "add": "Hold on, I'll put you"
-            },
-            {
-              "ko": "+ ~에게로",
-              "add": "through to"
+              "ko": "잠시만요, ~께 연결해 드릴게요 (동사구+전치사)",
+              "add": "Hold on, I'll put you through to"
             },
             {
               "ko": "+ 담당자분",
@@ -3865,12 +3857,12 @@ window.BASIC_VERBS_DATA = {
           "en": "Nasty comments always put me in a bad mood.",
           "steps": [
             {
-              "ko": "악플은 늘 저를 만들어요",
-              "add": "Nasty comments always put me"
+              "ko": "악플은 늘 저를 ~에 빠지게 해요 (동사+전치사)",
+              "add": "Nasty comments always put me in"
             },
             {
-              "ko": "+ 기분 나쁜 상태로",
-              "add": "in a bad mood."
+              "ko": "+ 나쁜 기분",
+              "add": "a bad mood."
             }
           ],
           "point": "put someone in a good/bad mood = 그런 기분이 들게 하다"
@@ -3881,12 +3873,12 @@ window.BASIC_VERBS_DATA = {
           "en": "Upbeat morning music puts me in a great mood.",
           "steps": [
             {
-              "ko": "신나는 아침 음악이 나를",
-              "add": "Upbeat morning music puts me"
+              "ko": "신나는 아침 음악이 나를 ~게 해요 (동사+전치사)",
+              "add": "Upbeat morning music puts me in"
             },
             {
-              "ko": "+ 기분 좋게 해줘요",
-              "add": "in a great mood."
+              "ko": "+ 아주 좋은 기분",
+              "add": "a great mood."
             }
           ],
           "point": "기분 전환 표현 put me in a great mood"
@@ -3897,12 +3889,12 @@ window.BASIC_VERBS_DATA = {
           "en": "That sudden question put me in a tough spot.",
           "steps": [
             {
-              "ko": "그 갑작스러운 질문이 나를",
-              "add": "That sudden question put me"
+              "ko": "그 갑작스러운 질문이 나를 ~에 몰아넣었어요",
+              "add": "That sudden question put me in"
             },
             {
-              "ko": "+ 난처한 입장에 놓이게 했어요",
-              "add": "in a tough spot."
+              "ko": "+ 난처한 입장",
+              "add": "a tough spot."
             }
           ],
           "point": "put someone in a tough spot = 난처하게 만들다"
@@ -3957,12 +3949,12 @@ window.BASIC_VERBS_DATA = {
           "en": "This morning already feels like autumn.",
           "steps": [
             {
-              "ko": "오늘 아침은 벌써 느껴져요",
-              "add": "This morning already feels"
+              "ko": "오늘 아침은 벌써 ~처럼 느껴져요 (동사+전치사)",
+              "add": "This morning already feels like"
             },
             {
-              "ko": "+ 가을처럼",
-              "add": "like autumn."
+              "ko": "+ 가을",
+              "add": "autumn."
             }
           ],
           "point": "feels like ~ = ~처럼 느껴지다"
@@ -4117,12 +4109,12 @@ window.BASIC_VERBS_DATA = {
           "en": "The gift shop is run by nuns.",
           "steps": [
             {
-              "ko": "그 기념품 가게는 운영돼요",
-              "add": "The gift shop is run"
+              "ko": "그 기념품 가게는 ~에 의해 운영돼요 (동사+전치사)",
+              "add": "The gift shop is run by"
             },
             {
-              "ko": "+ 수녀님들에 의해",
-              "add": "by nuns."
+              "ko": "+ 수녀님들",
+              "add": "nuns."
             }
           ],
           "point": "run a business/shop = 가게·사업을 운영하다"
@@ -4385,12 +4377,12 @@ window.BASIC_VERBS_DATA = {
           "en": "My lower back hurts from sitting too long.",
           "steps": [
             {
-              "ko": "허리가 아파요",
-              "add": "My lower back hurts"
+              "ko": "허리가 ~때문에 아파요 (동사+전치사)",
+              "add": "My lower back hurts from"
             },
             {
-              "ko": "+ 앉아 있어서",
-              "add": "from sitting"
+              "ko": "+ 앉아 있기",
+              "add": "sitting"
             },
             {
               "ko": "+ 너무 오래",
@@ -4789,12 +4781,12 @@ window.BASIC_VERBS_DATA = {
           "en": "She kindly offered to drive me to the airport.",
           "steps": [
             {
-              "ko": "그녀가 친절히 제안했어요",
-              "add": "She kindly offered"
+              "ko": "그녀가 친절히 ~하겠다고 제안했어요 (동사+to)",
+              "add": "She kindly offered to"
             },
             {
-              "ko": "+ 차로 태워주겠다고",
-              "add": "to drive me"
+              "ko": "+ 나를 차로 태워주기",
+              "add": "drive me"
             },
             {
               "ko": "+ 공항까지",
@@ -5085,12 +5077,12 @@ window.BASIC_VERBS_DATA = {
           "en": "Those limited sneakers sold out in five minutes.",
           "steps": [
             {
-              "ko": "그 한정판 운동화가 매진됐어요",
-              "add": "Those limited sneakers sold out"
+              "ko": "그 한정판 운동화가 ~만에 매진됐어요 (동사구+전치사)",
+              "add": "Those limited sneakers sold out in"
             },
             {
-              "ko": "+ 5분 만에",
-              "add": "in five minutes."
+              "ko": "+ 5분",
+              "add": "five minutes."
             }
           ],
           "point": "sell out = 매진되다"
@@ -5101,15 +5093,15 @@ window.BASIC_VERBS_DATA = {
           "en": "That new novel is selling like crazy right now.",
           "steps": [
             {
-              "ko": "그 신작 소설이 팔리고 있어요",
-              "add": "That new novel is selling"
+              "ko": "그 신작 소설이 ~처럼 팔리고 있어요 (동사+전치사)",
+              "add": "That new novel is selling like"
             },
             {
               "ko": "+ 미친 듯이",
-              "add": "like crazy"
+              "add": "crazy"
             },
             {
-              "ko": "+ 지금",
+              "ko": "+ 지금 당장",
               "add": "right now."
             }
           ],
@@ -5705,16 +5697,16 @@ window.BASIC_VERBS_DATA = {
           "en": "I wouldn't mind staying at this hotel.",
           "steps": [
             {
-              "ko": "나쁘지 않을 것 같아요",
+              "ko": "저는 ~하는 것도 나쁘지 않을 것 같아요",
               "add": "I wouldn't mind"
             },
             {
-              "ko": "+ 묵는 것이",
-              "add": "staying"
+              "ko": "+ ~에 묵기 (동사+전치사)",
+              "add": "staying at"
             },
             {
-              "ko": "+ 이 호텔에서",
-              "add": "at this hotel."
+              "ko": "+ 이 호텔",
+              "add": "this hotel."
             }
           ],
           "point": "I wouldn't mind -ing = ~하면 꽤 좋겠다"
@@ -5773,12 +5765,12 @@ window.BASIC_VERBS_DATA = {
           "en": "I booked us a room at the hotel for our anniversary.",
           "steps": [
             {
-              "ko": "우리 방을 예약했어요",
-              "add": "I booked us a room"
+              "ko": "우리 방을 ~에 예약했어요 (동사+전치사)",
+              "add": "I booked us a room at"
             },
             {
-              "ko": "+ 호텔에",
-              "add": "at the hotel"
+              "ko": "+ 그 호텔",
+              "add": "the hotel"
             },
             {
               "ko": "+ 기념일에 맞춰",
@@ -5881,12 +5873,12 @@ window.BASIC_VERBS_DATA = {
           "en": "You seem in a really good mood today!",
           "steps": [
             {
-              "ko": "당신은 보여요",
-              "add": "You seem"
+              "ko": "당신은 ~인 것처럼 보여요 (동사+전치사)",
+              "add": "You seem in"
             },
             {
-              "ko": "+ 기분이 아주 좋아",
-              "add": "in a really good mood"
+              "ko": "+ 아주 좋은 기분",
+              "add": "a really good mood"
             },
             {
               "ko": "+ 오늘!",
@@ -6029,15 +6021,15 @@ window.BASIC_VERBS_DATA = {
           "en": "Can you spare a moment to help me with something?",
           "steps": [
             {
-              "ko": "잠깐 시간 내주실 수 있나요?",
-              "add": "Can you spare a moment"
+              "ko": "~할 잠깐 시간 내주실 수 있나요? (동사+to)",
+              "add": "Can you spare a moment to"
             },
             {
-              "ko": "+ 저를 도와줄",
-              "add": "to help me"
+              "ko": "+ 나를 도와주기",
+              "add": "help me"
             },
             {
-              "ko": "+ 어떤 일로",
+              "ko": "+ 어떤 일로?",
               "add": "with something?"
             }
           ],
@@ -6201,12 +6193,12 @@ window.BASIC_VERBS_DATA = {
           "en": "I still owe you for coffee from last time.",
           "steps": [
             {
-              "ko": "내가 아직 갚아야 해",
-              "add": "I still owe you"
+              "ko": "내가 아직 ~값으로 너한테 빚졌어 (동사+전치사)",
+              "add": "I still owe you for"
             },
             {
-              "ko": "+ 커피값을",
-              "add": "for coffee"
+              "ko": "+ 커피",
+              "add": "coffee"
             },
             {
               "ko": "+ 저번에 낸",
